@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://gujoggvc5yxa"]
+
+[ext_resource type="Script" uid="uid://cd2aqy7w2msee" path="res://entities/components/thetan_timer.gd" id="1_ajh71"]
+
+[node name="ThetanTimer" type="Timer" unique_id=180184707]
+one_shot = true
+script = ExtResource("1_ajh71")
+
+[connection signal="timeout" from="." to="." method="_on_timeout"]

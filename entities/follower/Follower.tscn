@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://c8wxr7j4ivb8b"]
+
+[ext_resource type="Script" uid="uid://dblpury0ipcgr" path="res://entities/follower/follower.gd" id="1_7glek"]
+[ext_resource type="Texture2D" uid="uid://dsivguxkr01aa" path="res://entities/assets/follower.png" id="2_qrnmp"]
+[ext_resource type="PackedScene" uid="uid://darenexjny4vj" path="res://entities/components/MouseArea.tscn" id="4_e0xcn"]
+
+[sub_resource type="Animation" id="Animation_qrnmp"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_jyvdv"]
+resource_name = "walk"
+length = 0.3
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -2)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_e0xcn"]
+_data = {
+&"RESET": SubResource("Animation_qrnmp"),
+&"walk": SubResource("Animation_jyvdv")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e0xcn"]
+size = Vector2(8, 16)
+
+[node name="Follower" type="Node2D" unique_id=1053339436 node_paths=PackedStringArray("anim_player") groups=["entities"]]
+script = ExtResource("1_7glek")
+anim_player = NodePath("AnimationPlayer")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=871390670]
+texture = ExtResource("2_qrnmp")
+offset = Vector2(0, -8)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1170430164]
+libraries/ = SubResource("AnimationLibrary_e0xcn")
+
+[node name="MouseArea" parent="." unique_id=2056580353 instance=ExtResource("4_e0xcn")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MouseArea" unique_id=271418681]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_e0xcn")

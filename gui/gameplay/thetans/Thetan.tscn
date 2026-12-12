@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bx3hs0rjxukce"]
+
+[ext_resource type="Texture2D" uid="uid://cwsmslgq6tcle" path="res://gui/assets/thetan.png" id="1_bansa"]
+[ext_resource type="Script" uid="uid://dj2ruiwxrgdth" path="res://gui/gameplay/thetans/thetan.gd" id="1_fucyl"]
+
+[node name="Thetan" type="Sprite2D" unique_id=1376377043]
+modulate = Color(1, 1, 1, 0)
+texture = ExtResource("1_bansa")
+script = ExtResource("1_fucyl")

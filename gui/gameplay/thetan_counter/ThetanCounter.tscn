@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://chdjk54o5hxtd"]
+
+[ext_resource type="Script" uid="uid://0mpx2qd4ddtc" path="res://gui/gameplay/thetan_counter/thetan_counter.gd" id="1_s05m4"]
+[ext_resource type="Texture2D" uid="uid://b66e733ty2kmi" path="res://gui/assets/thetan_counter.png" id="2_86nkc"]
+
+[node name="ThetanCounter" type="Control" unique_id=795013685 node_paths=PackedStringArray("thetan_count")]
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+grow_horizontal = 2
+size_flags_horizontal = 4
+script = ExtResource("1_s05m4")
+thetan_count = NodePath("HBoxContainer/ThetanCount")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1378211020]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 16.0
+grow_horizontal = 2
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer" unique_id=252420004]
+custom_minimum_size = Vector2(16, 16)
+custom_maximum_size = Vector2(16, 16)
+layout_mode = 2
+texture = ExtResource("2_86nkc")
+
+[node name="ThetanCount" type="Label" parent="HBoxContainer" unique_id=407985139]
+custom_minimum_size = Vector2(16, 16)
+custom_maximum_size = Vector2(-1, 16)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "0"
+vertical_alignment = 1

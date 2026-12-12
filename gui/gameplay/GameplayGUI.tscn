@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cehmcg65no3lr"]
+
+[ext_resource type="Script" uid="uid://bi0fm10yqtqcv" path="res://gui/gameplay/gameplay_gui.gd" id="1_knrm4"]
+[ext_resource type="PackedScene" uid="uid://chdjk54o5hxtd" path="res://gui/gameplay/thetan_counter/ThetanCounter.tscn" id="2_ekwid"]
+
+[node name="GameplayGUI" type="Control" unique_id=2132932741 node_paths=PackedStringArray("thetan_counter")]
+custom_minimum_size = Vector2(320, 240)
+custom_maximum_size = Vector2(320, 240)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 320.0
+offset_bottom = 240.0
+script = ExtResource("1_knrm4")
+thetan_counter = NodePath("ThetanCounter")
+
+[node name="ThetanCounter" parent="." unique_id=795013685 instance=ExtResource("2_ekwid")]
+layout_mode = 1
+offset_top = 8.0
+offset_bottom = 8.0
