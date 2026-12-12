@@ -11,12 +11,13 @@ signal thetans_gained(amount: float, entity: Entity) ## Signalled when the Entit
 @export var mouse_area: MouseArea ## Used for mouse input detection; leave null to keep it from getting clicked
 @export var state_machine: StateMachine
 @export var sprite: Sprite2D
+@export var purchase_info: PurchaseInfo
 
 ## Gameplay variables
 @export var thetan_cost: float = -1.0 ## The cost to purchase this follower; -1 will be unpurchaseable
 @onready var bought: bool = false ## Tracks whether the player has yet purchased this follower
 @onready var targ_pos: Vector2 ## Tracks target position for walking/pathfinding in Entities
-@export var walk_speed: float = 50.0 ## The speed at which the Entity moves across the screen
+@export var walk_speed: float = 75.0 ## The speed at which the Entity moves across the screen
 
 ## Initialize
 func _ready() -> void:
@@ -25,10 +26,8 @@ func _ready() -> void:
 
 ## Handle mouse input for buying the unit
 func _on_mouse_area_clicked() -> void:
-	print("Clicked!")
 	if (can_buy()):
 		if (Global.get_main().thetans >= thetan_cost):
-			print("Bought!")
 			Global.get_main().thetans -= thetan_cost
 			bought = true
 
