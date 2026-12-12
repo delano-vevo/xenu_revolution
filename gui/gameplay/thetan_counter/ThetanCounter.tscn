@@ -10,6 +10,7 @@ anchor_left = 0.5
 anchor_right = 0.5
 grow_horizontal = 2
 size_flags_horizontal = 4
+mouse_filter = 2
 script = ExtResource("1_s05m4")
 thetan_count = NodePath("HBoxContainer/ThetanCount")
 
@@ -28,6 +29,7 @@ layout_mode = 2
 texture = ExtResource("2_86nkc")
 
 [node name="ThetanCount" type="Label" parent="HBoxContainer" unique_id=407985139]
+texture_filter = 1
 custom_minimum_size = Vector2(16, 16)
 custom_maximum_size = Vector2(-1, 16)
 layout_mode = 2

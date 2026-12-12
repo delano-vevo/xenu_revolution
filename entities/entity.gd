@@ -9,11 +9,33 @@ signal thetans_gained(amount: float, entity: Entity) ## Signalled when the Entit
 ## Child nodes
 @export var anim_player: AnimationPlayer
 @export var mouse_area: MouseArea ## Used for mouse input detection; leave null to keep it from getting clicked
+@export var state_machine: StateMachine
+@export var sprite: Sprite2D
 
 ## Gameplay variables
 @export var thetan_cost: float = -1.0 ## The cost to purchase this follower; -1 will be unpurchaseable
 @onready var bought: bool = false ## Tracks whether the player has yet purchased this follower
+@onready var targ_pos: Vector2 ## Tracks target position for walking/pathfinding in Entities
+@export var walk_speed: float = 50.0 ## The speed at which the Entity moves across the screen
 
 ## Initialize
 func _ready() -> void:
-	pass # Placeholder for now so I don't forget to put super() in child classes
+	# Hook up mouse click signal to handler
+	mouse_area.clicked.connect(_on_mouse_area_clicked)
+
+## Handle mouse input for buying the unit
+func _on_mouse_area_clicked() -> void:
+	print("Clicked!")
+	if (can_buy()):
+		if (Global.get_main().thetans >= thetan_cost):
+			print("Bought!")
+			Global.get_main().thetans -= thetan_cost
+			bought = true
+
+## Criteria for purchasing this unit; can be specialized in children
+func can_buy() -> bool:
+	return !bought
+
+## Helper function for thetan FX - accounts for sprite offset
+func thetan_position() -> Vector2:
+	return global_position + sprite.offset

@@ -3,6 +3,10 @@
 [ext_resource type="Script" uid="uid://dblpury0ipcgr" path="res://entities/follower/follower.gd" id="1_7glek"]
 [ext_resource type="Texture2D" uid="uid://dsivguxkr01aa" path="res://entities/assets/follower.png" id="2_qrnmp"]
 [ext_resource type="PackedScene" uid="uid://darenexjny4vj" path="res://entities/components/MouseArea.tscn" id="4_e0xcn"]
+[ext_resource type="Script" uid="uid://c8jk3cyhhb7it" path="res://entities/components/state_machine/state_machine.gd" id="4_sdrhe"]
+[ext_resource type="Script" uid="uid://bjo2oy3qj54rq" path="res://entities/follower/state_machine/follower_state_walk.gd" id="5_1tn0s"]
+[ext_resource type="Script" uid="uid://cymfmdw4fgih8" path="res://entities/follower/state_machine/follower_state_idle.gd" id="6_pmgnr"]
+[ext_resource type="Script" uid="uid://ug3cutck0v74" path="res://entities/follower/state_machine/follower_state_worship.gd" id="7_pmgnr"]
 
 [sub_resource type="Animation" id="Animation_qrnmp"]
 length = 0.001
@@ -45,9 +49,14 @@ _data = {
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e0xcn"]
 size = Vector2(8, 16)
 
-[node name="Follower" type="Node2D" unique_id=1053339436 node_paths=PackedStringArray("anim_player") groups=["entities"]]
+[node name="Follower" type="Node2D" unique_id=1053339436 node_paths=PackedStringArray("walk_state", "idle_state", "anim_player", "mouse_area", "state_machine", "sprite") groups=["entities"]]
 script = ExtResource("1_7glek")
+walk_state = NodePath("StateMachine/Walk")
+idle_state = NodePath("StateMachine/Idle")
 anim_player = NodePath("AnimationPlayer")
+mouse_area = NodePath("MouseArea")
+state_machine = NodePath("StateMachine")
+sprite = NodePath("Sprite2D")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=871390670]
 texture = ExtResource("2_qrnmp")
@@ -61,3 +70,32 @@ libraries/ = SubResource("AnimationLibrary_e0xcn")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MouseArea" unique_id=271418681]
 position = Vector2(0, -8)
 shape = SubResource("RectangleShape2D_e0xcn")
+
+[node name="StateMachine" type="Node" parent="." unique_id=1286509215 node_paths=PackedStringArray("current_state", "parent")]
+script = ExtResource("4_sdrhe")
+current_state = NodePath("Walk")
+parent = NodePath("..")
+metadata/_custom_type_script = "uid://c8jk3cyhhb7it"
+
+[node name="Walk" type="Node" parent="StateMachine" unique_id=1150696376 node_paths=PackedStringArray("idle_state", "worship_state")]
+script = ExtResource("5_1tn0s")
+idle_state = NodePath("../Idle")
+worship_state = NodePath("../Worship")
+metadata/_custom_type_script = "uid://detr23mydecll"
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=182641497 node_paths=PackedStringArray("walk_state", "worship_state", "idle_timer")]
+script = ExtResource("6_pmgnr")
+walk_state = NodePath("../Walk")
+worship_state = NodePath("../Worship")
+idle_timer = NodePath("IdleTimer")
+metadata/_custom_type_script = "uid://detr23mydecll"
+
+[node name="IdleTimer" type="Timer" parent="StateMachine/Idle" unique_id=1347400271]
+wait_time = 5.0
+one_shot = true
+
+[node name="Worship" type="Node" parent="StateMachine" unique_id=517238145]
+script = ExtResource("7_pmgnr")
+metadata/_custom_type_script = "uid://detr23mydecll"
+
+[connection signal="timeout" from="StateMachine/Idle/IdleTimer" to="." method="_on_idle_timer_timeout"]

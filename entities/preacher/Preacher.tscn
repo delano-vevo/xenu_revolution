@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://o2xccdyqhxh0" path="res://entities/preacher/preacher.gd" id="1_alpqb"]
 [ext_resource type="Texture2D" uid="uid://d10sh3j62osb3" path="res://entities/assets/preacher.png" id="2_sw51y"]
 [ext_resource type="PackedScene" uid="uid://gujoggvc5yxa" path="res://entities/components/ThetanTimer.tscn" id="3_vm76y"]
+[ext_resource type="PackedScene" uid="uid://darenexjny4vj" path="res://entities/components/MouseArea.tscn" id="4_cxvko"]
 
 [sub_resource type="Animation" id="Animation_vm76y"]
 length = 0.001
@@ -42,9 +43,14 @@ _data = {
 &"preach": SubResource("Animation_sw51y")
 }
 
-[node name="Preacher" type="Node2D" unique_id=1659108133 node_paths=PackedStringArray("anim_player") groups=["entities"]]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cxvko"]
+size = Vector2(16, 16)
+
+[node name="Preacher" type="Node2D" unique_id=1659108133 node_paths=PackedStringArray("anim_player", "mouse_area", "sprite") groups=["entities"]]
 script = ExtResource("1_alpqb")
 anim_player = NodePath("AnimationPlayer")
+mouse_area = NodePath("MouseArea")
+sprite = NodePath("Sprite2D")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=316351822]
 texture = ExtResource("2_sw51y")
@@ -54,3 +60,8 @@ hframes = 3
 libraries/ = SubResource("AnimationLibrary_vm76y")
 
 [node name="ThetanTimer" parent="." unique_id=180184707 instance=ExtResource("3_vm76y")]
+
+[node name="MouseArea" parent="." unique_id=2056580353 instance=ExtResource("4_cxvko")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MouseArea" unique_id=468318722]
+shape = SubResource("RectangleShape2D_cxvko")

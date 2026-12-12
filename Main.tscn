@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://26mopmj7ikkt" path="res://main.gd" id="1_glv2v"]
 [ext_resource type="PackedScene" uid="uid://c88sh30jmsauk" path="res://entities/preacher/Preacher.tscn" id="2_uu6xs"]
 [ext_resource type="PackedScene" uid="uid://cehmcg65no3lr" path="res://gui/gameplay/GameplayGUI.tscn" id="3_r0du0"]
+[ext_resource type="PackedScene" uid="uid://cjgu5ccrbcpml" path="res://control/UnitSpawner.tscn" id="4_fos0i"]
+[ext_resource type="PackedScene" uid="uid://c5dojqfnfwoas" path="res://control/DayNightController.tscn" id="5_3dxm6"]
 
 [node name="Main" type="Node2D" unique_id=1405748994 node_paths=PackedStringArray("gameplay_gui")]
 script = ExtResource("1_glv2v")
@@ -21,5 +23,9 @@ transform = Transform2D(3, 0, 0, 3, 0, 0)
 
 [node name="GameplayGUI" parent="GUILayer" unique_id=2132932741 instance=ExtResource("3_r0du0")]
 metadata/_edit_lock_ = true
+
+[node name="UnitSpawner" parent="." unique_id=1964904168 instance=ExtResource("4_fos0i")]
+
+[node name="DayNightController" parent="." unique_id=976398378 instance=ExtResource("5_3dxm6")]
 
 [connection signal="thetans_gained" from="Preacher" to="." method="_on_thetans_gained"]
