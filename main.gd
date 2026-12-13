@@ -8,16 +8,23 @@ const MAX_COOLDOWN_REDUCTION = 0.9 ## The maximum percentage cooldown reduction 
 ## Child nodes
 @export var gameplay_gui: GameplayGUI
 @export var current_level: Level
+@export var day_night_controller: DayNightController
 
 ## Gameplay variables
 @onready var thetans: float = 100.0 # TODO: float or int?
 # TODO: should this be a flat additive percentage, or an array of percentages added in sequence for asymptotic reduction over linear?
 # Will play with this in a future branch, for now just get shit working lmao
 @onready var cooldown_reduction: float = 0.0 ## The amount of cooldown reduction applied to all timers
+@onready var days_elapsed: int = 1 ## The number of days since the start of the run (indexed from 1)
 
 ## Initialize
 func _ready() -> void:
 	gameplay_gui.thetan_counter.set_thetan_count(thetans)
+
+## Gameplay loop
+func _process(_delta: float) -> void:
+	# Update day/night cycle GUI
+	gameplay_gui.day_night_planet.set_day_progress(day_night_controller.get_day_progress_percentage())
 
 ## Called when an Entity generates Thetans
 func _on_thetans_gained(amount: float, entity: Entity) -> void:
@@ -27,6 +34,10 @@ func _on_thetans_gained(amount: float, entity: Entity) -> void:
 	add_child(thetan)
 	# Update the UI
 	# TODO: should this be done from thetan.gd instead to make the FX more contiguous with the UI?
+	update_thetan_counter()
+
+## Called to update the UI for the Thetan counter
+func update_thetan_counter() -> void:
 	gameplay_gui.thetan_counter.set_thetan_count(thetans)
 
 ## Called from individual units to apply cooldown reduction
@@ -34,8 +45,17 @@ func apply_cooldown_reduction(amount: float) -> void:
 	# Make sure amount is within reasonable bounds
 	if (amount > 0 and amount < 1):
 		cooldown_reduction = clampf(cooldown_reduction + amount, 0, MAX_COOLDOWN_REDUCTION)
-	print("Cooldowns reduced by %.0f percent" % (cooldown_reduction * 100))
 
 ## Applies cooldown reduction to a cooldown value and returns
 func get_reduced_cooldown(base_cooldown: float) -> float:
 	return base_cooldown * (1-cooldown_reduction)
+
+## End of the day - signalled from day night controller
+func _on_day_end() -> void:
+	pass # Replace with function body.
+
+## Start of a new day - signalled from day night controller
+func _on_day_start() -> void:
+	# Update the day counter internally & in GUI
+	days_elapsed += 1
+	gameplay_gui.set_day_count(days_elapsed)

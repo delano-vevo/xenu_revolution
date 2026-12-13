@@ -54,6 +54,7 @@ sprite = NodePath("Sprite2D")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=316351822]
 texture = ExtResource("2_sw51y")
+offset = Vector2(0, -8)
 hframes = 3
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1225755898]
@@ -64,4 +65,5 @@ libraries/ = SubResource("AnimationLibrary_vm76y")
 [node name="MouseArea" parent="." unique_id=2056580353 instance=ExtResource("4_cxvko")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MouseArea" unique_id=468318722]
+position = Vector2(0, -8)
 shape = SubResource("RectangleShape2D_cxvko")

@@ -2,11 +2,77 @@
 
 [ext_resource type="Script" uid="uid://c3l60rxvh5lw0" path="res://control/day_night_controller.gd" id="1_521lt"]
 
-[node name="DayNightController" type="Node2D" unique_id=976398378]
+[sub_resource type="Animation" id="Animation_w8jbu"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DirectionalLight2D:energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_521lt"]
+resource_name = "sunrise"
+length = 8.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DirectionalLight2D:energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.3, 1.0]
+}
+
+[sub_resource type="Animation" id="Animation_n6lhb"]
+resource_name = "sunset"
+length = 8.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DirectionalLight2D:energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.3]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_w8jbu"]
+_data = {
+&"RESET": SubResource("Animation_w8jbu"),
+&"sunrise": SubResource("Animation_521lt"),
+&"sunset": SubResource("Animation_n6lhb")
+}
+
+[node name="DayNightController" type="Node2D" unique_id=976398378 node_paths=PackedStringArray("day_night_timer", "sun_light", "anim_player")]
 script = ExtResource("1_521lt")
+day_night_timer = NodePath("DayNightTimer")
+sun_light = NodePath("DirectionalLight2D")
+anim_player = NodePath("AnimationPlayer")
+day_length = 45.0
+night_length = 30.0
 
 [node name="DayNightTimer" type="Timer" parent="." unique_id=130503778]
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=814855155]
-visible = false
 color = Color(0.08235294, 0.11372549, 0.15686275, 1)
+
+[node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=1837692078]
+height = 0.75
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=259704081]
+libraries/ = SubResource("AnimationLibrary_w8jbu")
+
+[connection signal="timeout" from="DayNightTimer" to="." method="_on_day_night_timer_timeout"]

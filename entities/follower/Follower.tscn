@@ -110,7 +110,6 @@ visible = false
 position = Vector2(0, -16)
 
 [node name="PurchaseInfo" parent="." unique_id=1024701618 instance=ExtResource("8_kd301")]
-visible = false
 position = Vector2(0, -16)
 
 [node name="ThetanProgress" parent="." unique_id=936601030 instance=ExtResource("10_apopa")]

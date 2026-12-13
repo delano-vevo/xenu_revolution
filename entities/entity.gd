@@ -29,6 +29,7 @@ func _on_mouse_area_clicked() -> void:
 	if (can_buy()):
 		if (Global.get_main().thetans >= thetan_cost):
 			Global.get_main().thetans -= thetan_cost
+			Global.get_main().update_thetan_counter()
 			bought = true
 
 ## Criteria for purchasing this unit; can be specialized in children

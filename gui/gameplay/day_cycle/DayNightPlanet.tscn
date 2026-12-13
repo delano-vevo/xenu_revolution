@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://c2dj1ud4gufou"]
+
+[ext_resource type="Texture2D" uid="uid://dvhoqk7eaxg0n" path="res://gui/assets/planet_map.png" id="1_6dj4f"]
+[ext_resource type="Texture2D" uid="uid://bda1jdflymx08" path="res://gui/assets/planet_map_ambient.png" id="2_fojsk"]
+[ext_resource type="Script" uid="uid://dum1rj0degkwe" path="res://gui/gameplay/day_cycle/day_night_planet.gd" id="3_5eb20"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6dj4f"]
+albedo_texture = ExtResource("1_6dj4f")
+normal_enabled = true
+normal_scale = 0.5
+normal_texture = ExtResource("2_fojsk")
+
+[node name="DayNightPlanet" type="SubViewportContainer" unique_id=1700230930 node_paths=PackedStringArray("planet", "sun_light")]
+custom_minimum_size = Vector2(64, 64)
+custom_maximum_size = Vector2(64, 64)
+offset_right = 64.0
+offset_bottom = 64.0
+stretch = true
+script = ExtResource("3_5eb20")
+planet = NodePath("SubViewport/DayNightPlanet")
+sun_light = NodePath("SubViewport/DirectionalLight3D")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=767985873]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(64, 64)
+render_target_update_mode = 4
+
+[node name="DayNightPlanet" type="CSGSphere3D" parent="SubViewport" unique_id=1473077078]
+transform = Transform3D(-0.099231035, 0, 0.9950645, 0, 1, 0, -0.9950645, 0, -0.099231035, 0, 0, 0)
+radial_segments = 16
+rings = 8
+material = SubResource("StandardMaterial3D_6dj4f")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="SubViewport" unique_id=1877406200]
+light_energy = 0.9
+
+[node name="AmbientMoonlight" type="DirectionalLight3D" parent="SubViewport" unique_id=1028162996]
+light_energy = 0.05
+light_indirect_energy = 0.0
+
+[node name="Camera3D" type="Camera3D" parent="SubViewport" unique_id=591402031]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.0271438)

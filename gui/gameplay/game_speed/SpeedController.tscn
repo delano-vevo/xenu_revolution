@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://bxb3o0ug1sfk"]
+
+[ext_resource type="Script" uid="uid://0rboi061jrle" path="res://gui/gameplay/game_speed/speed_controller.gd" id="1_jcrhu"]
+[ext_resource type="Texture2D" uid="uid://cupgvu3i4q7rm" path="res://gui/assets/speed/pause_button.png" id="2_3ldlb"]
+[ext_resource type="Texture2D" uid="uid://bomsph1i3fa8i" path="res://gui/assets/speed/play_button.png" id="3_lrakq"]
+[ext_resource type="Texture2D" uid="uid://po4d50rhsxeb" path="res://gui/assets/speed/2x_button.png" id="4_3dmvu"]
+[ext_resource type="Texture2D" uid="uid://bvbplni7wgjis" path="res://gui/assets/speed/4x_button.png" id="5_7h2hc"]
+
+[node name="SpeedController" type="HBoxContainer" unique_id=140531443]
+process_mode = 3
+custom_minimum_size = Vector2(68, 0)
+alignment = 1
+script = ExtResource("1_jcrhu")
+
+[node name="ButtonPause" type="TextureButton" parent="." unique_id=2091056287]
+layout_mode = 2
+texture_normal = ExtResource("2_3ldlb")
+
+[node name="ButtonNormal" type="TextureButton" parent="." unique_id=2113601114]
+layout_mode = 2
+texture_normal = ExtResource("3_lrakq")
+
+[node name="Button2x" type="TextureButton" parent="." unique_id=1706080536]
+layout_mode = 2
+texture_normal = ExtResource("4_3dmvu")
+
+[node name="Button4x" type="TextureButton" parent="." unique_id=701213893]
+layout_mode = 2
+texture_normal = ExtResource("5_7h2hc")
+
+[connection signal="pressed" from="ButtonPause" to="." method="set_speed_paused"]
+[connection signal="pressed" from="ButtonNormal" to="." method="set_speed_normal"]
+[connection signal="pressed" from="Button2x" to="." method="set_speed_2x"]
+[connection signal="pressed" from="Button4x" to="." method="set_speed_4x"]
