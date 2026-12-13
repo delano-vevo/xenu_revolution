@@ -1,8 +1,17 @@
 [gd_scene format=3 uid="uid://btyjuvq4gh4t5"]
 
 [ext_resource type="Script" uid="uid://bwjj0ypuk8qkn" path="res://levels/level.gd" id="1_exdx3"]
+[ext_resource type="Texture2D" uid="uid://droy135n362vk" path="res://levels/assets/sidewalk.png" id="2_7qa8t"]
 
 [node name="Sidewalk" type="Node2D" unique_id=632162115]
 script = ExtResource("1_exdx3")
-follower_zones = Array[Rect2]([Rect2(104, 88, 112, 40)])
+follower_zones = Array[Rect2]([Rect2(112, 60, 96, 40)])
+targ_pos_rect = Rect2(96, 114, 128, 42)
+spawn_y_min = 114.0
+spawn_y_max = 156.0
 metadata/_custom_type_script = "uid://bwjj0ypuk8qkn"
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1272829386]
+z_index = -100
+texture = ExtResource("2_7qa8t")
+offset = Vector2(160, 120)

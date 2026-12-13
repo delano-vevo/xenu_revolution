@@ -3,11 +3,33 @@ extends Node2D
 ## Implements an area for the game, progressed through upgrades; encapsulates data for
 ## positioning of units and obstacles, among other things
 
+## Constants
+const SPAWN_MARGIN: float = 16.0 ## The offscreen margin where units will spawn
+
 ## An array of rectangles in which followers can stand as they generate their Thetans
 @export var follower_zones: Array[Rect2]
+## A zone on the screen where potential new followers gather to be recruited
+@export var targ_pos_rect: Rect2
+@export var spawn_y_min: float ## The minimum Y spawn position for new units
+@export var spawn_y_max: float ## The maximum Y spawn position for new units
 
 ## Get a valid random point within a follower zone
 func get_random_worship_position() -> Vector2:
 	var rect: Rect2 = follower_zones[randi_range(0, follower_zones.size()-1)]
 	return Vector2(randf_range(rect.position.x, rect.position.x + rect.size.x),
 					randf_range(rect.position.y, rect.position.y + rect.size.y))
+
+func set_unit_spawn_position(new_unit: Entity) -> void:
+	# Randomly assign the new unit to the left or right side
+	var which_side: int = randi_range(0,1)
+	if (which_side == 0): # Left
+		new_unit.global_position.x = -SPAWN_MARGIN
+	else: # Right
+		new_unit.global_position.x = Global.LEVEL_SIZE.x + SPAWN_MARGIN
+	# Randomize the new unit's spawn Y position within bounds
+	new_unit.global_position.y = randf_range(spawn_y_min, spawn_y_max)
+	# Assign the new unit a target move position in the middle of the screen
+	new_unit.targ_pos = Vector2(
+		randf_range(targ_pos_rect.position.x, targ_pos_rect.position.x + targ_pos_rect.size.x),
+		randf_range(targ_pos_rect.position.y, targ_pos_rect.position.y + targ_pos_rect.size.y)
+	)
