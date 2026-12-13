@@ -16,3 +16,7 @@ func state_entered(_parent: Entity) -> void:
 	pass
 func state_exited(_parent: Entity) -> void:
 	pass
+
+# Determine whether this is the current state
+func is_current_state() -> bool:
+	return get_parent().current_state == self

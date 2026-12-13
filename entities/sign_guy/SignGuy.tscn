@@ -1,0 +1,144 @@
+[gd_scene format=3 uid="uid://twn8qbtp2djq"]
+
+[ext_resource type="Script" uid="uid://bbmkhdhav8brj" path="res://entities/sign_guy/sign_guy.gd" id="1_nhmat"]
+[ext_resource type="Texture2D" uid="uid://bqrspw8ay1kqo" path="res://entities/assets/sign_guy.png" id="2_4su3h"]
+[ext_resource type="PackedScene" uid="uid://darenexjny4vj" path="res://entities/components/MouseArea.tscn" id="2_dfm8v"]
+[ext_resource type="PackedScene" uid="uid://bjwgpdar8tnco" path="res://entities/components/purchase/PurchaseInfo.tscn" id="3_avpiu"]
+[ext_resource type="Script" uid="uid://c8jk3cyhhb7it" path="res://entities/components/state_machine/state_machine.gd" id="4_i6fk0"]
+[ext_resource type="Script" uid="uid://bjo2oy3qj54rq" path="res://entities/follower/state_machine/follower_state_walk.gd" id="6_nhmat"]
+[ext_resource type="Script" uid="uid://cymfmdw4fgih8" path="res://entities/follower/state_machine/follower_state_idle.gd" id="7_k1gwl"]
+[ext_resource type="Script" uid="uid://bekuw28tfctjy" path="res://entities/sign_guy/sign_guy_state_worship.gd" id="8_nhmat"]
+[ext_resource type="PackedScene" uid="uid://iiumhflhqgtf" path="res://entities/components/purchase/BuyPrompt.tscn" id="9_k1gwl"]
+
+[sub_resource type="Animation" id="Animation_0pxct"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_k1gwl"]
+resource_name = "walk"
+length = 0.3
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -2)]
+}
+
+[sub_resource type="Animation" id="Animation_0n7bp"]
+resource_name = "worship"
+length = 0.65
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.13333334, 0.26666668, 0.53333336),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0pxct"]
+_data = {
+&"RESET": SubResource("Animation_0pxct"),
+&"walk": SubResource("Animation_k1gwl"),
+&"worship": SubResource("Animation_0n7bp")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dfm8v"]
+size = Vector2(12, 16)
+
+[node name="SignGuy" type="Node2D" unique_id=1990764418 node_paths=PackedStringArray("walk_state", "idle_state", "buy_prompt", "anim_player", "mouse_area", "state_machine", "sprite", "purchase_info") groups=["entities"]]
+script = ExtResource("1_nhmat")
+walk_state = NodePath("StateMachine/Walk")
+idle_state = NodePath("StateMachine/Idle")
+buy_prompt = NodePath("BuyPrompt")
+anim_player = NodePath("AnimationPlayer")
+mouse_area = NodePath("MouseArea")
+state_machine = NodePath("StateMachine")
+sprite = NodePath("Sprite2D")
+purchase_info = NodePath("PurchaseInfo")
+thetan_cost = 12.0
+metadata/_custom_type_script = "uid://bsiv1gihuv85w"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1108151739]
+texture = ExtResource("2_4su3h")
+offset = Vector2(4, -14)
+hframes = 4
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=590400194]
+libraries/ = SubResource("AnimationLibrary_0pxct")
+
+[node name="MouseArea" parent="." unique_id=2056580353 instance=ExtResource("2_dfm8v")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MouseArea" unique_id=1448032974]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_dfm8v")
+
+[node name="StateMachine" type="Node" parent="." unique_id=1540592641 node_paths=PackedStringArray("current_state", "parent")]
+script = ExtResource("4_i6fk0")
+current_state = NodePath("Walk")
+parent = NodePath("..")
+metadata/_custom_type_script = "uid://c8jk3cyhhb7it"
+
+[node name="Walk" type="Node" parent="StateMachine" unique_id=939577305 node_paths=PackedStringArray("idle_state", "worship_state")]
+script = ExtResource("6_nhmat")
+idle_state = NodePath("../Idle")
+worship_state = NodePath("../Worship")
+metadata/_custom_type_script = "uid://detr23mydecll"
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=690854702 node_paths=PackedStringArray("walk_state", "worship_state", "idle_timer")]
+script = ExtResource("7_k1gwl")
+walk_state = NodePath("../Walk")
+worship_state = NodePath("../Worship")
+idle_timer = NodePath("IdleTimer")
+metadata/_custom_type_script = "uid://detr23mydecll"
+
+[node name="IdleTimer" type="Timer" parent="StateMachine/Idle" unique_id=1300612575]
+wait_time = 5.0
+
+[node name="Worship" type="Node" parent="StateMachine" unique_id=1539726670]
+script = ExtResource("8_nhmat")
+metadata/_custom_type_script = "uid://detr23mydecll"
+
+[node name="BuyPrompt" parent="." unique_id=584317681 instance=ExtResource("9_k1gwl")]
+visible = false
+position = Vector2(0, -16)
+
+[node name="PurchaseInfo" parent="." unique_id=1024701618 instance=ExtResource("3_avpiu")]
+position = Vector2(-2, -16)
+
+[connection signal="timeout" from="StateMachine/Idle/IdleTimer" to="." method="_on_idle_timer_timeout"]

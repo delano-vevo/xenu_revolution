@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bjwgpdar8tnco"]
+
+[ext_resource type="Script" uid="uid://d1fg30t0hs75h" path="res://entities/components/purchase/purchase_info.gd" id="1_epiw2"]
+[ext_resource type="Texture2D" uid="uid://b66e733ty2kmi" path="res://gui/assets/thetan_counter.png" id="2_3jwls"]
+
+[node name="PurchaseInfo" type="Node2D" unique_id=1024701618 node_paths=PackedStringArray("cost_label")]
+texture_filter = 1
+script = ExtResource("1_epiw2")
+cost_label = NodePath("CostLabel")
+
+[node name="Background" type="Polygon2D" parent="." unique_id=662713964]
+color = Color(0.47843137, 0.21176471, 0.48235294, 1)
+polygon = PackedVector2Array(-18, -2, 22, -2, 22, 18, -18, 18)
+
+[node name="CostLabel" type="Label" parent="." unique_id=920733861]
+texture_filter = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_right = 20.0
+offset_bottom = 19.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 18
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1902876200]
+position = Vector2(-8, 8)
+texture = ExtResource("2_3jwls")

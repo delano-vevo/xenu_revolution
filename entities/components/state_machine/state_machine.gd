@@ -19,12 +19,12 @@ func change_state(new_state: State) -> void:
 	current_state.state_entered(parent)
 
 # Propogate update & fixed update calls to the currently active state
-func process(delta: float) -> void:
+func _process(delta: float) -> void:
 	var state_result: State = current_state.process(delta, parent)
 	if (state_result):
 		change_state(state_result)
 	
-func physics_process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	var state_result: State = current_state.physics_process(delta, parent)
 	if (state_result):
 		change_state(state_result)

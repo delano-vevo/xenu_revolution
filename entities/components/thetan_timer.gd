@@ -10,9 +10,13 @@ extends Timer
 
 ## Initialize
 func _ready() -> void:
-	start(thetan_wait)
+	start(get_thetan_wait())
 
 ## On timeout, generate thetans and reset the countdown
 func _on_timeout() -> void:
 	parent.thetans_gained.emit(thetan_gen, parent)
-	start(thetan_wait)
+	start(get_thetan_wait())
+
+## Applies all necessary modifiers to the cooldown time
+func get_thetan_wait() -> float:
+	return Global.get_main().get_reduced_cooldown(thetan_wait)

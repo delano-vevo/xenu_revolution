@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://c5dojqfnfwoas"]
+
+[ext_resource type="Script" uid="uid://c3l60rxvh5lw0" path="res://control/day_night_controller.gd" id="1_521lt"]
+
+[node name="DayNightController" type="Node2D" unique_id=976398378]
+script = ExtResource("1_521lt")
+
+[node name="DayNightTimer" type="Timer" parent="." unique_id=130503778]
