@@ -14,6 +14,8 @@ const SPAWN_Y_MAX: float = 192.0
 func _input(_event: InputEvent) -> void:
 	if (Input.is_action_just_pressed("debug_1")):
 		spawn_unit(LoadResources.FOLLOWER_TSCN)
+	elif (Input.is_action_just_pressed("debug_2")):
+		spawn_unit(LoadResources.SIGNGUY_TSCN)
 
 ## Spawn a unit of the provided type
 func spawn_unit(unit_type: PackedScene) -> Entity:

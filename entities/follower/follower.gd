@@ -5,6 +5,8 @@ extends Entity
 ## Child nodes
 @export var walk_state: State
 @export var idle_state: State
+@export var buy_prompt: BuyPrompt
+@export var thetan_progress: ThetanProgress
 
 ## Initialize
 func _ready() -> void:
@@ -17,9 +19,9 @@ func _on_idle_timer_timeout() -> void:
 	# Update target position
 	var which_side: int = randi_range(0,1)
 	if (which_side == 0): # Left
-		targ_pos.x = -Global.OFFSCREEN_MARGIN
+		targ_pos.x = -Global.OFFSCREEN_MARGIN - 2 # Add some extra offset to trigger queue_free() on arrival
 	else: # Right
-		targ_pos.x = Global.LEVEL_SIZE.x + Global.OFFSCREEN_MARGIN
+		targ_pos.x = Global.LEVEL_SIZE.x + Global.OFFSCREEN_MARGIN + 2
 	# Set the state machine
 	state_machine.change_state(walk_state)
 

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://btyjuvq4gh4t5"]
+
+[ext_resource type="Script" uid="uid://bwjj0ypuk8qkn" path="res://levels/level.gd" id="1_exdx3"]
+
+[node name="Sidewalk" type="Node2D" unique_id=632162115]
+script = ExtResource("1_exdx3")
+follower_zones = Array[Rect2]([Rect2(104, 88, 112, 40)])
+metadata/_custom_type_script = "uid://bwjj0ypuk8qkn"

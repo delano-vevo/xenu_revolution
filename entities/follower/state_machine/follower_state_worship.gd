@@ -7,3 +7,6 @@ func state_entered(parent: Entity) -> void:
 	timer.thetan_wait = 4.0
 	timer.thetan_gen = 1.0
 	parent.add_child(timer)
+	parent.anim_player.play("RESET")
+	parent.thetan_progress.timer = timer
+	parent.thetan_progress.visible = true

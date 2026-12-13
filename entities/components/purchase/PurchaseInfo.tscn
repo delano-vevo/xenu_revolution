@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://b66e733ty2kmi" path="res://gui/assets/thetan_counter.png" id="2_3jwls"]
 
 [node name="PurchaseInfo" type="Node2D" unique_id=1024701618 node_paths=PackedStringArray("cost_label")]
+texture_filter = 1
 script = ExtResource("1_epiw2")
 cost_label = NodePath("CostLabel")
 
