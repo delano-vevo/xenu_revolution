@@ -5,8 +5,10 @@
 [ext_resource type="PackedScene" uid="uid://c2dj1ud4gufou" path="res://gui/gameplay/day_cycle/DayNightPlanet.tscn" id="3_3p4hq"]
 [ext_resource type="Texture2D" uid="uid://d4dkvca1puds4" path="res://gui/assets/day_night_frame.png" id="4_kt6s8"]
 [ext_resource type="PackedScene" uid="uid://bxb3o0ug1sfk" path="res://gui/gameplay/game_speed/SpeedController.tscn" id="5_dsg5f"]
+[ext_resource type="PackedScene" uid="uid://c080otsemvh4v" path="res://gui/gameplay/unit_info/UnitInfo.tscn" id="6_1trqo"]
+[ext_resource type="PackedScene" uid="uid://kvijyq8pq41p" path="res://gui/gameplay/unit_count/UnitCount.tscn" id="7_4qb66"]
 
-[node name="GameplayGUI" type="Control" unique_id=2132932741 node_paths=PackedStringArray("thetan_counter", "day_night_planet", "day_count_label")]
+[node name="GameplayGUI" type="Control" unique_id=2132932741 node_paths=PackedStringArray("thetan_counter", "day_night_planet", "day_count_label", "unit_info", "unit_count")]
 custom_minimum_size = Vector2(320, 240)
 custom_maximum_size = Vector2(320, 240)
 layout_mode = 3
@@ -18,6 +20,8 @@ script = ExtResource("1_knrm4")
 thetan_counter = NodePath("ThetanCounter")
 day_night_planet = NodePath("DayNightFrame/DayNightPlanet")
 day_count_label = NodePath("DayNightFrame/DayCountLabel")
+unit_info = NodePath("UnitInfo")
+unit_count = NodePath("UnitCount")
 
 [node name="ThetanCounter" parent="." unique_id=795013685 instance=ExtResource("2_ekwid")]
 layout_mode = 1
@@ -85,3 +89,9 @@ offset_left = -33.0
 offset_top = 75.0
 offset_right = 35.0
 offset_bottom = 87.0
+
+[node name="UnitInfo" parent="." unique_id=1769018247 instance=ExtResource("6_1trqo")]
+layout_mode = 1
+
+[node name="UnitCount" parent="." unique_id=1431944889 instance=ExtResource("7_4qb66")]
+layout_mode = 1

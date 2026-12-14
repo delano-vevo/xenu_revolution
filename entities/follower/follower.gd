@@ -7,15 +7,24 @@ extends Entity
 @export var idle_state: State
 @export var buy_prompt: BuyPrompt
 @export var thetan_progress: ThetanProgress
+@export var invalid_pos: Sprite2D
+
+## Gameplay variables
+@export var thetan_wait: float = 4.0
+@export var thetan_gen: float = 1.0
+
+## Internal variables
+@onready var thetan_timer: ThetanTimer
 
 ## Initialize
 func _ready() -> void:
+	# Start animating
 	anim_player.play("walk")
+	# Invoke default entity constructor
 	super()
 
 ## Timeout signal from idle state; if still idling, walk off the screen
 func _on_idle_timer_timeout() -> void:
-	print("Too late! Leaving now...")
 	# Update target position
 	var which_side: int = randi_range(0,1)
 	if (which_side == 0): # Left
@@ -28,3 +37,7 @@ func _on_idle_timer_timeout() -> void:
 ## Override buying criteria
 func can_buy() -> bool:
 	return (super() and state_machine.current_state == idle_state)
+
+## Description string
+func desc_str() -> String:
+	return "Generates %.0f Thetans every %.2f seconds" % [Global.get_main().get_thetans_gained(thetan_gen), Global.get_main().get_reduced_cooldown(thetan_wait)]

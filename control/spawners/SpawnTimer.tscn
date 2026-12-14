@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://d1shahvi4acxk"]
+
+[ext_resource type="Script" uid="uid://cpeg6jmlf4ns8" path="res://control/spawners/spawn_timer.gd" id="1_3qg4q"]
+
+[node name="SpawnTimer" type="Timer" unique_id=799492505]
+one_shot = true
+script = ExtResource("1_3qg4q")
+
+[connection signal="timeout" from="." to="." method="_on_timeout"]

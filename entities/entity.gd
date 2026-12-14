@@ -5,6 +5,8 @@ extends Node2D
 ## Signals
 @warning_ignore("unused_signal") # Warning suppressed, as this is called from child nodes
 signal thetans_gained(amount: float, entity: Entity) ## Signalled when the Entity generates Thetans
+signal entity_added ## Called when this Entity joins the player's followers
+signal entity_removed ## Called when this Entity gets destroyed
 
 ## Child nodes
 @export var anim_player: AnimationPlayer
@@ -28,9 +30,12 @@ func _ready() -> void:
 func _on_mouse_area_clicked() -> void:
 	if (can_buy()):
 		if (Global.get_main().thetans >= thetan_cost):
+			# Deduct cost and purchase unit
 			Global.get_main().thetans -= thetan_cost
 			Global.get_main().update_thetan_counter()
 			bought = true
+			# Update the tracker for entity count
+			entity_added.emit()
 
 ## Criteria for purchasing this unit; can be specialized in children
 func can_buy() -> bool:
@@ -39,3 +44,7 @@ func can_buy() -> bool:
 ## Helper function for thetan FX - accounts for sprite offset
 func thetan_position() -> Vector2:
 	return global_position + sprite.offset
+
+## Returns a String w/ a verbose description of this unit's abilities
+func desc_str() -> String:
+	return "ERROR: This a base method that should be overridden IN EVERY CASE!"

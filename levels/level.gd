@@ -19,6 +19,15 @@ func get_random_worship_position() -> Vector2:
 	return Vector2(randf_range(rect.position.x, rect.position.x + rect.size.x),
 					randf_range(rect.position.y, rect.position.y + rect.size.y))
 
+## Checks whether a given point is a valid position for a follower
+func is_follower_position_valid(pos: Vector2) -> bool:
+	for rect in follower_zones:
+		if rect.has_point(pos):
+			return true
+	# No success indicated - failure
+	return false
+
+## Gives a unit a random spawn position in the level
 func set_unit_spawn_position(new_unit: Entity) -> void:
 	# Randomly assign the new unit to the left or right side
 	var which_side: int = randi_range(0,1)

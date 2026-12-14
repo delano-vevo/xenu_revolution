@@ -15,6 +15,7 @@ const MAX_COOLDOWN_REDUCTION = 0.9 ## The maximum percentage cooldown reduction 
 # TODO: should this be a flat additive percentage, or an array of percentages added in sequence for asymptotic reduction over linear?
 # Will play with this in a future branch, for now just get shit working lmao
 @onready var cooldown_reduction: float = 0.0 ## The amount of cooldown reduction applied to all timers
+@onready var base_thetans: float = 0.0 ## A base number of Thetans added to every thetan generation
 @onready var days_elapsed: int = 1 ## The number of days since the start of the run (indexed from 1)
 
 ## Initialize
@@ -25,16 +26,33 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	# Update day/night cycle GUI
 	gameplay_gui.day_night_planet.set_day_progress(day_night_controller.get_day_progress_percentage())
+	# Poll for mouse over for unit info GUI
+	# TODO: this might be horribly inefficient, can't imagine it will matter on desktop
+	# but this will need tested in a web build EXPEDITIOUSLY
+	var show_mouse_over: bool = false
+	for entity in get_tree().get_nodes_in_group("entities"):
+		if (entity.mouse_area.mouse_over and entity.can_buy()):
+			gameplay_gui.unit_info.show_unit(entity)
+			show_mouse_over = true
+			break
+	if (!show_mouse_over):
+		gameplay_gui.unit_info.hide_panel()
 
 ## Called when an Entity generates Thetans
 func _on_thetans_gained(amount: float, entity: Entity) -> void:
-	thetans += amount
+	# Apply base thetan boost to the provided amount
+	thetans += get_thetans_gained(amount)
+	# Generate the FX for Thetan gain
 	var thetan = LoadResources.THETAN_TSCN.instantiate()
 	thetan.global_position = entity.thetan_position()
 	add_child(thetan)
 	# Update the UI
 	# TODO: should this be done from thetan.gd instead to make the FX more contiguous with the UI?
 	update_thetan_counter()
+
+## Called to get the actual amount of Thetans generated from a base amount
+func get_thetans_gained(base: float) -> float:
+	return base + base_thetans
 
 ## Called to update the UI for the Thetan counter
 func update_thetan_counter() -> void:
@@ -45,10 +63,16 @@ func apply_cooldown_reduction(amount: float) -> void:
 	# Make sure amount is within reasonable bounds
 	if (amount > 0 and amount < 1):
 		cooldown_reduction = clampf(cooldown_reduction + amount, 0, MAX_COOLDOWN_REDUCTION)
+	print(cooldown_reduction)
 
 ## Applies cooldown reduction to a cooldown value and returns
 func get_reduced_cooldown(base_cooldown: float) -> float:
 	return base_cooldown * (1-cooldown_reduction)
+
+## Called from individual units to buff base Thetan generation rate
+func apply_base_thetan_gen(amount: float) -> void:
+	if (amount > 0):
+		base_thetans += amount
 
 ## End of the day - signalled from day night controller
 func _on_day_end() -> void:
@@ -59,3 +83,22 @@ func _on_day_start() -> void:
 	# Update the day counter internally & in GUI
 	days_elapsed += 1
 	gameplay_gui.set_day_count(days_elapsed)
+
+## Sets the GUI element to display unit previews for a specified unit
+func show_unit_info(unit: Entity):
+	gameplay_gui.unit_info.show_unit(unit)
+
+## Called when an Entity is added to the player's followers
+func _on_entity_added() -> void:
+	set_follower_count()
+## Called when an Entity is destroyed
+func _on_entity_removed() -> void:
+	set_follower_count()
+
+## Updates the GUI element counting the player's followers
+func set_follower_count() -> void:
+	var count: int = 0
+	for entity in get_tree().get_nodes_in_group("entities"):
+		if (entity.bought == true):
+			count += 1
+	gameplay_gui.unit_count.set_unit_count(count)

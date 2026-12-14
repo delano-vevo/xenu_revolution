@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cr7lhi1lu12ro"]
+
+[ext_resource type="Texture2D" uid="uid://cdhwvndegxabm" path="res://entities/assets/invalid_pos.png" id="1_h14o3"]
+
+[node name="InvalidPosWarning" type="Sprite2D" unique_id=413232033]
+visible = false
+modulate = Color(1, 1, 1, 0.78431374)
+texture = ExtResource("1_h14o3")

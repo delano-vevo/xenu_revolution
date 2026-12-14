@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://c080otsemvh4v"]
+
+[ext_resource type="Script" uid="uid://dlp73j0vuu1u4" path="res://gui/gameplay/unit_info/unit_info.gd" id="1_alt2t"]
+[ext_resource type="Texture2D" uid="uid://b66e733ty2kmi" path="res://gui/assets/thetan_counter.png" id="2_rjj4m"]
+
+[node name="UnitInfo" type="Control" unique_id=1769018247 node_paths=PackedStringArray("info_label", "cost_label")]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 3
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = -80.0
+offset_right = -32.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+script = ExtResource("1_alt2t")
+info_label = NodePath("InfoLabel")
+cost_label = NodePath("HBoxContainer/CostLabel")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1392932482]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.018000001
+anchor_right = 1.018
+anchor_bottom = 1.0
+offset_left = 0.12800026
+offset_right = -0.12799072
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.14117648, 0.08235294, 0.15294118, 0.6509804)
+
+[node name="InfoLabel" type="Label" parent="." unique_id=2036618717]
+texture_filter = 1
+custom_maximum_size = Vector2(270, -1)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.018000001
+anchor_right = 1.018
+anchor_bottom = 1.0
+offset_left = 16.128
+offset_right = -16.12799
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1641516226]
+layout_mode = 0
+offset_top = -16.0
+offset_right = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer" unique_id=2057161052]
+custom_minimum_size = Vector2(16, 16)
+custom_maximum_size = Vector2(16, 16)
+layout_mode = 2
+texture = ExtResource("2_rjj4m")
+
+[node name="CostLabel" type="Label" parent="HBoxContainer" unique_id=1727832412]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+vertical_alignment = 1

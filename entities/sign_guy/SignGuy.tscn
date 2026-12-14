@@ -7,8 +7,10 @@
 [ext_resource type="Script" uid="uid://c8jk3cyhhb7it" path="res://entities/components/state_machine/state_machine.gd" id="4_i6fk0"]
 [ext_resource type="Script" uid="uid://bjo2oy3qj54rq" path="res://entities/follower/state_machine/follower_state_walk.gd" id="6_nhmat"]
 [ext_resource type="Script" uid="uid://cymfmdw4fgih8" path="res://entities/follower/state_machine/follower_state_idle.gd" id="7_k1gwl"]
+[ext_resource type="Script" uid="uid://ctr2mnujq5pdp" path="res://entities/follower/state_machine/follower_state_grabbed.gd" id="8_0n7bp"]
 [ext_resource type="Script" uid="uid://bekuw28tfctjy" path="res://entities/sign_guy/sign_guy_state_worship.gd" id="8_nhmat"]
 [ext_resource type="PackedScene" uid="uid://iiumhflhqgtf" path="res://entities/components/purchase/BuyPrompt.tscn" id="9_k1gwl"]
+[ext_resource type="PackedScene" uid="uid://cr7lhi1lu12ro" path="res://entities/components/invalid_pos_warning.tscn" id="10_0pxct"]
 
 [sub_resource type="Animation" id="Animation_0pxct"]
 length = 0.001
@@ -81,11 +83,12 @@ _data = {
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dfm8v"]
 size = Vector2(12, 16)
 
-[node name="SignGuy" type="Node2D" unique_id=1990764418 node_paths=PackedStringArray("walk_state", "idle_state", "buy_prompt", "anim_player", "mouse_area", "state_machine", "sprite", "purchase_info") groups=["entities"]]
+[node name="SignGuy" type="Node2D" unique_id=1990764418 node_paths=PackedStringArray("walk_state", "idle_state", "buy_prompt", "invalid_pos", "anim_player", "mouse_area", "state_machine", "sprite", "purchase_info") groups=["entities"]]
 script = ExtResource("1_nhmat")
 walk_state = NodePath("StateMachine/Walk")
 idle_state = NodePath("StateMachine/Idle")
 buy_prompt = NodePath("BuyPrompt")
+invalid_pos = NodePath("InvalidPosWarning")
 anim_player = NodePath("AnimationPlayer")
 mouse_area = NodePath("MouseArea")
 state_machine = NodePath("StateMachine")
@@ -120,18 +123,25 @@ idle_state = NodePath("../Idle")
 worship_state = NodePath("../Worship")
 metadata/_custom_type_script = "uid://detr23mydecll"
 
-[node name="Idle" type="Node" parent="StateMachine" unique_id=690854702 node_paths=PackedStringArray("walk_state", "worship_state", "idle_timer")]
+[node name="Idle" type="Node" parent="StateMachine" unique_id=690854702 node_paths=PackedStringArray("walk_state", "worship_state", "grabbed_state", "idle_timer")]
 script = ExtResource("7_k1gwl")
 walk_state = NodePath("../Walk")
 worship_state = NodePath("../Worship")
+grabbed_state = NodePath("../Grabbed")
 idle_timer = NodePath("IdleTimer")
 metadata/_custom_type_script = "uid://detr23mydecll"
 
 [node name="IdleTimer" type="Timer" parent="StateMachine/Idle" unique_id=1300612575]
 wait_time = 5.0
 
-[node name="Worship" type="Node" parent="StateMachine" unique_id=1539726670]
+[node name="Worship" type="Node" parent="StateMachine" unique_id=1539726670 node_paths=PackedStringArray("grab_state")]
 script = ExtResource("8_nhmat")
+grab_state = NodePath("../Grabbed")
+metadata/_custom_type_script = "uid://detr23mydecll"
+
+[node name="Grabbed" type="Node" parent="StateMachine" unique_id=2081717063 node_paths=PackedStringArray("worship_state")]
+script = ExtResource("8_0n7bp")
+worship_state = NodePath("../Worship")
 metadata/_custom_type_script = "uid://detr23mydecll"
 
 [node name="BuyPrompt" parent="." unique_id=584317681 instance=ExtResource("9_k1gwl")]
@@ -139,6 +149,10 @@ visible = false
 position = Vector2(0, -16)
 
 [node name="PurchaseInfo" parent="." unique_id=1024701618 instance=ExtResource("3_avpiu")]
+visible = false
 position = Vector2(-2, -16)
+
+[node name="InvalidPosWarning" parent="." unique_id=413232033 instance=ExtResource("10_0pxct")]
+position = Vector2(0, -8)
 
 [connection signal="timeout" from="StateMachine/Idle/IdleTimer" to="." method="_on_idle_timer_timeout"]
