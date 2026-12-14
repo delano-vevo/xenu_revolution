@@ -9,4 +9,4 @@ extends Control
 
 ## Update day counter
 func set_day_count(days_elapsed: int) -> void:
-	day_count_label.set_text("Day " + str(days_elapsed))
+	day_count_label.set_text("DAY " + str(days_elapsed))
