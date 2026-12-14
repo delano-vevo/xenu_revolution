@@ -26,11 +26,22 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	# Update day/night cycle GUI
 	gameplay_gui.day_night_planet.set_day_progress(day_night_controller.get_day_progress_percentage())
+	# Poll for mouse over for unit info GUI
+	# TODO: this might be horribly inefficient, can't imagine it will matter on desktop
+	# but this will need tested in a web build EXPEDITIOUSLY
+	var show_mouse_over: bool = false
+	for entity in get_tree().get_nodes_in_group("entities"):
+		if (entity.mouse_area.mouse_over and entity.can_buy()):
+			gameplay_gui.unit_info.show_unit(entity)
+			show_mouse_over = true
+			break
+	if (!show_mouse_over):
+		gameplay_gui.unit_info.hide_panel()
 
 ## Called when an Entity generates Thetans
 func _on_thetans_gained(amount: float, entity: Entity) -> void:
 	# Apply base thetan boost to the provided amount
-	thetans += amount + base_thetans
+	thetans += get_thetans_gained(amount)
 	# Generate the FX for Thetan gain
 	var thetan = LoadResources.THETAN_TSCN.instantiate()
 	thetan.global_position = entity.thetan_position()
@@ -38,6 +49,10 @@ func _on_thetans_gained(amount: float, entity: Entity) -> void:
 	# Update the UI
 	# TODO: should this be done from thetan.gd instead to make the FX more contiguous with the UI?
 	update_thetan_counter()
+
+## Called to get the actual amount of Thetans generated from a base amount
+func get_thetans_gained(base: float) -> float:
+	return base + base_thetans
 
 ## Called to update the UI for the Thetan counter
 func update_thetan_counter() -> void:
@@ -68,3 +83,7 @@ func _on_day_start() -> void:
 	# Update the day counter internally & in GUI
 	days_elapsed += 1
 	gameplay_gui.set_day_count(days_elapsed)
+
+## Sets the GUI element to display unit previews for a specified unit
+func show_unit_info(unit: Entity):
+	gameplay_gui.unit_info.show_unit(unit)

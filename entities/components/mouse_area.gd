@@ -1,6 +1,7 @@
 class_name MouseArea
 extends Area2D
 ## An Area2D that detects mouseover & click in a provided shape
+## NOTE: this should ALWAYS be a DIRECT child of an Entity type!
 
 ## Signals
 signal clicked ## Emitted when this is clicked

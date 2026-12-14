@@ -95,7 +95,7 @@ _data = {
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oirs6"]
 size = Vector2(16, 16)
 
-[node name="Deacon" type="Node2D" unique_id=446466975 node_paths=PackedStringArray("walk_state", "idle_state", "buy_prompt", "invalid_pos", "anim_player", "mouse_area", "state_machine", "sprite", "purchase_info")]
+[node name="Deacon" type="Node2D" unique_id=446466975 node_paths=PackedStringArray("walk_state", "idle_state", "buy_prompt", "invalid_pos", "anim_player", "mouse_area", "state_machine", "sprite", "purchase_info") groups=["entities"]]
 script = ExtResource("1_jn3kq")
 walk_state = NodePath("StateMachine/Walk")
 idle_state = NodePath("StateMachine/Idle")

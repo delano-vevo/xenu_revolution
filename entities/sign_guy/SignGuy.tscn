@@ -149,6 +149,7 @@ visible = false
 position = Vector2(0, -16)
 
 [node name="PurchaseInfo" parent="." unique_id=1024701618 instance=ExtResource("3_avpiu")]
+visible = false
 position = Vector2(-2, -16)
 
 [node name="InvalidPosWarning" parent="." unique_id=413232033 instance=ExtResource("10_0pxct")]

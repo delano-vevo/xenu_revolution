@@ -39,3 +39,7 @@ func can_buy() -> bool:
 ## Helper function for thetan FX - accounts for sprite offset
 func thetan_position() -> Vector2:
 	return global_position + sprite.offset
+
+## Returns a String w/ a verbose description of this unit's abilities
+func desc_str() -> String:
+	return "ERROR: This a base method that should be overridden IN EVERY CASE!"
