@@ -4,3 +4,9 @@ extends Control
 
 ## Child nodes
 @export var thetan_counter: ThetanCounter
+@export var day_night_planet: DayNightPlanet
+@export var day_count_label: Label
+
+## Update day counter
+func set_day_count(days_elapsed: int) -> void:
+	day_count_label.set_text("DAY " + str(days_elapsed))

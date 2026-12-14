@@ -2,8 +2,11 @@
 
 [ext_resource type="Script" uid="uid://bi0fm10yqtqcv" path="res://gui/gameplay/gameplay_gui.gd" id="1_knrm4"]
 [ext_resource type="PackedScene" uid="uid://chdjk54o5hxtd" path="res://gui/gameplay/thetan_counter/ThetanCounter.tscn" id="2_ekwid"]
+[ext_resource type="PackedScene" uid="uid://c2dj1ud4gufou" path="res://gui/gameplay/day_cycle/DayNightPlanet.tscn" id="3_3p4hq"]
+[ext_resource type="Texture2D" uid="uid://d4dkvca1puds4" path="res://gui/assets/day_night_frame.png" id="4_kt6s8"]
+[ext_resource type="PackedScene" uid="uid://bxb3o0ug1sfk" path="res://gui/gameplay/game_speed/SpeedController.tscn" id="5_dsg5f"]
 
-[node name="GameplayGUI" type="Control" unique_id=2132932741 node_paths=PackedStringArray("thetan_counter")]
+[node name="GameplayGUI" type="Control" unique_id=2132932741 node_paths=PackedStringArray("thetan_counter", "day_night_planet", "day_count_label")]
 custom_minimum_size = Vector2(320, 240)
 custom_maximum_size = Vector2(320, 240)
 layout_mode = 3
@@ -13,8 +16,72 @@ offset_bottom = 240.0
 mouse_filter = 2
 script = ExtResource("1_knrm4")
 thetan_counter = NodePath("ThetanCounter")
+day_night_planet = NodePath("DayNightFrame/DayNightPlanet")
+day_count_label = NodePath("DayNightFrame/DayCountLabel")
 
 [node name="ThetanCounter" parent="." unique_id=795013685 instance=ExtResource("2_ekwid")]
 layout_mode = 1
 offset_top = 8.0
 offset_bottom = 8.0
+
+[node name="DayNightFrame" type="Control" parent="." unique_id=1739661719]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+
+[node name="PlanetBG" type="ColorRect" parent="DayNightFrame" unique_id=368290835]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -72.0
+offset_top = 16.0
+offset_right = -8.0
+offset_bottom = 80.0
+grow_horizontal = 0
+color = Color(0.03529412, 0.039215688, 0.078431375, 1)
+
+[node name="DayNightPlanet" parent="DayNightFrame" unique_id=1700230930 instance=ExtResource("3_3p4hq")]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -72.0
+offset_top = 16.0
+offset_right = -8.0
+offset_bottom = 80.0
+grow_horizontal = 0
+
+[node name="DayNightFrame" type="TextureRect" parent="DayNightFrame" unique_id=2099744729]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -74.0
+offset_top = 3.0
+offset_right = -6.0
+offset_bottom = 83.0
+grow_horizontal = 0
+texture = ExtResource("4_kt6s8")
+
+[node name="DayCountLabel" type="Label" parent="DayNightFrame" unique_id=1559251411]
+layout_mode = 0
+offset_left = -40.0
+offset_top = 6.0
+offset_right = 40.0
+offset_bottom = 22.0
+text = "DAY 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SpeedController" parent="DayNightFrame" unique_id=140531443 instance=ExtResource("5_dsg5f")]
+layout_mode = 0
+offset_left = -33.0
+offset_top = 75.0
+offset_right = 35.0
+offset_bottom = 87.0

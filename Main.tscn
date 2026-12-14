@@ -7,11 +7,15 @@
 [ext_resource type="PackedScene" uid="uid://c5dojqfnfwoas" path="res://control/DayNightController.tscn" id="5_3dxm6"]
 [ext_resource type="PackedScene" uid="uid://btyjuvq4gh4t5" path="res://levels/Sidewalk.tscn" id="6_3dxm6"]
 
-[node name="Main" type="Node2D" unique_id=1405748994 node_paths=PackedStringArray("gameplay_gui", "current_level")]
+[sub_resource type="Environment" id="Environment_3dxm6"]
+background_mode = 3
+
+[node name="Main" type="Node2D" unique_id=1405748994 node_paths=PackedStringArray("gameplay_gui", "current_level", "day_night_controller")]
 y_sort_enabled = true
 script = ExtResource("1_glv2v")
 gameplay_gui = NodePath("GUILayer/GameplayGUI")
 current_level = NodePath("Sidewalk")
+day_night_controller = NodePath("DayNightController")
 
 [node name="Preacher" parent="." unique_id=1659108133 instance=ExtResource("2_uu6xs")]
 position = Vector2(160, 72)
@@ -33,4 +37,9 @@ metadata/_edit_lock_ = true
 
 [node name="Sidewalk" parent="." unique_id=632162115 instance=ExtResource("6_3dxm6")]
 
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2059427047]
+environment = SubResource("Environment_3dxm6")
+
 [connection signal="thetans_gained" from="Preacher" to="." method="_on_thetans_gained"]
+[connection signal="day_end" from="DayNightController" to="." method="_on_day_end"]
+[connection signal="day_start" from="DayNightController" to="." method="_on_day_start"]
