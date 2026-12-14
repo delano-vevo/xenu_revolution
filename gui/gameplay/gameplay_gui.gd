@@ -7,6 +7,7 @@ extends Control
 @export var day_night_planet: DayNightPlanet
 @export var day_count_label: Label
 @export var unit_info: UnitInfo
+@export var unit_count: UnitCount
 
 ## Update day counter
 func set_day_count(days_elapsed: int) -> void:

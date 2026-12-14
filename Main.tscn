@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://26mopmj7ikkt" path="res://main.gd" id="1_glv2v"]
 [ext_resource type="PackedScene" uid="uid://c88sh30jmsauk" path="res://entities/preacher/Preacher.tscn" id="2_uu6xs"]
 [ext_resource type="PackedScene" uid="uid://cehmcg65no3lr" path="res://gui/gameplay/GameplayGUI.tscn" id="3_r0du0"]
-[ext_resource type="PackedScene" uid="uid://cjgu5ccrbcpml" path="res://control/UnitSpawner.tscn" id="4_fos0i"]
+[ext_resource type="PackedScene" uid="uid://cjgu5ccrbcpml" path="res://control/spawners/UnitSpawner.tscn" id="4_fos0i"]
 [ext_resource type="PackedScene" uid="uid://c5dojqfnfwoas" path="res://control/DayNightController.tscn" id="5_3dxm6"]
 [ext_resource type="PackedScene" uid="uid://btyjuvq4gh4t5" path="res://levels/Sidewalk.tscn" id="6_3dxm6"]
 

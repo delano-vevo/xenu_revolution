@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://kvijyq8pq41p"]
+
+[ext_resource type="Script" uid="uid://ghee30b1c268" path="res://gui/gameplay/unit_count/unit_count.gd" id="1_2ppdx"]
+[ext_resource type="Texture2D" uid="uid://dsivguxkr01aa" path="res://entities/assets/follower.png" id="2_1kge0"]
+
+[node name="UnitCount" type="Control" unique_id=1431944889 node_paths=PackedStringArray("count_label")]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_2ppdx")
+count_label = NodePath("HBoxContainer/CountLabel")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1892410968]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 76.0
+offset_bottom = 20.0
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer" unique_id=866684036]
+custom_minimum_size = Vector2(16, 16)
+custom_maximum_size = Vector2(16, 16)
+layout_mode = 2
+texture = ExtResource("2_1kge0")
+
+[node name="CountLabel" type="Label" parent="HBoxContainer" unique_id=710090163]
+texture_filter = 1
+layout_mode = 2
+text = "1"

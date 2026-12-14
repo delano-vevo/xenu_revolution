@@ -106,6 +106,7 @@ mouse_area = NodePath("MouseArea")
 state_machine = NodePath("StateMachine")
 sprite = NodePath("Sprite2D")
 purchase_info = NodePath("PurchaseInfo")
+thetan_cost = 25.0
 metadata/_custom_type_script = "uid://bsiv1gihuv85w"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=657227525]
@@ -152,6 +153,7 @@ metadata/_custom_type_script = "uid://detr23mydecll"
 
 [node name="IdleTimer" type="Timer" parent="StateMachine/Idle" unique_id=1791613751]
 wait_time = 5.0
+one_shot = true
 
 [node name="Worship" type="Node" parent="StateMachine" unique_id=1750446049]
 script = ExtResource("9_51l07")
@@ -161,3 +163,5 @@ metadata/_custom_type_script = "uid://detr23mydecll"
 script = ExtResource("10_51l07")
 worship_state = NodePath("../Worship")
 metadata/_custom_type_script = "uid://detr23mydecll"
+
+[connection signal="timeout" from="StateMachine/Idle/IdleTimer" to="." method="_on_idle_timer_timeout"]

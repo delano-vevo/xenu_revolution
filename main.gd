@@ -87,3 +87,18 @@ func _on_day_start() -> void:
 ## Sets the GUI element to display unit previews for a specified unit
 func show_unit_info(unit: Entity):
 	gameplay_gui.unit_info.show_unit(unit)
+
+## Called when an Entity is added to the player's followers
+func _on_entity_added() -> void:
+	set_follower_count()
+## Called when an Entity is destroyed
+func _on_entity_removed() -> void:
+	set_follower_count()
+
+## Updates the GUI element counting the player's followers
+func set_follower_count() -> void:
+	var count: int = 0
+	for entity in get_tree().get_nodes_in_group("entities"):
+		if (entity.bought == true):
+			count += 1
+	gameplay_gui.unit_count.set_unit_count(count)
