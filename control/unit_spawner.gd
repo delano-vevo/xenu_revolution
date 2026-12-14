@@ -12,6 +12,8 @@ func _input(_event: InputEvent) -> void:
 		spawn_unit(LoadResources.FOLLOWER_TSCN)
 	elif (Input.is_action_just_pressed("debug_2")):
 		spawn_unit(LoadResources.SIGNGUY_TSCN)
+	elif (Input.is_action_just_pressed("debug_3")):
+		spawn_unit(LoadResources.DEACON_TSCN)
 
 ## Spawn a unit of the provided type
 func spawn_unit(unit_type: PackedScene) -> Entity:

@@ -15,6 +15,7 @@ const MAX_COOLDOWN_REDUCTION = 0.9 ## The maximum percentage cooldown reduction 
 # TODO: should this be a flat additive percentage, or an array of percentages added in sequence for asymptotic reduction over linear?
 # Will play with this in a future branch, for now just get shit working lmao
 @onready var cooldown_reduction: float = 0.0 ## The amount of cooldown reduction applied to all timers
+@onready var base_thetans: float = 0.0 ## A base number of Thetans added to every thetan generation
 @onready var days_elapsed: int = 1 ## The number of days since the start of the run (indexed from 1)
 
 ## Initialize
@@ -28,7 +29,9 @@ func _process(_delta: float) -> void:
 
 ## Called when an Entity generates Thetans
 func _on_thetans_gained(amount: float, entity: Entity) -> void:
-	thetans += amount
+	# Apply base thetan boost to the provided amount
+	thetans += amount + base_thetans
+	# Generate the FX for Thetan gain
 	var thetan = LoadResources.THETAN_TSCN.instantiate()
 	thetan.global_position = entity.thetan_position()
 	add_child(thetan)
@@ -50,6 +53,11 @@ func apply_cooldown_reduction(amount: float) -> void:
 ## Applies cooldown reduction to a cooldown value and returns
 func get_reduced_cooldown(base_cooldown: float) -> float:
 	return base_cooldown * (1-cooldown_reduction)
+
+## Called from individual units to buff base Thetan generation rate
+func apply_base_thetan_gen(amount: float) -> void:
+	if (amount > 0):
+		base_thetans += amount
 
 ## End of the day - signalled from day night controller
 func _on_day_end() -> void:
