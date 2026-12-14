@@ -7,6 +7,7 @@ extends Entity
 @export var idle_state: State
 @export var buy_prompt: BuyPrompt
 @export var thetan_progress: ThetanProgress
+@export var invalid_pos: Sprite2D
 
 ## Initialize
 func _ready() -> void:

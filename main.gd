@@ -45,6 +45,7 @@ func apply_cooldown_reduction(amount: float) -> void:
 	# Make sure amount is within reasonable bounds
 	if (amount > 0 and amount < 1):
 		cooldown_reduction = clampf(cooldown_reduction + amount, 0, MAX_COOLDOWN_REDUCTION)
+	print(cooldown_reduction)
 
 ## Applies cooldown reduction to a cooldown value and returns
 func get_reduced_cooldown(base_cooldown: float) -> float:
