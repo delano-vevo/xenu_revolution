@@ -2,6 +2,13 @@ class_name Follower
 extends Entity
 ## Encompasses base functionalities for a bottom-level follower of Xenu
 
+## Signals
+# These are emitted from State children rather than this script itself
+@warning_ignore("unused_signal")
+signal grabbed
+@warning_ignore("unused_signal")
+signal released
+
 ## Child nodes
 @export var walk_state: State
 @export var idle_state: State

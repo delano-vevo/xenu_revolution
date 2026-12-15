@@ -68,7 +68,7 @@ sprite = NodePath("Sprite2D")
 purchase_info = NodePath("PurchaseInfo")
 thetan_cost = 5.0
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=871390670]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2096271693]
 texture = ExtResource("2_qrnmp")
 offset = Vector2(0, -8)
 

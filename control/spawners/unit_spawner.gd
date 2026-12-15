@@ -8,6 +8,9 @@ const TARG_POS_RECT: Rect2 = Rect2(Vector2(120, 144), Vector2(80, 48))
 ## The maximum number of concurrent entities waiting to be bought
 const MAX_STANDBY: int = 5
 
+## Child nodes
+@export var spawn_timers: Array[SpawnTimer]
+
 ## Gameplay variables
 ## Maintain an internal RNG node for weighted randomization
 @onready var rng: RandomNumberGenerator = RandomNumberGenerator.new()
@@ -52,8 +55,19 @@ func spawn_unit(unit_type: PackedScene) -> Entity:
 		new_unit.thetans_gained.connect(Global.get_main()._on_thetans_gained)
 		new_unit.entity_added.connect(Global.get_main()._on_entity_added)
 		new_unit.entity_removed.connect(Global.get_main()._on_entity_removed)
+		new_unit.grabbed.connect(Global.get_main()._on_follower_grabbed)
+		new_unit.released.connect(Global.get_main()._on_follower_released)
 		# Return a reference to the new unit
 		return new_unit
 	# No Entity spawned if MAX_STANDBY is exceeded
 	else:
 		return null
+
+## Tie spawns to day/night cycle w/ signals from controller
+func _on_day_start() -> void:
+	for timer in spawn_timers:
+		timer.stop()
+func _on_day_end() -> void:
+	for timer in spawn_timers:
+		# Reuse the timeout handler to restart the timer - may cause unexpected issues in some nebulous future that isn't currently my problem
+		timer._on_timeout()

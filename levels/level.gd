@@ -12,6 +12,8 @@ const SPAWN_MARGIN: float = 16.0 ## The offscreen margin where units will spawn
 @export var targ_pos_rect: Rect2
 @export var spawn_y_min: float ## The minimum Y spawn position for new units
 @export var spawn_y_max: float ## The maximum Y spawn position for new units
+@export var portal_pos: Vector2 ## The position where the Hungry Portal resides in the level
+@onready var draw_zones: bool = false ## Whether to draw the potential follower zones or not
 
 ## Get a valid random point within a follower zone
 func get_random_worship_position() -> Vector2:
@@ -42,3 +44,9 @@ func set_unit_spawn_position(new_unit: Entity) -> void:
 		randf_range(targ_pos_rect.position.x, targ_pos_rect.position.x + targ_pos_rect.size.x),
 		randf_range(targ_pos_rect.position.y, targ_pos_rect.position.y + targ_pos_rect.size.y)
 	)
+
+## Custom draw function w/ highlighting on follower placement zones
+func _draw() -> void:
+	if (draw_zones):
+		for zone in follower_zones:
+			draw_rect(zone, Color("4f8fba", 0.75))

@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://b4p1j8otliweq"]
+
+[ext_resource type="Script" uid="uid://cm01danikcf4a" path="res://portal/hungry_portal.gd" id="1_ufpb3"]
+[ext_resource type="Texture2D" uid="uid://bxv2ph6isbeuu" path="res://portal/portal.png" id="2_urdtb"]
+[ext_resource type="Texture2D" uid="uid://b6beea5bgo2ev" path="res://portal/portal_interior.png" id="3_owqcj"]
+
+[sub_resource type="Animation" id="Animation_urdtb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("InteriorSprite:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_ufpb3"]
+resource_name = "roil"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("InteriorSprite:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 6.2831855]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_urdtb"]
+_data = {
+&"RESET": SubResource("Animation_urdtb"),
+&"roil": SubResource("Animation_ufpb3")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_urdtb"]
+radius = 14.0
+
+[node name="HungryPortal" type="Area2D" unique_id=1723030775 node_paths=PackedStringArray("anim_player")]
+script = ExtResource("1_ufpb3")
+anim_player = NodePath("AnimationPlayer")
+
+[node name="BorderSprite" type="Sprite2D" parent="." unique_id=641112415]
+texture = ExtResource("2_urdtb")
+
+[node name="InteriorSprite" type="Sprite2D" parent="." unique_id=2022069741]
+texture = ExtResource("3_owqcj")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=236957086]
+libraries/ = SubResource("AnimationLibrary_urdtb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=95082060]
+shape = SubResource("CircleShape2D_urdtb")
