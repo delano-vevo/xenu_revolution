@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 Global="*uid://cth4x5ue6lj5t"
 LoadResources="*uid://bn10pdq1wiryx"
+Enum="*uid://csoo3586kg115"
 
 [display]
 

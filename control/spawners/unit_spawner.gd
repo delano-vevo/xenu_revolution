@@ -16,26 +16,20 @@ const MAX_STANDBY: int = 5
 @onready var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 ## Pull an array of unit types to instantiate from the LoadResources singleton
 @onready var spawn_tscn: Array[PackedScene] = [
-	LoadResources.FOLLOWER_TSCN,
-	LoadResources.SIGNGUY_TSCN,
-	LoadResources.DEACON_TSCN
+	LoadResources.FOLLOWER_TYPES[Enum.UnitType.FOLLOWER],
 ]
 ## To start, implementing a simple weighted randomization of the PackedScene resources
 ## stored in the array above; this can be made more robust later into the development cycle
-@export var spawn_weights: PackedFloat32Array = PackedFloat32Array([2,1,0.5])
-
-## Input handler (for testing inputs)
-func _input(_event: InputEvent) -> void:
-	if (Input.is_action_just_pressed("debug_1")):
-		spawn_unit(LoadResources.FOLLOWER_TSCN)
-	elif (Input.is_action_just_pressed("debug_2")):
-		spawn_unit(LoadResources.SIGNGUY_TSCN)
-	elif (Input.is_action_just_pressed("debug_3")):
-		spawn_unit(LoadResources.DEACON_TSCN)
+@export var spawn_weights: PackedFloat32Array = PackedFloat32Array([2])
 
 ## Spawn a random unit based on defined weights
 func spawn_random_unit() -> Entity:
 	return spawn_unit(spawn_tscn[rng.rand_weighted(spawn_weights)])
+
+## Adds a new type of unit to the randomized spawner
+func add_unit_type(unit_type: PackedScene, rand_weight: float) -> void:
+	spawn_tscn.append(unit_type)
+	spawn_weights.append(rand_weight)
 
 ## Spawn a unit of the provided type
 func spawn_unit(unit_type: PackedScene) -> Entity:
