@@ -9,18 +9,28 @@ const MAX_COOLDOWN_REDUCTION = 0.9 ## The maximum percentage cooldown reduction 
 @export var gameplay_gui: GameplayGUI
 @export var current_level: Level
 @export var day_night_controller: DayNightController
+@export var unit_spawner: UnitSpawner
+@onready var portal: HungryPortal # Set at runtime
+@export var todo_list: TodoList
 
 ## Gameplay variables
-@onready var thetans: float = 100.0 # TODO: float or int?
+@onready var thetans: float = 50.0 # TODO: float or int?
 # TODO: should this be a flat additive percentage, or an array of percentages added in sequence for asymptotic reduction over linear?
 # Will play with this in a future branch, for now just get shit working lmao
 @onready var cooldown_reduction: float = 0.0 ## The amount of cooldown reduction applied to all timers
 @onready var base_thetans: float = 0.0 ## A base number of Thetans added to every thetan generation
 @onready var days_elapsed: int = 1 ## The number of days since the start of the run (indexed from 1)
+@onready var objectives: Array[Objective]
 
 ## Initialize
 func _ready() -> void:
+	# Load in the Objectives
+	for obj in $Objectives.get_children():
+		if (obj is Objective):
+			objectives.append(obj)
+	# Initialize the UI elements
 	gameplay_gui.thetan_counter.set_thetan_count(thetans)
+	todo_list.initialize_list(objectives)
 
 ## Gameplay loop
 func _process(_delta: float) -> void:
@@ -37,6 +47,11 @@ func _process(_delta: float) -> void:
 			break
 	if (!show_mouse_over):
 		gameplay_gui.unit_info.hide_panel()
+
+## Input handler
+func _input(_event: InputEvent) -> void:
+	if (Input.is_action_just_pressed("toggle_list")):
+		todo_list.visible = !todo_list.visible # TODO: have an epic transition Tween here?
 
 ## Called when an Entity generates Thetans
 func _on_thetans_gained(amount: float, entity: Entity) -> void:
@@ -90,15 +105,39 @@ func show_unit_info(unit: Entity):
 
 ## Called when an Entity is added to the player's followers
 func _on_entity_added() -> void:
-	set_follower_count()
+	set_follower_count(get_follower_count())
 ## Called when an Entity is destroyed
 func _on_entity_removed() -> void:
-	set_follower_count()
+	set_follower_count(get_follower_count()-1) # Subtract 1 to account for the entity that just got deleted
 
-## Updates the GUI element counting the player's followers
-func set_follower_count() -> void:
+## Counts up and returns the number of followers the player has amassed
+func get_follower_count() -> int:
 	var count: int = 0
 	for entity in get_tree().get_nodes_in_group("entities"):
 		if (entity.bought == true):
 			count += 1
-	gameplay_gui.unit_count.set_unit_count(count)
+	print("Followers: " + str(count))
+	return count
+
+## Updates the GUI element counting the player's followers
+func set_follower_count(amount: int) -> void:
+	gameplay_gui.unit_count.set_unit_count(amount)
+
+## Checks all the completion conditions on active Objectives
+func check_objectives() -> void:
+	# Check the objectives
+	for objective in objectives:
+		if (!objective.complete):
+			objective.check_objective()
+	# Pass progress along to the UI
+	todo_list.update_progress()
+
+## Handles grab & release signals from Followers for placement zone rendering in Level
+func _on_follower_grabbed() -> void:
+	print("grabbed")
+	current_level.draw_zones = true
+	current_level.queue_redraw()
+func _on_follower_released() -> void:
+	print("released")
+	current_level.draw_zones = false
+	current_level.queue_redraw()

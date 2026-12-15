@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://bf5572gbrbdr"]
+
+[ext_resource type="Script" uid="uid://dkekbkvjpsgn0" path="res://gui/todo_list/todo_list.gd" id="1_tqytt"]
+[ext_resource type="Texture2D" uid="uid://x8xvfojdej3p" path="res://gui/assets/todo_list/todo_list.png" id="2_vdpuv"]
+
+[node name="TodoList" type="Control" unique_id=384553428 node_paths=PackedStringArray("item_container")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_tqytt")
+item_container = NodePath("ScrollContainer/TodoItemContainer")
+
+[node name="ListBG" type="TextureRect" parent="." unique_id=2012117738]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_vdpuv")
+
+[node name="Label" type="Label" parent="." unique_id=669828420]
+texture_filter = 1
+layout_mode = 0
+offset_left = 60.0
+offset_top = 12.0
+offset_right = 334.0
+offset_bottom = 40.0
+theme_override_colors/font_color = Color(0.0627451, 0.078431375, 0.12156863, 1)
+theme_override_font_sizes/font_size = 28
+text = "TO-DO LIST:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1949340334]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 46.0
+offset_right = 354.0
+offset_bottom = 346.0
+
+[node name="TodoItemContainer" type="VBoxContainer" parent="ScrollContainer" unique_id=1972213583]
+layout_mode = 2

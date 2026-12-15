@@ -48,3 +48,8 @@ func thetan_position() -> Vector2:
 ## Returns a String w/ a verbose description of this unit's abilities
 func desc_str() -> String:
 	return "ERROR: This a base method that should be overridden IN EVERY CASE!"
+
+## Called when the Entity gets fed to the hungry portal
+func fed_to_portal() -> void:
+	entity_removed.emit()
+	queue_free()

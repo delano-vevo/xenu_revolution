@@ -1,0 +1,22 @@
+class_name TodoList
+extends Control
+## Implements the to-do list of objectives given to the player
+
+## Child nodes
+@export var item_container: VBoxContainer ## Contains the individual items
+
+## Internal variables
+@onready var list_items: Array[TodoItem]
+
+## Initialize
+func initialize_list(objectives: Array[Objective]) -> void:
+	for obj in objectives:
+		var new_item: TodoItem = LoadResources.TODO_ITEM_TSCN.instantiate()
+		new_item.set_item(obj)
+		item_container.add_child(new_item)
+		list_items.append(new_item)
+
+## Update progress
+func update_progress() -> void:
+	for item in list_items:
+		item.update_progress()

@@ -2,6 +2,12 @@ extends State
 
 @export var worship_state: State
 
+func state_entered(parent: Entity) -> void:
+	parent.grabbed.emit()
+
+func state_exited(parent: Entity) -> void:
+	parent.released.emit()
+
 func process(_delta: float, parent: Entity) -> State:
 	# Move with the mouse
 	parent.global_position = parent.get_global_mouse_position()
@@ -12,6 +18,13 @@ func process(_delta: float, parent: Entity) -> State:
 		if (Input.is_action_just_released("grab_unit")):
 			# TODO: check for combos here if time allows for this feature
 			return worship_state
+	# Check if the follower is getting fed to the portal
+	elif (parent.mouse_area.get_overlapping_areas().has(Global.get_main().portal)):
+		parent.invalid_pos.visible = false
+		# Check if released - if so, feed it to the portal!
+		if (Input.is_action_just_released("grab_unit")):
+			parent.fed_to_portal()
+	# No valid placement conditions - prevent dropping and visually indicate on parent
 	else:
 		# Invalid position - indicate in parent
 		parent.invalid_pos.visible = true
