@@ -14,3 +14,7 @@ func check_objective() -> bool:
 ## Returns the player's progress towards this objective as a percent value [0..1]
 func objective_progress() -> float:
 	return 0.0
+
+## Returns a string description of this objective
+func desc_str() -> String:
+	return "This is base class code! This should be overridden and you should NOT be seeing it!"

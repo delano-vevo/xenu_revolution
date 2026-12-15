@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://bq5cxgslrshhp"]
+
+[ext_resource type="Script" uid="uid://cij2x4nn534n3" path="res://gui/todo_list/todo_item.gd" id="1_axx5e"]
+[ext_resource type="Texture2D" uid="uid://dacdoxs71x3y1" path="res://gui/assets/todo_list/todo_progress_bg.png" id="2_uml6f"]
+[ext_resource type="Texture2D" uid="uid://dsi0vd4hpx6wj" path="res://gui/assets/todo_list/todo_progress.png" id="3_nikr1"]
+
+[node name="TodoItem" type="Control" unique_id=135326680 node_paths=PackedStringArray("item_desc", "progress")]
+custom_minimum_size = Vector2(312, 84)
+custom_maximum_size = Vector2(312, 84)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 240.0
+offset_bottom = 64.0
+script = ExtResource("1_axx5e")
+item_desc = NodePath("ItemDesc")
+progress = NodePath("ItemProgress")
+
+[node name="ItemDesc" type="Label" parent="." unique_id=1893051466]
+texture_filter = 1
+custom_minimum_size = Vector2(312, 64)
+custom_maximum_size = Vector2(312, 64)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 82.0
+offset_right = -82.0
+offset_bottom = 16.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.0627451, 0.078431375, 0.12156863, 1)
+autowrap_mode = 3
+
+[node name="ItemProgress" type="TextureProgressBar" parent="." unique_id=2014037179]
+custom_minimum_size = Vector2(312, 14)
+custom_maximum_size = Vector2(312, 14)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -18.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 0
+texture_under = ExtResource("2_uml6f")
+texture_progress = ExtResource("3_nikr1")

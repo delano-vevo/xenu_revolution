@@ -12,3 +12,5 @@ const DEACON_TSCN: PackedScene = preload("res://entities/deacon/Deacon.tscn")
 const OBJECTIVES: Array[Script] = [
 	
 ]
+# UI nodes
+const TODO_ITEM_TSCN: PackedScene = preload("res://gui/todo_list/TodoItem.tscn")

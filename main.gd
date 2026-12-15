@@ -11,6 +11,7 @@ const MAX_COOLDOWN_REDUCTION = 0.9 ## The maximum percentage cooldown reduction 
 @export var day_night_controller: DayNightController
 @export var unit_spawner: UnitSpawner
 @onready var portal: HungryPortal # Set at runtime
+@export var todo_list: TodoList
 
 ## Gameplay variables
 @onready var thetans: float = 100.0 # TODO: float or int?
@@ -29,6 +30,7 @@ func _ready() -> void:
 			objectives.append(obj)
 	# Initialize the UI elements
 	gameplay_gui.thetan_counter.set_thetan_count(thetans)
+	todo_list.initialize_list(objectives)
 
 ## Gameplay loop
 func _process(_delta: float) -> void:
@@ -45,6 +47,11 @@ func _process(_delta: float) -> void:
 			break
 	if (!show_mouse_over):
 		gameplay_gui.unit_info.hide_panel()
+
+## Input handler
+func _input(_event: InputEvent) -> void:
+	if (Input.is_action_just_pressed("toggle_list")):
+		todo_list.visible = !todo_list.visible # TODO: have an epic transition Tween here?
 
 ## Called when an Entity generates Thetans
 func _on_thetans_gained(amount: float, entity: Entity) -> void:
@@ -109,6 +116,7 @@ func get_follower_count() -> int:
 	for entity in get_tree().get_nodes_in_group("entities"):
 		if (entity.bought == true):
 			count += 1
+	print("Followers: " + str(count))
 	return count
 
 ## Updates the GUI element counting the player's followers
@@ -117,9 +125,12 @@ func set_follower_count(amount: int) -> void:
 
 ## Checks all the completion conditions on active Objectives
 func check_objectives() -> void:
+	# Check the objectives
 	for objective in objectives:
 		if (!objective.complete):
 			objective.check_objective()
+	# Pass progress along to the UI
+	todo_list.update_progress()
 
 ## Handles grab & release signals from Followers for placement zone rendering in Level
 func _on_follower_grabbed() -> void:

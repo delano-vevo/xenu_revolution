@@ -15,3 +15,7 @@ func check_objective() -> bool:
 ## Applies the reward for completing this objective
 func objective_progress() -> float:
 	return Global.get_main().thetans / targ_thetan_count
+
+## Returns a string description of this reward
+func desc_str() -> String:
+	return "Accumulate %.2f total Thetans" % targ_thetan_count
