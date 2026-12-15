@@ -22,5 +22,13 @@ const OBJECTIVES: Array[Script] = [
 ]
 # UI nodes
 const TODO_ITEM_TSCN: PackedScene = preload("res://gui/todo_list/TodoItem.tscn")
+const BOON_SELECT_TSCN: PackedScene = preload("res://gui/boons/BoonSelect.tscn")
+const BOON_OPTION_TSCN: PackedScene = preload("res://gui/boons/BoonOption.tscn")
 # Levels
 const CHURCH_LVL_1: PackedScene = preload("res://levels/ChurchLvl1.tscn")
+# Boons
+const BOONS: Dictionary[Enum.BoonType, Resource] = {
+	Enum.BoonType.FOLLOWERS: preload("res://boons/boon_followers.gd"),
+	Enum.BoonType.COOLDOWN: preload("res://boons/boon_cooldown.gd"),
+	Enum.BoonType.BASE_GEN: preload("res://boons/boon_base_gen.gd"),
+}

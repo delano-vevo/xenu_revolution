@@ -16,7 +16,7 @@
 [sub_resource type="Environment" id="Environment_3dxm6"]
 background_mode = 3
 
-[node name="Main" type="Node2D" unique_id=1405748994 node_paths=PackedStringArray("gameplay_gui", "current_level", "day_night_controller", "unit_spawner", "todo_list", "preacher")]
+[node name="Main" type="Node2D" unique_id=1405748994 node_paths=PackedStringArray("gameplay_gui", "current_level", "day_night_controller", "unit_spawner", "todo_list", "preacher", "boon_layer")]
 y_sort_enabled = true
 script = ExtResource("1_glv2v")
 gameplay_gui = NodePath("GUILayer/GameplayGUI")
@@ -25,6 +25,7 @@ day_night_controller = NodePath("DayNightController")
 unit_spawner = NodePath("UnitSpawner")
 todo_list = NodePath("TodoLayer/TodoList")
 preacher = NodePath("Preacher")
+boon_layer = NodePath("BoonLayer")
 
 [node name="Preacher" parent="." unique_id=1659108133 instance=ExtResource("2_uu6xs")]
 position = Vector2(160, 72)
@@ -47,6 +48,12 @@ transform = Transform2D(2, 0, 0, 2, 0, 0)
 
 [node name="TodoList" parent="TodoLayer" unique_id=384553428 instance=ExtResource("4_20pc6")]
 visible = false
+
+[node name="BoonLayer" type="CanvasLayer" parent="." unique_id=646795735]
+process_mode = 3
+layer = 2
+scale = Vector2(1.5, 1.5)
+transform = Transform2D(1.5, 0, 0, 1.5, 0, 0)
 
 [node name="UnitSpawner" parent="." unique_id=1964904168 instance=ExtResource("4_fos0i")]
 

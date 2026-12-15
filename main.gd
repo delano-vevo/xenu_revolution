@@ -13,6 +13,7 @@ const MAX_COOLDOWN_REDUCTION = 0.9 ## The maximum percentage cooldown reduction 
 @onready var portal: HungryPortal # Set at runtime
 @export var todo_list: TodoList
 @export var preacher: Preacher
+@export var boon_layer: CanvasLayer
 
 ## Gameplay variables
 @onready var thetans: float = 50.0 # TODO: float or int?
@@ -55,7 +56,8 @@ func _input(_event: InputEvent) -> void:
 		todo_list.visible = !todo_list.visible # TODO: have an epic transition Tween here?
 	# Debug inputs below
 	elif (Input.is_action_just_pressed("debug_4")):
-		change_level(LoadResources.CHURCH_LVL_1)
+		_on_portal_boon()
+		#change_level(LoadResources.CHURCH_LVL_1)
 
 ## Called when an Entity generates Thetans
 func _on_thetans_gained(amount: float, entity: Entity) -> void:
@@ -151,3 +153,10 @@ func change_level(new_lvl_tscn: PackedScene) -> void:
 	add_child(new_level)
 	current_level = new_level
 	current_level.start_level(preacher, portal)
+
+## Called when the portal signals for a new boon
+func _on_portal_boon() -> void:
+	print("Opening boon select")
+	var boon_select = LoadResources.BOON_SELECT_TSCN.instantiate()
+	boon_layer.add_child(boon_select)
+	get_tree().paused = true

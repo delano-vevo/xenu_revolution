@@ -5,3 +5,9 @@ enum UnitType {
 	SIGNBEARER,
 	DEACON,
 }
+
+enum BoonType {
+	FOLLOWERS,
+	COOLDOWN,
+	BASE_GEN,
+}

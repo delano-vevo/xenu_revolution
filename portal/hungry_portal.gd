@@ -2,6 +2,9 @@ class_name HungryPortal
 extends Area2D
 ## Implements a hungry portal that can gobble up your units in exchange for powerful boons
 
+## Signals
+signal boon ## Emitted when the portal has been satisfied and deems the player worthy of a new boon
+
 ## Child nodes
 @export var anim_player: AnimationPlayer
 @export var unit_sprite: Sprite2D
@@ -10,7 +13,7 @@ extends Area2D
 @export var sac_wait: Timer
 
 ## Gameplay variables
-@onready var sacrifices_remaining: int = 10 ## The number of required sacrifices per boon
+@onready var sacrifices_remaining: int = 3 ## The number of required sacrifices per boon
 @onready var next_sacrifice_type: Enum.UnitType ## The next type of sacrifice the portal demands
 @export var sac_wait_time: float = 4.0 ## The time, in seconds, between sacrifices requested by the portal
 
@@ -37,6 +40,7 @@ func eat_unit(unit: Entity) -> bool:
 		if (sacrifices_remaining <= 0): # This should never be <0 but it can't hurt to be careful
 			print("Reward granted!")
 			sacrifices_remaining = 10 # TODO: actually make this scale up eventually
+			boon.emit()
 		return true
 	# Wrong type of unit!
 	else:
@@ -49,6 +53,7 @@ func can_eat(unit: Entity) -> bool:
 ## Randomize the demanded unit type based on available units in UnitSpawner RNG
 func randomize_next_sacrifice() -> void:
 	# Get a random int based on the size of the spawn_tscn array and cast it as an Enum value for UnitType
+	# TODO: weight this by the spawn weights also?
 	next_sacrifice_type = randi_range(0, Global.get_spawner().spawn_weights.size()-1) as Enum.UnitType
 	# Update the graphics for the unit type indicator
 	unit_sprite.set_texture(LoadResources.FOLLOWER_ICONS[next_sacrifice_type])
