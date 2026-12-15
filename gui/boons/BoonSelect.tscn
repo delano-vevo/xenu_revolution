@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://b7ldeuke6urvj"]
+
+[ext_resource type="Script" uid="uid://dtnq8wsuxe770" path="res://gui/boons/boon_select.gd" id="1_3mccg"]
+
+[node name="BoonSelect" type="Control" unique_id=600327321 node_paths=PackedStringArray("boon_container")]
+process_mode = 3
+custom_minimum_size = Vector2(640, 480)
+custom_maximum_size = Vector2(640, 480)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 480.0
+script = ExtResource("1_3mccg")
+boon_container = NodePath("HBoxContainer")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=471546833]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -292.0
+offset_top = -120.0
+offset_right = 292.0
+offset_bottom = 120.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Label" type="Label" parent="." unique_id=78978953]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 10.0
+offset_bottom = 26.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 22
+text = "The Portal is satiated! Choose your reward!"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="." unique_id=1432977782]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -20.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "(That's right, it's one of those games!)"
+horizontal_alignment = 1

@@ -10,9 +10,25 @@ const FOLLOWER_TYPES: Dictionary[Enum.UnitType, PackedScene] = {
 	Enum.UnitType.SIGNBEARER: preload("res://entities/sign_guy/SignGuy.tscn"),
 	Enum.UnitType.DEACON: preload("res://entities/deacon/Deacon.tscn")
 }
+# Entity icons
+const FOLLOWER_ICONS: Dictionary[Enum.UnitType, Texture2D] = {
+	Enum.UnitType.FOLLOWER: preload("res://entities/assets/icons/follower_icon.png"),
+	Enum.UnitType.SIGNBEARER: preload("res://entities/assets/icons/sign_guy_icon.png"),
+	Enum.UnitType.DEACON: preload("res://entities/assets/icons/deacon_icon.png")
+}
 # Objectives
 const OBJECTIVES: Array[Script] = [
 	
 ]
 # UI nodes
 const TODO_ITEM_TSCN: PackedScene = preload("res://gui/todo_list/TodoItem.tscn")
+const BOON_SELECT_TSCN: PackedScene = preload("res://gui/boons/BoonSelect.tscn")
+const BOON_OPTION_TSCN: PackedScene = preload("res://gui/boons/BoonOption.tscn")
+# Levels
+const CHURCH_LVL_1: PackedScene = preload("res://levels/ChurchLvl1.tscn")
+# Boons
+const BOONS: Dictionary[Enum.BoonType, Resource] = {
+	Enum.BoonType.FOLLOWERS: preload("res://boons/boon_followers.gd"),
+	Enum.BoonType.COOLDOWN: preload("res://boons/boon_cooldown.gd"),
+	Enum.BoonType.BASE_GEN: preload("res://boons/boon_base_gen.gd"),
+}

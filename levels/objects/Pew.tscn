@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dthhjmnl4u7o6"]
+
+[ext_resource type="Texture2D" uid="uid://dhqlgmdclxthk" path="res://levels/assets/pew.png" id="1_emntp"]
+
+[node name="Pew" type="Sprite2D" unique_id=1796726287]
+texture = ExtResource("1_emntp")
+offset = Vector2(0, -4)

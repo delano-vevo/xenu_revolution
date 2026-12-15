@@ -12,6 +12,8 @@ const MAX_COOLDOWN_REDUCTION = 0.9 ## The maximum percentage cooldown reduction 
 @export var unit_spawner: UnitSpawner
 @onready var portal: HungryPortal # Set at runtime
 @export var todo_list: TodoList
+@export var preacher: Preacher
+@export var boon_layer: CanvasLayer
 
 ## Gameplay variables
 @onready var thetans: float = 50.0 # TODO: float or int?
@@ -52,6 +54,10 @@ func _process(_delta: float) -> void:
 func _input(_event: InputEvent) -> void:
 	if (Input.is_action_just_pressed("toggle_list")):
 		todo_list.visible = !todo_list.visible # TODO: have an epic transition Tween here?
+	# Debug inputs below
+	elif (Input.is_action_just_pressed("debug_4")):
+		_on_portal_boon()
+		#change_level(LoadResources.CHURCH_LVL_1)
 
 ## Called when an Entity generates Thetans
 func _on_thetans_gained(amount: float, entity: Entity) -> void:
@@ -76,7 +82,7 @@ func update_thetan_counter() -> void:
 ## Called from individual units to apply cooldown reduction
 func apply_cooldown_reduction(amount: float) -> void:
 	# Make sure amount is within reasonable bounds
-	if (amount > 0 and amount < 1):
+	if (amount > -1 and amount < 1):
 		cooldown_reduction = clampf(cooldown_reduction + amount, 0, MAX_COOLDOWN_REDUCTION)
 	print(cooldown_reduction)
 
@@ -84,10 +90,9 @@ func apply_cooldown_reduction(amount: float) -> void:
 func get_reduced_cooldown(base_cooldown: float) -> float:
 	return base_cooldown * (1-cooldown_reduction)
 
-## Called from individual units to buff base Thetan generation rate
+## Called from individual units to buff or nerf base Thetan generation rate
 func apply_base_thetan_gen(amount: float) -> void:
-	if (amount > 0):
-		base_thetans += amount
+	base_thetans += amount
 
 ## End of the day - signalled from day night controller
 func _on_day_end() -> void:
@@ -116,7 +121,6 @@ func get_follower_count() -> int:
 	for entity in get_tree().get_nodes_in_group("entities"):
 		if (entity.bought == true):
 			count += 1
-	print("Followers: " + str(count))
 	return count
 
 ## Updates the GUI element counting the player's followers
@@ -134,10 +138,25 @@ func check_objectives() -> void:
 
 ## Handles grab & release signals from Followers for placement zone rendering in Level
 func _on_follower_grabbed() -> void:
-	print("grabbed")
 	current_level.draw_zones = true
 	current_level.queue_redraw()
 func _on_follower_released() -> void:
-	print("released")
 	current_level.draw_zones = false
 	current_level.queue_redraw()
+
+## Switches the current level
+func change_level(new_lvl_tscn: PackedScene) -> void:
+	var new_level: Level = new_lvl_tscn.instantiate()
+	# Remove the old level
+	current_level.queue_free()
+	# Add in the new level
+	add_child(new_level)
+	current_level = new_level
+	current_level.start_level(preacher, portal)
+
+## Called when the portal signals for a new boon
+func _on_portal_boon() -> void:
+	print("Opening boon select")
+	var boon_select = LoadResources.BOON_SELECT_TSCN.instantiate()
+	boon_layer.add_child(boon_select)
+	get_tree().paused = true

@@ -20,7 +20,7 @@ const MAX_STANDBY: int = 5
 ]
 ## To start, implementing a simple weighted randomization of the PackedScene resources
 ## stored in the array above; this can be made more robust later into the development cycle
-@export var spawn_weights: PackedFloat32Array = PackedFloat32Array([2])
+@export var spawn_weights: PackedFloat32Array = PackedFloat32Array([1.5])
 
 ## Spawn a random unit based on defined weights
 func spawn_random_unit() -> Entity:
@@ -30,6 +30,15 @@ func spawn_random_unit() -> Entity:
 func add_unit_type(unit_type: PackedScene, rand_weight: float) -> void:
 	spawn_tscn.append(unit_type)
 	spawn_weights.append(rand_weight)
+
+## Speeds up follower spawns by a specified percentage
+func increase_spawn_frequency(amount: float) -> void:
+	if (amount > -1 and amount < 1):
+		for timer in spawn_timers:
+			# TODO: this will disproportionately bring down the max vs the min
+			# Maybe this is fine though?
+			timer.spawn_wait_max *= amount
+			timer.spawn_wait_min *= amount
 
 ## Spawn a unit of the provided type
 func spawn_unit(unit_type: PackedScene) -> Entity:
