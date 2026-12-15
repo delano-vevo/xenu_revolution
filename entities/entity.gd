@@ -20,6 +20,7 @@ signal entity_removed ## Called when this Entity gets destroyed
 @onready var bought: bool = false ## Tracks whether the player has yet purchased this follower
 @onready var targ_pos: Vector2 ## Tracks target position for walking/pathfinding in Entities
 @export var walk_speed: float = 75.0 ## The speed at which the Entity moves across the screen
+@export var unit_type: Enum.UnitType ## The type of unit this Entity implements, as defined in Enum.UnitType
 
 ## Initialize
 func _ready() -> void:

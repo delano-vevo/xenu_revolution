@@ -17,5 +17,4 @@ func set_item(obj: Objective) -> void:
 
 ## Update this task's progress
 func update_progress() -> void:
-	print(str(objective.objective_progress()))
 	progress.value = objective.objective_progress() * 100

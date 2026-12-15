@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cm01danikcf4a" path="res://portal/hungry_portal.gd" id="1_ufpb3"]
 [ext_resource type="Texture2D" uid="uid://bxv2ph6isbeuu" path="res://portal/portal.png" id="2_urdtb"]
 [ext_resource type="Texture2D" uid="uid://b6beea5bgo2ev" path="res://portal/portal_interior.png" id="3_owqcj"]
+[ext_resource type="Texture2D" uid="uid://chyux4j8eq7jf" path="res://portal/portal_icon.png" id="4_dnje0"]
 
 [sub_resource type="Animation" id="Animation_urdtb"]
 length = 0.001
@@ -45,9 +46,51 @@ _data = {
 [sub_resource type="CircleShape2D" id="CircleShape2D_urdtb"]
 radius = 14.0
 
-[node name="HungryPortal" type="Area2D" unique_id=1723030775 node_paths=PackedStringArray("anim_player")]
+[sub_resource type="Animation" id="Animation_rbett"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("IconFrame:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -32)]
+}
+
+[sub_resource type="Animation" id="Animation_dnje0"]
+resource_name = "icon"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("IconFrame:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, -32), Vector2(0, -34)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rbett"]
+_data = {
+&"RESET": SubResource("Animation_rbett"),
+&"icon": SubResource("Animation_dnje0")
+}
+
+[node name="HungryPortal" type="Area2D" unique_id=1723030775 node_paths=PackedStringArray("anim_player", "unit_sprite", "icon_anim", "icon_frame", "sac_wait")]
 script = ExtResource("1_ufpb3")
 anim_player = NodePath("AnimationPlayer")
+unit_sprite = NodePath("IconFrame/FollowerIcon")
+icon_anim = NodePath("IconAnim")
+icon_frame = NodePath("IconFrame")
+sac_wait = NodePath("SacWait")
 
 [node name="BorderSprite" type="Sprite2D" parent="." unique_id=641112415]
 texture = ExtResource("2_urdtb")
@@ -60,3 +103,19 @@ libraries/ = SubResource("AnimationLibrary_urdtb")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=95082060]
 shape = SubResource("CircleShape2D_urdtb")
+
+[node name="IconFrame" type="Sprite2D" parent="." unique_id=2095220234]
+visible = false
+position = Vector2(0, -32)
+texture = ExtResource("4_dnje0")
+
+[node name="FollowerIcon" type="Sprite2D" parent="IconFrame" unique_id=993402192]
+position = Vector2(0, -2)
+
+[node name="IconAnim" type="AnimationPlayer" parent="." unique_id=1051328229]
+libraries/ = SubResource("AnimationLibrary_rbett")
+
+[node name="SacWait" type="Timer" parent="." unique_id=1041669692]
+one_shot = true
+
+[connection signal="timeout" from="SacWait" to="." method="_on_sac_wait_timeout"]

@@ -95,6 +95,7 @@ state_machine = NodePath("StateMachine")
 sprite = NodePath("Sprite2D")
 purchase_info = NodePath("PurchaseInfo")
 thetan_cost = 12.0
+unit_type = 1
 metadata/_custom_type_script = "uid://bsiv1gihuv85w"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1108151739]

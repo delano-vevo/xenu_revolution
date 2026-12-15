@@ -14,6 +14,27 @@ const SPAWN_MARGIN: float = 16.0 ## The offscreen margin where units will spawn
 @export var spawn_y_max: float ## The maximum Y spawn position for new units
 @export var portal_pos: Vector2 ## The position where the Hungry Portal resides in the level
 @onready var draw_zones: bool = false ## Whether to draw the potential follower zones or not
+@export var preacher_pos: Vector2 ## The position for the player-surrogate Preacher unit to stand
+
+## Initializer
+func start_level(preacher: Preacher, portal: HungryPortal) -> void:
+	# Set up the preacher & portal in their relevant locations
+	preacher.global_position = preacher_pos
+	if (is_instance_valid(portal)): # Only do this AFTER the portal has spawned!
+		portal.global_position = portal_pos
+	# Check all Entities in the scene tree and randomize their positions within the follower zones if needed
+	for entity in get_tree().get_nodes_in_group("entities"):
+		# Check if this entity was bought before moving it
+		# NOTE: This will absolutely cause a problem if the level swaps while the player is holding a unit
+		if (entity.bought and entity is not Preacher):
+			# Check position validity
+			var is_pos_valid = false
+			for zone in follower_zones:
+				if zone.has_point(entity.global_position):
+					is_pos_valid = true
+			# For invalid positions, randomize within the zones
+			if (!is_pos_valid):
+				entity.global_position = get_random_worship_position()
 
 ## Get a valid random point within a follower zone
 func get_random_worship_position() -> Vector2:
