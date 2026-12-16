@@ -24,6 +24,7 @@ const MAX_COOLDOWN_REDUCTION = 0.9 ## The maximum percentage cooldown reduction 
 @onready var cooldown_reduction: float = 0.0 ## The amount of cooldown reduction applied to all timers
 @onready var base_thetans: float = 0.0 ## A base number of Thetans added to every thetan generation
 @onready var days_elapsed: int = 1 ## The number of days since the start of the run (indexed from 1)
+@export var day_limit: int = 365 ## The number of days the player has to complete their to-do list before losing
 @onready var objectives: Array[Objective]
 @onready var thetan_boost_percent: float = 0.0 ## A percentage (0..n] by which thetan generation can be boosted
 @onready var base_discount: float = 0.0 ## A discount applied to all unit purchases
@@ -153,6 +154,10 @@ func _on_day_start() -> void:
 	# Update the day counter internally & in GUI
 	days_elapsed += 1
 	gameplay_gui.set_day_count(days_elapsed)
+	# Check for lose condition
+	if (days_elapsed >= day_limit):
+		# TODO: add actual GAME OVER screen here
+		print("You lose the hecking game!")
 
 ## Sets the GUI element to display unit previews for a specified unit
 func show_unit_info(unit: Entity):
