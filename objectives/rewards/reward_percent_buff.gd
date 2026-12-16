@@ -5,7 +5,7 @@ extends Reward
 @export var buff_amount: float ## The percentage bonus (0...1)
 
 func do_reward() -> void:
-	print("Percentage buff!")
+	Global.get_main().apply_thetan_buff_percent(buff_amount)
 
 ## Returns a string description of this reward
 func desc_str() -> String:

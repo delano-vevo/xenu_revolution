@@ -33,6 +33,7 @@ func add_unit_type(unit_type: PackedScene, rand_weight: float) -> void:
 
 ## Speeds up follower spawns by a specified percentage
 func increase_spawn_frequency(amount: float) -> void:
+	print("Increasing spawn frequency: " + str(amount))
 	if (amount > -1 and amount < 1):
 		for timer in spawn_timers:
 			# TODO: this will disproportionately bring down the max vs the min
@@ -48,7 +49,8 @@ func spawn_unit(unit_type: PackedScene) -> Entity:
 		if (entity.can_buy()):
 			current_waiting += 1
 	# Enfore max & spawn new unit if possible
-	if (current_waiting < MAX_STANDBY):
+	# Also, only spawn new units during the daytime
+	if (current_waiting < MAX_STANDBY and Global.get_main().day_night_controller.is_day):
 		var new_unit: Entity = unit_type.instantiate()
 		# Randomly assign the new unit to the left or right side
 		Global.get_level().set_unit_spawn_position(new_unit)

@@ -26,9 +26,14 @@ const BOON_SELECT_TSCN: PackedScene = preload("res://gui/boons/BoonSelect.tscn")
 const BOON_OPTION_TSCN: PackedScene = preload("res://gui/boons/BoonOption.tscn")
 # Levels
 const CHURCH_LVL_1: PackedScene = preload("res://levels/ChurchLvl1.tscn")
+const CHURCH_WEST_WING: PackedScene = preload("res://levels/ChurchWestWing.tscn")
+const CHURCH_EAST_WING: PackedScene = preload("res://levels/ChurchEastWing.tscn")
 # Boons
 const BOONS: Dictionary[Enum.BoonType, Resource] = {
 	Enum.BoonType.FOLLOWERS: preload("res://boons/boon_followers.gd"),
 	Enum.BoonType.COOLDOWN: preload("res://boons/boon_cooldown.gd"),
 	Enum.BoonType.BASE_GEN: preload("res://boons/boon_base_gen.gd"),
 }
+# Shop
+const EMPTY_TIER_PIP: Texture2D = preload("res://gui/assets/shop/tier_pip_empty.png")
+const FULL_TIER_PIP: Texture2D = preload("res://gui/assets/shop/tier_pip_full.png")

@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://bepk8bxnee03i"]
+
+[ext_resource type="Texture2D" uid="uid://be2ngvjxfiblc" path="res://gui/assets/shop/shop_item_frame.png" id="1_mjbkg"]
+[ext_resource type="Script" uid="uid://ch76rnfhjqo3p" path="res://gui/shop/shop_item.gd" id="1_tomjm"]
+[ext_resource type="Texture2D" uid="uid://b66e733ty2kmi" path="res://gui/assets/thetan_counter.png" id="3_86gw4"]
+
+[node name="ShopItem" type="Control" unique_id=1347000972 node_paths=PackedStringArray("item_name", "item_desc", "cost_label", "tier_pips", "cost")]
+custom_minimum_size = Vector2(300, 128)
+custom_maximum_size = Vector2(300, 128)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 256.0
+offset_bottom = 100.0
+script = ExtResource("1_tomjm")
+item_name = NodePath("ItemName")
+item_desc = NodePath("ItemDesc")
+cost_label = NodePath("HBoxContainer/CostLabel")
+tier_pips = NodePath("TierPips")
+cost = NodePath("HBoxContainer")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=2000265910]
+custom_minimum_size = Vector2(300, 128)
+custom_maximum_size = Vector2(300, 128)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_mjbkg")
+
+[node name="ItemName" type="Label" parent="." unique_id=1686474781]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 288.0
+offset_bottom = 32.0
+theme_override_font_sizes/font_size = 24
+
+[node name="ItemDesc" type="Label" parent="." unique_id=1136977150]
+custom_minimum_size = Vector2(276, 82)
+custom_maximum_size = Vector2(276, 82)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = -88.0
+offset_right = 288.0
+offset_bottom = -10.0
+grow_vertical = 0
+autowrap_mode = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=731935312]
+custom_minimum_size = Vector2(0, 16)
+custom_maximum_size = Vector2(-1, 16)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -64.0
+offset_top = -10.0
+offset_right = -6.0
+offset_bottom = 6.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer" unique_id=1007969198]
+layout_mode = 2
+texture = ExtResource("3_86gw4")
+stretch_mode = 3
+
+[node name="CostLabel" type="Label" parent="HBoxContainer" unique_id=1881678113]
+layout_mode = 2
+
+[node name="TierPips" type="HBoxContainer" parent="." unique_id=1716011033]
+custom_minimum_size = Vector2(32, 10)
+custom_maximum_size = Vector2(-1, 10)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = -8.0
+offset_right = 52.0
+offset_bottom = 2.0
+grow_vertical = 0
+
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]

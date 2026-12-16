@@ -8,4 +8,4 @@ func do_boon() -> void:
 	Global.get_spawner().increase_spawn_frequency(amount)
 
 func desc_str() -> String:
-	return "Increases the frequency of potential followers by %.0f" % (amount * 100)
+	return "Increases the frequency of potential followers by %.0f percent" % (amount * 100)

@@ -12,9 +12,9 @@ count_label = NodePath("HBoxContainer/CountLabel")
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1892410968]
 layout_mode = 0
 offset_left = 4.0
-offset_top = 4.0
+offset_top = -20.0
 offset_right = 76.0
-offset_bottom = 20.0
+offset_bottom = -4.0
 
 [node name="TextureRect" type="TextureRect" parent="HBoxContainer" unique_id=866684036]
 custom_minimum_size = Vector2(16, 16)
