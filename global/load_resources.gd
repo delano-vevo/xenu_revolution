@@ -32,3 +32,6 @@ const BOONS: Dictionary[Enum.BoonType, Resource] = {
 	Enum.BoonType.COOLDOWN: preload("res://boons/boon_cooldown.gd"),
 	Enum.BoonType.BASE_GEN: preload("res://boons/boon_base_gen.gd"),
 }
+# Shop
+const EMPTY_TIER_PIP: Texture2D = preload("res://gui/assets/shop/tier_pip_empty.png")
+const FULL_TIER_PIP: Texture2D = preload("res://gui/assets/shop/tier_pip_full.png")

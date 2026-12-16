@@ -14,9 +14,11 @@ const MAX_COOLDOWN_REDUCTION = 0.9 ## The maximum percentage cooldown reduction 
 @export var todo_list: TodoList
 @export var preacher: Preacher
 @export var boon_layer: CanvasLayer
+@export var shop_layer: CanvasLayer
+@export var open_shop_button: Button
 
 ## Gameplay variables
-@onready var thetans: float = 50.0 # TODO: float or int?
+@onready var thetans: float = 0.0
 # TODO: should this be a flat additive percentage, or an array of percentages added in sequence for asymptotic reduction over linear?
 # Will play with this in a future branch, for now just get shit working lmao
 @onready var cooldown_reduction: float = 0.0 ## The amount of cooldown reduction applied to all timers
@@ -56,8 +58,14 @@ func _input(_event: InputEvent) -> void:
 		todo_list.visible = !todo_list.visible # TODO: have an epic transition Tween here?
 	# Debug inputs below
 	elif (Input.is_action_just_pressed("debug_4")):
-		_on_portal_boon()
+		open_shop()
+		#_on_portal_boon()
 		#change_level(LoadResources.CHURCH_LVL_1)
+
+## Opens up the shop window
+func open_shop() -> void:
+	shop_layer.visible = true
+	get_tree().paused = true
 
 ## Called when an Entity generates Thetans
 func _on_thetans_gained(amount: float, entity: Entity) -> void:
@@ -92,14 +100,18 @@ func get_reduced_cooldown(base_cooldown: float) -> float:
 
 ## Called from individual units to buff or nerf base Thetan generation rate
 func apply_base_thetan_gen(amount: float) -> void:
+	print("Base thetans up!")
 	base_thetans += amount
 
 ## End of the day - signalled from day night controller
 func _on_day_end() -> void:
-	pass # Replace with function body.
+	# Show the commune button in the gameplay GUI
+	open_shop_button.visible = true
 
 ## Start of a new day - signalled from day night controller
 func _on_day_start() -> void:
+	# Hide the commune button
+	open_shop_button.visible = false
 	# Update the day counter internally & in GUI
 	days_elapsed += 1
 	gameplay_gui.set_day_count(days_elapsed)
@@ -160,3 +172,7 @@ func _on_portal_boon() -> void:
 	var boon_select = LoadResources.BOON_SELECT_TSCN.instantiate()
 	boon_layer.add_child(boon_select)
 	get_tree().paused = true
+
+## Close the shop
+func _on_shop_closed() -> void:
+	shop_layer.visible = false

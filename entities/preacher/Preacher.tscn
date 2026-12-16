@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://d10sh3j62osb3" path="res://entities/assets/preacher.png" id="2_sw51y"]
 [ext_resource type="PackedScene" uid="uid://gujoggvc5yxa" path="res://entities/components/ThetanTimer.tscn" id="3_vm76y"]
 [ext_resource type="PackedScene" uid="uid://darenexjny4vj" path="res://entities/components/MouseArea.tscn" id="4_cxvko"]
+[ext_resource type="PackedScene" uid="uid://b7car1yrdmiqy" path="res://gui/gameplay/thetans/ThetanProgress.tscn" id="5_pxir0"]
 
 [sub_resource type="Animation" id="Animation_vm76y"]
 length = 0.001
@@ -67,3 +68,10 @@ libraries/ = SubResource("AnimationLibrary_vm76y")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MouseArea" unique_id=468318722]
 position = Vector2(0, -8)
 shape = SubResource("RectangleShape2D_cxvko")
+
+[node name="ThetanProgress" parent="." unique_id=936601030 node_paths=PackedStringArray("timer") instance=ExtResource("5_pxir0")]
+offset_left = -8.0
+offset_top = -28.0
+offset_right = 2.0
+offset_bottom = -18.0
+timer = NodePath("../ThetanTimer")

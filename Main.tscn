@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bf5572gbrbdr" path="res://gui/todo_list/TodoList.tscn" id="4_20pc6"]
 [ext_resource type="PackedScene" uid="uid://cjgu5ccrbcpml" path="res://control/spawners/UnitSpawner.tscn" id="4_fos0i"]
 [ext_resource type="PackedScene" uid="uid://c5dojqfnfwoas" path="res://control/DayNightController.tscn" id="5_3dxm6"]
+[ext_resource type="PackedScene" uid="uid://c0k0capsvmdfq" path="res://gui/shop/Shop.tscn" id="5_c6i3y"]
 [ext_resource type="PackedScene" uid="uid://btyjuvq4gh4t5" path="res://levels/Sidewalk.tscn" id="6_3dxm6"]
 [ext_resource type="Script" uid="uid://puxuvbjtxbeo" path="res://objectives/objective_follower_count.gd" id="7_lgr22"]
 [ext_resource type="Script" uid="uid://cisrolb16j2hm" path="res://objectives/rewards/reward_portal.gd" id="8_trn2v"]
@@ -16,7 +17,7 @@
 [sub_resource type="Environment" id="Environment_3dxm6"]
 background_mode = 3
 
-[node name="Main" type="Node2D" unique_id=1405748994 node_paths=PackedStringArray("gameplay_gui", "current_level", "day_night_controller", "unit_spawner", "todo_list", "preacher", "boon_layer")]
+[node name="Main" type="Node2D" unique_id=1405748994 node_paths=PackedStringArray("gameplay_gui", "current_level", "day_night_controller", "unit_spawner", "todo_list", "preacher", "boon_layer", "shop_layer", "open_shop_button")]
 y_sort_enabled = true
 script = ExtResource("1_glv2v")
 gameplay_gui = NodePath("GUILayer/GameplayGUI")
@@ -26,6 +27,8 @@ unit_spawner = NodePath("UnitSpawner")
 todo_list = NodePath("TodoLayer/TodoList")
 preacher = NodePath("Preacher")
 boon_layer = NodePath("BoonLayer")
+shop_layer = NodePath("ShopLayer")
+open_shop_button = NodePath("GUILayer/Control/Button")
 
 [node name="Preacher" parent="." unique_id=1659108133 instance=ExtResource("2_uu6xs")]
 position = Vector2(160, 72)
@@ -41,6 +44,31 @@ transform = Transform2D(3, 0, 0, 3, 0, 0)
 [node name="GameplayGUI" parent="GUILayer" unique_id=2132932741 instance=ExtResource("3_r0du0")]
 metadata/_edit_lock_ = true
 
+[node name="Control" type="Control" parent="GUILayer" unique_id=1984981661]
+custom_minimum_size = Vector2(320, 240)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+
+[node name="Button" type="Button" parent="GUILayer/Control" unique_id=1922659658]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -53.33333
+offset_top = 13.3333435
+offset_right = 53.333344
+offset_bottom = 53.33336
+grow_horizontal = 2
+grow_vertical = 2
+text = "COMMUNE
+WITH XENU"
+
 [node name="TodoLayer" type="CanvasLayer" parent="." unique_id=905544661]
 layer = 2
 scale = Vector2(2, 2)
@@ -54,6 +82,15 @@ process_mode = 3
 layer = 2
 scale = Vector2(1.5, 1.5)
 transform = Transform2D(1.5, 0, 0, 1.5, 0, 0)
+
+[node name="ShopLayer" type="CanvasLayer" parent="." unique_id=455074755]
+process_mode = 3
+layer = 3
+visible = false
+scale = Vector2(1.5, 1.5)
+transform = Transform2D(1.5, 0, 0, 1.5, 0, 0)
+
+[node name="Shop" parent="ShopLayer" unique_id=758679852 instance=ExtResource("5_c6i3y")]
 
 [node name="UnitSpawner" parent="." unique_id=1964904168 instance=ExtResource("4_fos0i")]
 
@@ -114,6 +151,8 @@ metadata/_custom_type_script = "uid://68g5mq5m2qxs"
 autostart = true
 
 [connection signal="thetans_gained" from="Preacher" to="." method="_on_thetans_gained"]
+[connection signal="pressed" from="GUILayer/Control/Button" to="." method="open_shop"]
+[connection signal="shop_closed" from="ShopLayer/Shop" to="." method="_on_shop_closed"]
 [connection signal="day_end" from="DayNightController" to="." method="_on_day_end"]
 [connection signal="day_start" from="DayNightController" to="." method="_on_day_start"]
 [connection signal="timeout" from="ObjectiveCheck" to="." method="check_objectives"]
