@@ -91,7 +91,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="SpeedController" parent="DayNightFrame" unique_id=140531443 instance=ExtResource("5_dsg5f")]
-visible = false
 layout_mode = 0
 offset_left = -33.0
 offset_top = 75.0

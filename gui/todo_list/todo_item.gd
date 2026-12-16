@@ -6,7 +6,7 @@ extends Control
 signal completed(item: TodoItem) ## Signals to the controller that this item is done and should be moved to the bottom
 
 ## Child nodes
-@export var item_desc: Label
+@export var item_desc: RichTextLabel
 @export var progress: TextureProgressBar
 
 ## Internal variables
@@ -21,6 +21,9 @@ func set_item(obj: Objective) -> void:
 
 ## Called on completed signal from assigned Objective
 func _on_objective_completed() -> void:
+	# Strike out the objective from the list
+	item_desc.set_text("[color=#202e37][s]" + item_desc.get_text() + "[/s][/color]")
+	# Signal to the controller
 	completed.emit(self)
 
 ## Update this task's progress

@@ -6,12 +6,16 @@
 [ext_resource type="Script" uid="uid://68g5mq5m2qxs" path="res://objectives/rewards/reward_flat_buff.gd" id="4_gc1jh"]
 [ext_resource type="Script" uid="uid://csc8wxsry4cqy" path="res://objectives/rewards/reward_unlock_unit.gd" id="5_3ird1"]
 [ext_resource type="Script" uid="uid://c6jnxa886licw" path="res://objectives/rewards/reward_speed_controls.gd" id="6_rm5q7"]
+[ext_resource type="Script" uid="uid://ch7dc2c0uma23" path="res://objectives/rewards/reward_percent_buff.gd" id="7_8ve4h"]
+[ext_resource type="Script" uid="uid://i0ukh5p0dwpw" path="res://objectives/rewards/reward_more_followers.gd" id="8_gc1jh"]
+[ext_resource type="Script" uid="uid://34v6xl1ec4xc" path="res://objectives/objective_sacrifice.gd" id="8_viba0"]
+[ext_resource type="Script" uid="uid://b4v8sydwemmwg" path="res://objectives/rewards/reward_wincon.gd" id="10_3ird1"]
 
 [node name="Objectives" type="Node" unique_id=1840080710]
 
 [node name="ObjectiveFCPortal" type="Node" parent="." unique_id=1319962658 node_paths=PackedStringArray("reward")]
 script = ExtResource("1_38txd")
-targ_follower_count = 10
+targ_follower_count = 5
 reward = NodePath("RewardPortal")
 metadata/_custom_type_script = "uid://puxuvbjtxbeo"
 
@@ -29,6 +33,16 @@ metadata/_custom_type_script = "uid://b4f5ddndr8kj4"
 script = ExtResource("4_gc1jh")
 buff_amount = 1.0
 metadata/_custom_type_script = "uid://68g5mq5m2qxs"
+
+[node name="ObjectiveFCSpeed" type="Node" parent="." unique_id=86799207 node_paths=PackedStringArray("reward")]
+script = ExtResource("1_38txd")
+targ_follower_count = 20
+reward = NodePath("RewardSpeedControls")
+metadata/_custom_type_script = "uid://puxuvbjtxbeo"
+
+[node name="RewardSpeedControls" type="Node" parent="ObjectiveFCSpeed" unique_id=1079917678]
+script = ExtResource("6_rm5q7")
+metadata/_custom_type_script = "uid://c6jnxa886licw"
 
 [node name="ObjectiveTCSignbearer" type="Node" parent="." unique_id=1701323586 node_paths=PackedStringArray("reward")]
 script = ExtResource("3_viba0")
@@ -53,12 +67,111 @@ script = ExtResource("4_gc1jh")
 buff_amount = 2.0
 metadata/_custom_type_script = "uid://68g5mq5m2qxs"
 
-[node name="ObjectiveFCSpeed" type="Node" parent="." unique_id=86799207 node_paths=PackedStringArray("reward")]
+[node name="ObjectiveSacMoreFollowers" type="Node" parent="." unique_id=68446336 node_paths=PackedStringArray("reward")]
+script = ExtResource("8_viba0")
+targ_sac_count = 10
+reward = NodePath("RewardMoreFollowers")
+metadata/_custom_type_script = "uid://34v6xl1ec4xc"
+
+[node name="RewardMoreFollowers" type="Node" parent="ObjectiveSacMoreFollowers" unique_id=470388791]
+script = ExtResource("8_gc1jh")
+buff_amt = 0.1
+metadata/_custom_type_script = "uid://i0ukh5p0dwpw"
+
+[node name="ObjectiveFCDeacon" type="Node" parent="." unique_id=475184396 node_paths=PackedStringArray("reward")]
 script = ExtResource("1_38txd")
-targ_follower_count = 20
-reward = NodePath("RewardSpeedControls")
+targ_follower_count = 50
+reward = NodePath("RewardUnlockUnitDeacon")
 metadata/_custom_type_script = "uid://puxuvbjtxbeo"
 
-[node name="RewardSpeedControls" type="Node" parent="ObjectiveFCSpeed" unique_id=1079917678]
-script = ExtResource("6_rm5q7")
-metadata/_custom_type_script = "uid://c6jnxa886licw"
+[node name="RewardUnlockUnitDeacon" type="Node" parent="ObjectiveFCDeacon" unique_id=556722201]
+script = ExtResource("5_3ird1")
+unit = 2
+spawn_weight = 0.5
+metadata/_custom_type_script = "uid://csc8wxsry4cqy"
+
+[node name="ObjectiveSacFlatBuff" type="Node" parent="." unique_id=941715872 node_paths=PackedStringArray("reward")]
+script = ExtResource("8_viba0")
+targ_sac_count = 25
+reward = NodePath("RewardFlatBuff")
+metadata/_custom_type_script = "uid://34v6xl1ec4xc"
+
+[node name="RewardFlatBuff" type="Node" parent="ObjectiveSacFlatBuff" unique_id=450298874]
+script = ExtResource("4_gc1jh")
+buff_amount = 5.0
+metadata/_custom_type_script = "uid://68g5mq5m2qxs"
+
+[node name="ObjectiveTCPercentBuff" type="Node" parent="." unique_id=1272658089 node_paths=PackedStringArray("reward")]
+script = ExtResource("3_viba0")
+targ_thetan_count = 1000.0
+reward = NodePath("RewardPercentBuff")
+metadata/_custom_type_script = "uid://b4f5ddndr8kj4"
+
+[node name="RewardPercentBuff" type="Node" parent="ObjectiveTCPercentBuff" unique_id=767941924]
+script = ExtResource("7_8ve4h")
+buff_amount = 0.05
+metadata/_custom_type_script = "uid://ch7dc2c0uma23"
+
+[node name="ObjectiveFCAcolyte" type="Node" parent="." unique_id=384372292 node_paths=PackedStringArray("reward")]
+script = ExtResource("1_38txd")
+targ_follower_count = 100
+reward = NodePath("RewardUnlockUnit")
+metadata/_custom_type_script = "uid://puxuvbjtxbeo"
+
+[node name="RewardUnlockUnit" type="Node" parent="ObjectiveFCAcolyte" unique_id=851959115]
+script = ExtResource("5_3ird1")
+unit = 3
+spawn_weight = 0.5
+metadata/_custom_type_script = "uid://csc8wxsry4cqy"
+
+[node name="ObjectiveSacMoreFollowers2" type="Node" parent="." unique_id=1043208766 node_paths=PackedStringArray("reward")]
+script = ExtResource("8_viba0")
+targ_sac_count = 50
+reward = NodePath("RewardMoreFollowers2")
+metadata/_custom_type_script = "uid://34v6xl1ec4xc"
+
+[node name="RewardMoreFollowers2" type="Node" parent="ObjectiveSacMoreFollowers2" unique_id=1980058419]
+script = ExtResource("8_gc1jh")
+buff_amt = 0.2
+metadata/_custom_type_script = "uid://i0ukh5p0dwpw"
+
+[node name="ObjectiveTC10000" type="Node" parent="." unique_id=816447022 node_paths=PackedStringArray("reward")]
+script = ExtResource("3_viba0")
+targ_thetan_count = 10000.0
+reward = NodePath("RewardPercentBuff")
+metadata/_custom_type_script = "uid://b4f5ddndr8kj4"
+
+[node name="RewardPercentBuff" type="Node" parent="ObjectiveTC10000" unique_id=594408549]
+script = ExtResource("7_8ve4h")
+buff_amount = 0.1
+metadata/_custom_type_script = "uid://ch7dc2c0uma23"
+
+[node name="ObjectiveFCWincon" type="Node" parent="." unique_id=1567558751 node_paths=PackedStringArray("reward")]
+script = ExtResource("1_38txd")
+targ_follower_count = 1000
+reward = NodePath("RewardWinCon")
+metadata/_custom_type_script = "uid://puxuvbjtxbeo"
+
+[node name="RewardWinCon" type="Node" parent="ObjectiveFCWincon" unique_id=481285510]
+script = ExtResource("10_3ird1")
+metadata/_custom_type_script = "uid://b4v8sydwemmwg"
+
+[node name="ObjectiveTCWincon" type="Node" parent="." unique_id=144027899 node_paths=PackedStringArray("reward")]
+script = ExtResource("3_viba0")
+targ_thetan_count = 100000.0
+reward = NodePath("RewardWinCon")
+metadata/_custom_type_script = "uid://b4f5ddndr8kj4"
+
+[node name="RewardWinCon" type="Node" parent="ObjectiveTCWincon" unique_id=1311050615]
+script = ExtResource("10_3ird1")
+metadata/_custom_type_script = "uid://b4v8sydwemmwg"
+
+[node name="ObjectiveSacWincon" type="Node" parent="." unique_id=1373767761 node_paths=PackedStringArray("reward")]
+script = ExtResource("8_viba0")
+targ_sac_count = 250
+reward = NodePath("RewardWinCon")
+metadata/_custom_type_script = "uid://34v6xl1ec4xc"
+
+[node name="RewardWinCon" type="Node" parent="ObjectiveSacWincon" unique_id=1374801951]
+script = ExtResource("10_3ird1")
+metadata/_custom_type_script = "uid://b4v8sydwemmwg"
