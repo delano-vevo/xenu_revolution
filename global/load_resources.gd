@@ -8,13 +8,15 @@ const HUNGRY_PORTAL_TSCN: PackedScene = preload("res://portal/HungryPortal.tscn"
 const FOLLOWER_TYPES: Dictionary[Enum.UnitType, PackedScene] = {
 	Enum.UnitType.FOLLOWER: preload("res://entities/follower/Follower.tscn"),
 	Enum.UnitType.SIGNBEARER: preload("res://entities/sign_guy/SignGuy.tscn"),
-	Enum.UnitType.DEACON: preload("res://entities/deacon/Deacon.tscn")
+	Enum.UnitType.DEACON: preload("res://entities/deacon/Deacon.tscn"),
+	Enum.UnitType.ACOLYTE: preload("res://entities/acolyte/Acolyte.tscn"),
 }
 # Entity icons
 const FOLLOWER_ICONS: Dictionary[Enum.UnitType, Texture2D] = {
 	Enum.UnitType.FOLLOWER: preload("res://entities/assets/icons/follower_icon.png"),
 	Enum.UnitType.SIGNBEARER: preload("res://entities/assets/icons/sign_guy_icon.png"),
-	Enum.UnitType.DEACON: preload("res://entities/assets/icons/deacon_icon.png")
+	Enum.UnitType.DEACON: preload("res://entities/assets/icons/deacon_icon.png"),
+	Enum.UnitType.ACOLYTE: preload("res://entities/assets/icons/acolyte_icon.png"),
 }
 # Objectives
 const OBJECTIVES: Array[Script] = [

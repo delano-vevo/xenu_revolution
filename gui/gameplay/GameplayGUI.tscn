@@ -8,7 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://c080otsemvh4v" path="res://gui/gameplay/unit_info/UnitInfo.tscn" id="6_1trqo"]
 [ext_resource type="PackedScene" uid="uid://kvijyq8pq41p" path="res://gui/gameplay/unit_count/UnitCount.tscn" id="7_4qb66"]
 
-[node name="GameplayGUI" type="Control" unique_id=2132932741 node_paths=PackedStringArray("thetan_counter", "day_night_planet", "day_count_label", "unit_info", "unit_count")]
+[node name="GameplayGUI" type="Control" unique_id=2132932741 node_paths=PackedStringArray("thetan_counter", "day_night_planet", "day_count_label", "unit_info", "unit_count", "speed_controller")]
 custom_minimum_size = Vector2(320, 240)
 custom_maximum_size = Vector2(320, 240)
 layout_mode = 3
@@ -22,6 +22,7 @@ day_night_planet = NodePath("DayNightFrame/DayNightPlanet")
 day_count_label = NodePath("DayNightFrame/DayCountLabel")
 unit_info = NodePath("UnitInfo")
 unit_count = NodePath("UnitCount")
+speed_controller = NodePath("DayNightFrame/SpeedController")
 
 [node name="ThetanCounter" parent="." unique_id=795013685 instance=ExtResource("2_ekwid")]
 layout_mode = 1
@@ -90,6 +91,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="SpeedController" parent="DayNightFrame" unique_id=140531443 instance=ExtResource("5_dsg5f")]
+visible = false
 layout_mode = 0
 offset_left = -33.0
 offset_top = 75.0

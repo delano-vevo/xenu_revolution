@@ -10,6 +10,7 @@ func check_objective() -> bool:
 	complete = Global.get_main().get_follower_count() >= targ_follower_count
 	if (complete):
 		reward.do_reward()
+		completed.emit()
 	return complete
 
 ## Applies the reward for completing this objective

@@ -22,6 +22,11 @@ const MAX_STANDBY: int = 5
 ## stored in the array above; this can be made more robust later into the development cycle
 @export var spawn_weights: PackedFloat32Array = PackedFloat32Array([1.5])
 
+## Input handler for debug input
+func _input(event: InputEvent) -> void:
+	if (event.is_action_pressed("debug_3")):
+		spawn_unit(LoadResources.FOLLOWER_TYPES[Enum.UnitType.ACOLYTE])
+
 ## Spawn a random unit based on defined weights
 func spawn_random_unit() -> Entity:
 	return spawn_unit(spawn_tscn[rng.rand_weighted(spawn_weights)])

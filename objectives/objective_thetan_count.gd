@@ -10,6 +10,7 @@ func check_objective() -> bool:
 	complete = Global.get_main().thetans >= targ_thetan_count
 	if (complete):
 		reward.do_reward()
+		completed.emit()
 	return complete
 
 ## Applies the reward for completing this objective

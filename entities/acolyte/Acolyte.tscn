@@ -1,0 +1,163 @@
+[gd_scene format=3 uid="uid://cldd4ojmnughw"]
+
+[ext_resource type="Script" uid="uid://rlowk6jg14hg" path="res://entities/acolyte/acolyte.gd" id="1_sbv3y"]
+[ext_resource type="Texture2D" uid="uid://b1lymbtuuffw0" path="res://entities/assets/acolyte.png" id="2_547hu"]
+[ext_resource type="Script" uid="uid://c8jk3cyhhb7it" path="res://entities/components/state_machine/state_machine.gd" id="2_do4cc"]
+[ext_resource type="PackedScene" uid="uid://darenexjny4vj" path="res://entities/components/MouseArea.tscn" id="2_ibah1"]
+[ext_resource type="Script" uid="uid://cymfmdw4fgih8" path="res://entities/follower/state_machine/follower_state_idle.gd" id="4_mufi1"]
+[ext_resource type="PackedScene" uid="uid://iiumhflhqgtf" path="res://entities/components/purchase/BuyPrompt.tscn" id="5_75r4h"]
+[ext_resource type="Script" uid="uid://bjo2oy3qj54rq" path="res://entities/follower/state_machine/follower_state_walk.gd" id="5_547hu"]
+[ext_resource type="Script" uid="uid://t02ljgtbs764" path="res://entities/acolyte/acolyte_state_worship.gd" id="5_eaehl"]
+[ext_resource type="PackedScene" uid="uid://cr7lhi1lu12ro" path="res://entities/components/invalid_pos_warning.tscn" id="6_75r4h"]
+[ext_resource type="Script" uid="uid://ctr2mnujq5pdp" path="res://entities/follower/state_machine/follower_state_grabbed.gd" id="7_mufi1"]
+
+[sub_resource type="Animation" id="Animation_547hu"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_hinwf"]
+resource_name = "walk"
+length = 0.3
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.15),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -2)]
+}
+
+[sub_resource type="Animation" id="Animation_ut1sl"]
+resource_name = "worship"
+length = 1.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.8000001, 0.90000004, 1.4000001),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 1]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ut1sl"]
+_data = {
+&"RESET": SubResource("Animation_547hu"),
+&"walk": SubResource("Animation_hinwf"),
+&"worship": SubResource("Animation_ut1sl")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i55pg"]
+size = Vector2(16, 18)
+
+[node name="Acolyte" type="Node2D" unique_id=1120154017 node_paths=PackedStringArray("walk_state", "idle_state", "buy_prompt", "invalid_pos", "anim_player", "mouse_area", "state_machine", "sprite") groups=["entities"]]
+script = ExtResource("1_sbv3y")
+walk_state = NodePath("StateMachine/Walk")
+idle_state = NodePath("StateMachine/Idle")
+buy_prompt = NodePath("BuyPrompt")
+invalid_pos = NodePath("InvalidPosWarning")
+anim_player = NodePath("AnimationPlayer")
+mouse_area = NodePath("MouseArea")
+state_machine = NodePath("StateMachine")
+sprite = NodePath("Sprite2D")
+thetan_cost = 150.0
+unit_type = 3
+metadata/_custom_type_script = "uid://dblpury0ipcgr"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=6268401]
+texture = ExtResource("2_547hu")
+offset = Vector2(0, -9)
+hframes = 3
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=596512577]
+libraries/ = SubResource("AnimationLibrary_ut1sl")
+
+[node name="MouseArea" parent="." unique_id=2056580353 instance=ExtResource("2_ibah1")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MouseArea" unique_id=2004518119]
+position = Vector2(0, -9)
+shape = SubResource("RectangleShape2D_i55pg")
+
+[node name="StateMachine" type="Node" parent="." unique_id=190768246 node_paths=PackedStringArray("current_state", "parent")]
+script = ExtResource("2_do4cc")
+current_state = NodePath("Walk")
+parent = NodePath("..")
+metadata/_custom_type_script = "uid://c8jk3cyhhb7it"
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=347531661 node_paths=PackedStringArray("walk_state", "worship_state", "grabbed_state", "idle_timer")]
+script = ExtResource("4_mufi1")
+walk_state = NodePath("../Walk")
+worship_state = NodePath("../Worship")
+grabbed_state = NodePath("../Grabbed")
+idle_timer = NodePath("IdleTimer")
+metadata/_custom_type_script = "uid://detr23mydecll"
+
+[node name="IdleTimer" type="Timer" parent="StateMachine/Idle" unique_id=1759308282]
+wait_time = 5.0
+
+[node name="Walk" type="Node" parent="StateMachine" unique_id=1012711973 node_paths=PackedStringArray("idle_state", "worship_state")]
+script = ExtResource("5_547hu")
+idle_state = NodePath("../Idle")
+worship_state = NodePath("../Worship")
+metadata/_custom_type_script = "uid://detr23mydecll"
+
+[node name="Worship" type="Node" parent="StateMachine" unique_id=453073770 node_paths=PackedStringArray("grab_state")]
+script = ExtResource("5_eaehl")
+grab_state = NodePath("../Grabbed")
+metadata/_custom_type_script = "uid://detr23mydecll"
+
+[node name="Grabbed" type="Node" parent="StateMachine" unique_id=115046412 node_paths=PackedStringArray("worship_state")]
+script = ExtResource("7_mufi1")
+worship_state = NodePath("../Worship")
+metadata/_custom_type_script = "uid://detr23mydecll"
+
+[node name="BuyPrompt" parent="." unique_id=1694706718 instance=ExtResource("5_75r4h")]
+visible = false
+position = Vector2(0, -18)
+
+[node name="InvalidPosWarning" parent="." unique_id=413232033 instance=ExtResource("6_75r4h")]
+position = Vector2(0, -9)

@@ -15,6 +15,11 @@ func initialize_list(objectives: Array[Objective]) -> void:
 		new_item.set_item(obj)
 		item_container.add_child(new_item)
 		list_items.append(new_item)
+		new_item.completed.connect(_on_item_completed)
+
+## On item completion, move it to the bottom
+func _on_item_completed(item: TodoItem) -> void:
+	item_container.move_child(item, item_container.get_children().size())
 
 ## Update progress
 func update_progress() -> void:

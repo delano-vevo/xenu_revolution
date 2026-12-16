@@ -8,6 +8,7 @@ extends Control
 @export var day_count_label: Label
 @export var unit_info: UnitInfo
 @export var unit_count: UnitCount
+@export var speed_controller: SpeedController
 
 ## Update day counter
 func set_day_count(days_elapsed: int) -> void:
