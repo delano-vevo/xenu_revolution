@@ -4,8 +4,10 @@
 [ext_resource type="PackedScene" uid="uid://bepk8bxnee03i" path="res://gui/shop/ShopItem.tscn" id="1_ltym4"]
 [ext_resource type="Script" uid="uid://cklb06pll4y1u" path="res://gui/shop/items/shop_item_megaphone.gd" id="2_xx1ax"]
 [ext_resource type="Script" uid="uid://cg5wakwo8fw3u" path="res://gui/shop/items/shop_item_church_base.gd" id="4_ghpbe"]
+[ext_resource type="Script" uid="uid://dyjmvqsyhwsoj" path="res://gui/shop/items/shop_item_west_wing.gd" id="5_hq1xs"]
+[ext_resource type="Script" uid="uid://4y4mm3vyuvud" path="res://gui/shop/items/shop_item_east_wing.gd" id="6_558ea"]
 
-[node name="Shop" type="Control" unique_id=758679852]
+[node name="Shop" type="Control" unique_id=758679852 node_paths=PackedStringArray("item_container")]
 custom_minimum_size = Vector2(640, 480)
 custom_maximum_size = Vector2(640, 480)
 layout_mode = 3
@@ -13,6 +15,7 @@ anchors_preset = 0
 offset_right = 640.0
 offset_bottom = 480.0
 script = ExtResource("1_8l143")
+item_container = NodePath("ItemContainer")
 
 [node name="ItemContainer" type="GridContainer" parent="." unique_id=1107978148]
 layout_mode = 1
@@ -45,6 +48,22 @@ tier_cooldown = Array[float]([0.0, 0.01, 0.03, 0.06, 0.1])
 max_tier = 5
 prices = Array[float]([200.0, 300.0, 400.0, 500.0, 600.0])
 
+[node name="ShopItemWestWing" parent="ItemContainer" unique_id=1840486006 node_paths=PackedStringArray("shop_item_church") instance=ExtResource("1_ltym4")]
+layout_mode = 2
+script = ExtResource("5_hq1xs")
+tier_base_gen = Array[float]([0.0, 5.0, 10.0, 15.0, 20.0])
+shop_item_church = NodePath("../ShopItemChurch")
+max_tier = 5
+prices = Array[float]([1000.0, 1200.0, 1500.0, 2000.0, 3000.0])
+
+[node name="ShopItemEastWing" parent="ItemContainer" unique_id=227755604 node_paths=PackedStringArray("shop_item_west_wing") instance=ExtResource("1_ltym4")]
+layout_mode = 2
+script = ExtResource("6_558ea")
+tier_percent_buff = Array[float]([0.0, 0.05, 0.1, 0.2, 0.5])
+shop_item_west_wing = NodePath("../ShopItemWestWing")
+max_tier = 5
+prices = Array[float]([10000.0, 12000.0, 15000.0, 20000.0, 30000.0])
+
 [node name="Button" type="Button" parent="." unique_id=137833653]
 layout_mode = 1
 anchors_preset = 7
@@ -61,4 +80,7 @@ grow_vertical = 0
 theme_override_font_sizes/font_size = 32
 text = "CLOSE"
 
+[connection signal="bought" from="ItemContainer/ShopItemMegaphone" to="." method="_on_purchase"]
+[connection signal="bought" from="ItemContainer/ShopItemChurch" to="." method="_on_purchase"]
+[connection signal="bought" from="ItemContainer/ShopItemWestWing" to="." method="_on_purchase"]
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

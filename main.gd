@@ -18,13 +18,14 @@ const MAX_COOLDOWN_REDUCTION = 0.9 ## The maximum percentage cooldown reduction 
 @export var open_shop_button: Button
 
 ## Gameplay variables
-@onready var thetans: float = 0.0
+@onready var thetans: float = 100000.0
 # TODO: should this be a flat additive percentage, or an array of percentages added in sequence for asymptotic reduction over linear?
 # Will play with this in a future branch, for now just get shit working lmao
 @onready var cooldown_reduction: float = 0.0 ## The amount of cooldown reduction applied to all timers
 @onready var base_thetans: float = 0.0 ## A base number of Thetans added to every thetan generation
 @onready var days_elapsed: int = 1 ## The number of days since the start of the run (indexed from 1)
 @onready var objectives: Array[Objective]
+@onready var thetan_boost_percent: float = 0.0 ## A percentage (0..n] by which thetan generation can be boosted
 
 ## Initialize
 func _ready() -> void:
@@ -81,7 +82,11 @@ func _on_thetans_gained(amount: float, entity: Entity) -> void:
 
 ## Called to get the actual amount of Thetans generated from a base amount
 func get_thetans_gained(base: float) -> float:
-	return base + base_thetans
+	return (base + base_thetans) * (1.0 + thetan_boost_percent)
+
+## Apply a percentage buff to Thetan generation
+func apply_thetan_buff_percent(amount: float) -> void:
+	thetan_boost_percent += amount
 
 ## Called to update the UI for the Thetan counter
 func update_thetan_counter() -> void:
