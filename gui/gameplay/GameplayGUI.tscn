@@ -25,17 +25,23 @@ unit_count = NodePath("UnitCount")
 
 [node name="ThetanCounter" parent="." unique_id=795013685 instance=ExtResource("2_ekwid")]
 layout_mode = 1
-offset_top = 8.0
-offset_bottom = 8.0
+offset_left = -2.0
+offset_top = 4.0
+offset_right = -2.0
+offset_bottom = 4.0
 
 [node name="DayNightFrame" type="Control" parent="." unique_id=1739661719]
+custom_minimum_size = Vector2(0, 92)
 layout_mode = 1
-anchors_preset = 1
+anchors_preset = 3
 anchor_left = 1.0
+anchor_top = 1.0
 anchor_right = 1.0
+anchor_bottom = 1.0
 offset_left = -40.0
-offset_bottom = 40.0
+offset_top = -92.0
 grow_horizontal = 0
+grow_vertical = 0
 
 [node name="PlanetBG" type="ColorRect" parent="DayNightFrame" unique_id=368290835]
 custom_minimum_size = Vector2(64, 64)
@@ -95,3 +101,7 @@ layout_mode = 1
 
 [node name="UnitCount" parent="." unique_id=1431944889 instance=ExtResource("7_4qb66")]
 layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+grow_vertical = 0
