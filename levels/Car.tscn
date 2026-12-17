@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://ci2u2xp7bt5hn"]
+
+[ext_resource type="Script" uid="uid://by4o0lnpywncu" path="res://levels/car.gd" id="1_bfe0y"]
+[ext_resource type="Texture2D" uid="uid://bh4krbm6hrnlw" path="res://levels/assets/car.png" id="2_qbuxc"]
+
+[node name="Car" type="Node2D" unique_id=1318260205 node_paths=PackedStringArray("sprite")]
+script = ExtResource("1_bfe0y")
+sprite = NodePath("Sprite2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1978344205]
+texture = ExtResource("2_qbuxc")
+vframes = 4

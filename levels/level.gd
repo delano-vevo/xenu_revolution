@@ -51,7 +51,7 @@ func is_follower_position_valid(pos: Vector2) -> bool:
 	return false
 
 ## Gives a unit a random spawn position in the level
-func set_unit_spawn_position(new_unit: Entity) -> void:
+func set_unit_spawn_position(new_unit: Node2D) -> void:
 	# Randomly assign the new unit to the left or right side
 	var which_side: int = randi_range(0,1)
 	if (which_side == 0): # Left

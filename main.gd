@@ -150,6 +150,8 @@ func apply_base_thetan_gen(amount: float) -> void:
 
 ## End of the day - signalled from day night controller
 func _on_day_end() -> void:
+	for light in get_tree().get_nodes_in_group("streetlights"):
+		light.toggle_on()
 	# Check for win con
 	if (win_conditions_completed >= num_win_conditions):
 		win_anim.play("win")
@@ -162,6 +164,8 @@ func _on_day_end() -> void:
 
 ## Start of a new day - signalled from day night controller
 func _on_day_start() -> void:
+	for light in get_tree().get_nodes_in_group("streetlights"):
+		light.toggle_on()
 	# Hide the commune button
 	open_shop_button.visible = false
 	# Update the day counter internally & in GUI

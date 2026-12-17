@@ -10,4 +10,11 @@ script = ExtResource("1_cnt75")
 spawn_wait_min = 8.0
 spawn_wait_max = 12.0
 
+[node name="PedestrianSpawnTimer" parent="." unique_id=1084455750 instance=ExtResource("2_g5q4f")]
+
+[node name="CarSpawnTimer" parent="." unique_id=970077900 instance=ExtResource("2_g5q4f")]
+spawn_wait_max = 5.0
+
 [connection signal="timeout" from="SpawnTimer" to="." method="spawn_random_unit"]
+[connection signal="timeout" from="PedestrianSpawnTimer" to="." method="spawn_pedestrian"]
+[connection signal="timeout" from="CarSpawnTimer" to="." method="spawn_car"]

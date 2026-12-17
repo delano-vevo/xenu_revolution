@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="XenuRevolution"
-run/main_scene="uid://dduedj3srgfqn"
+run/main_scene="uid://b03f0785f3d28"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -35,6 +35,7 @@ project/assembly_name="XenuRevolution"
 [global_group]
 
 entities=""
+streetlights=""
 
 [gui]
 

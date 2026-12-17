@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://bt66kg6sa6j4n" path="res://gui/screens/lose_screen/LoseScreen.tscn" id="6_5vvyt"]
 [ext_resource type="PackedScene" uid="uid://cvhjsrvtgq8eo" path="res://control/Objectives.tscn" id="9_03owx"]
 [ext_resource type="Texture2D" uid="uid://34wppqfhwhlq" path="res://levels/assets/skyline_bg.png" id="10_wkp8b"]
+[ext_resource type="PackedScene" uid="uid://d7j57ywvq3y" path="res://levels/Streetlight.tscn" id="13_c6i3y"]
 
 [sub_resource type="Environment" id="Environment_3dxm6"]
 background_mode = 3
@@ -141,6 +142,7 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 mouse_filter = 2
+metadata/_edit_lock_ = true
 
 [node name="Button" type="Button" parent="GUILayer/Control" unique_id=1922659658]
 visible = false
@@ -176,10 +178,12 @@ transform = Transform2D(1.5, 0, 0, 1.5, 0, 0)
 [node name="WinScreen" parent="BoonLayer" unique_id=172192094 instance=ExtResource("5_20pc6")]
 modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
+metadata/_edit_lock_ = true
 
 [node name="LoseScreen" parent="BoonLayer" unique_id=695018868 instance=ExtResource("6_5vvyt")]
 modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
+metadata/_edit_lock_ = true
 
 [node name="ShopLayer" type="CanvasLayer" parent="." unique_id=455074755]
 process_mode = 3
@@ -215,6 +219,12 @@ texture = ExtResource("10_wkp8b")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1910783503]
 libraries/ = SubResource("AnimationLibrary_20pc6")
+
+[node name="Streetlight" parent="." unique_id=1447891646 instance=ExtResource("13_c6i3y")]
+position = Vector2(88, 162)
+
+[node name="Streetlight2" parent="." unique_id=856799461 instance=ExtResource("13_c6i3y")]
+position = Vector2(232, 162)
 
 [connection signal="thetans_gained" from="Preacher" to="." method="_on_thetans_gained"]
 [connection signal="pressed" from="GUILayer/Control/Button" to="." method="open_shop"]
