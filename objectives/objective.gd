@@ -2,6 +2,9 @@ class_name Objective
 extends Node
 ## Implements an objective w/ a goal and reward for the game's to-do list mechanic
 
+## Signals
+signal completed ## Signals to the UI node that the objective is done
+
 ## The Reward object that will execute upon successful completion of the task
 @export var reward: Reward
 ## Tracks when this objective has been completed to ensure no duplicate triggers

@@ -4,6 +4,7 @@ extends Area2D
 
 ## Signals
 signal boon ## Emitted when the portal has been satisfied and deems the player worthy of a new boon
+signal eat ## Emitted when the portal feeds
 
 ## Child nodes
 @export var anim_player: AnimationPlayer
@@ -36,7 +37,7 @@ func eat_unit(unit: Entity) -> bool:
 		icon_frame.visible = false
 		sac_wait.start(sac_wait_time)
 		sacrifices_remaining -= 1
-		print(sacrifices_remaining)
+		eat.emit()
 		if (sacrifices_remaining <= 0): # This should never be <0 but it can't hurt to be careful
 			print("Reward granted!")
 			sacrifices_remaining = 10 # TODO: actually make this scale up eventually

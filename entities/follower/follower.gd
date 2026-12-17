@@ -45,6 +45,15 @@ func _on_idle_timer_timeout() -> void:
 func can_buy() -> bool:
 	return (super() and state_machine.current_state == idle_state)
 
+## Start the Thetan timer on purchase
+func on_purchase() -> void:
+	thetan_timer = LoadResources.THETAN_TIMER_TSCN.instantiate()
+	thetan_timer.thetan_wait = thetan_wait
+	thetan_timer.thetan_gen = thetan_gen
+	add_child(thetan_timer)
+	thetan_progress.timer = thetan_timer
+	thetan_progress.visible = true
+
 ## Description string
 func desc_str() -> String:
 	return "Generates %.0f Thetans every %.2f seconds" % [Global.get_main().get_thetans_gained(thetan_gen), Global.get_main().get_reduced_cooldown(thetan_wait)]

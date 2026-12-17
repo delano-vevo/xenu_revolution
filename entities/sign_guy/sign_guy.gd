@@ -9,6 +9,10 @@ extends Follower
 func desc_str() -> String:
 	return "Reduces all cooldowns on Thetan generation by %.0f percent" % (cooldown_reduction * 100)
 
+## Apply buff on purchase
+func on_purchase() -> void:
+	Global.get_main().apply_cooldown_reduction(cooldown_reduction)
+
 ## Called when the Entity gets fed to the hungry portal
 func fed_to_portal() -> void:
 	# Take back the cooldown reduction

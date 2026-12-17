@@ -15,7 +15,6 @@ func state_entered(parent: Entity) -> void:
 	parent.buy_prompt.show_prompt()
 func state_exited(parent: Entity) -> void:
 	idle_timer.stop()
-	parent.purchase_info.visible = false # Hide the purchase popup forever
 	parent.buy_prompt.hide_prompt()
 
 ## Game loop

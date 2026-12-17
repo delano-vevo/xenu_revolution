@@ -4,6 +4,7 @@ enum UnitType {
 	FOLLOWER,
 	SIGNBEARER,
 	DEACON,
+	ACOLYTE,
 }
 
 enum BoonType {

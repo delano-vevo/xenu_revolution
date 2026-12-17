@@ -1,0 +1,256 @@
+[gd_scene format=3 uid="uid://dcus183wkpqh1"]
+
+[ext_resource type="Texture2D" uid="uid://dvhoqk7eaxg0n" path="res://gui/assets/planet_map.png" id="1_da3dy"]
+[ext_resource type="Script" uid="uid://c5bjnxevh6px5" path="res://gui/screens/space_shot/planet_from_space.gd" id="1_s4vlh"]
+[ext_resource type="Texture2D" uid="uid://bda1jdflymx08" path="res://gui/assets/planet_map_ambient.png" id="2_s4vlh"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m84o3"]
+albedo_texture = ExtResource("1_da3dy")
+normal_enabled = true
+normal_scale = 0.7
+normal_texture = ExtResource("2_s4vlh")
+bent_normal_enabled = true
+
+[sub_resource type="Environment" id="Environment_da3dy"]
+background_mode = 3
+tonemap_mode = 3
+
+[sub_resource type="Animation" id="Animation_6ib3t"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 2.559404)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera3D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CanvasLayer2/ColorRect:color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.1254902, 0.18039216, 0.21568628, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_b5e4k"]
+resource_name = "cutscene_end"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera3D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.1532789, 0, 0), Vector3(-0.039641183, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera3D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0.2041111, 1.4166131), Vector3(0, -0.045342743, 0.5639698)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CanvasLayer2/ColorRect:color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.1254902, 0.18039216, 0.21568628, 0), Color(0.1254902, 0.18039216, 0.21568628, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_0pvwk"]
+resource_name = "cutscene_start"
+length = 3.0000000000000004
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 2.559404), Vector3(0, 0.2041111, 1.4166131)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera3D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.1532789, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_b5e4k"]
+_data = {
+&"RESET": SubResource("Animation_6ib3t"),
+&"cutscene_end": SubResource("Animation_b5e4k"),
+&"cutscene_start": SubResource("Animation_0pvwk")
+}
+
+[sub_resource type="Animation" id="Animation_m84o3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SubViewport/Planet:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 1.43117, 0.38397244)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SubViewport/DirectionalLight3D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 1.3264502, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_s4vlh"]
+resource_name = "rotate"
+length = 10.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SubViewport/Planet:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 10),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 1.43117, 0.38397244), Vector3(0, 7.7143555, 0.38397244)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SubViewport/DirectionalLight3D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 5.0000005, 10),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 1.3264502, 0), Vector3(0, 7.6096354, 0), Vector3(0, 13.892821, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_m84o3"]
+_data = {
+&"RESET": SubResource("Animation_m84o3"),
+&"rotate": SubResource("Animation_s4vlh")
+}
+
+[node name="PlanetFromSpace" type="SubViewportContainer" unique_id=748083169 node_paths=PackedStringArray("cutscene_anim", "planet_anim")]
+custom_minimum_size = Vector2(640, 480)
+custom_maximum_size = Vector2(640, 480)
+anchors_preset = -1
+anchor_right = 0.66700006
+anchor_bottom = 0.66700006
+offset_right = -640.32007
+offset_bottom = -480.24005
+script = ExtResource("1_s4vlh")
+cutscene_anim = NodePath("SubViewport/CutsceneAnim")
+planet_anim = NodePath("SubViewport/PlanetAnim")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=1858969258]
+handle_input_locally = false
+size = Vector2i(640, 480)
+render_target_update_mode = 4
+
+[node name="CanvasLayer" type="CanvasLayer" parent="SubViewport" unique_id=1761198712]
+layer = -1
+
+[node name="ColorRect" type="ColorRect" parent="SubViewport/CanvasLayer" unique_id=2021596883]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.1254902, 0.18039216, 0.21568628, 1)
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="SubViewport" unique_id=1722504471]
+
+[node name="ColorRect" type="ColorRect" parent="SubViewport/CanvasLayer2" unique_id=906753085]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.1254902, 0.18039216, 0.21568628, 0)
+
+[node name="Planet" type="CSGSphere3D" parent="SubViewport" unique_id=323780277]
+transform = Transform3D(0.12903905, -0.052135162, 0.9902679, 0.37460655, 0.92718387, 0, -0.9181605, 0.37096092, 0.13917308, 0, 0, 0)
+radial_segments = 16
+rings = 8
+material = SubResource("StandardMaterial3D_m84o3")
+
+[node name="Camera3D" type="Camera3D" parent="SubViewport" unique_id=1114014249]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.559404)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="SubViewport" unique_id=1929318334]
+environment = SubResource("Environment_da3dy")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="SubViewport" unique_id=1216324253]
+transform = Transform3D(0.2419219, 0, 0.9702957, 0, 1, 0, -0.9702957, 0, 0.2419219, 0, 0, 0)
+light_energy = 0.9
+
+[node name="CutsceneAnim" type="AnimationPlayer" parent="SubViewport" unique_id=1188511065]
+libraries/ = SubResource("AnimationLibrary_b5e4k")
+
+[node name="PlanetAnim" type="AnimationPlayer" parent="SubViewport" unique_id=1905175152]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_m84o3")
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="SubViewport" unique_id=1675066194]
+light_energy = 0.1

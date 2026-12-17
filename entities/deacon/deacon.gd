@@ -9,6 +9,11 @@ extends Follower
 func desc_str() -> String:
 	return "Boosts the base Thetan generation of all other followers by %.0f" % thetan_gen_boost
 
+## On purchase buff
+func on_purchase() -> void:
+	# Apply buff to all other units
+	Global.get_main().apply_base_thetan_gen(thetan_gen_boost)
+
 ## Called when the Entity gets fed to the hungry portal
 func fed_to_portal() -> void:
 	# Take back the boost!

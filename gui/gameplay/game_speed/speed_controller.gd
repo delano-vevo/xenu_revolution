@@ -4,7 +4,7 @@ extends HBoxContainer
 
 ## Input handler - apply keybinds to game speed
 func _unhandled_input(event: InputEvent) -> void:
-	if (event is InputEventKey):
+	if (event is InputEventKey and visible):
 		if (Input.is_action_just_pressed("speed_pause")):
 			get_viewport().set_input_as_handled()
 			set_speed_paused()

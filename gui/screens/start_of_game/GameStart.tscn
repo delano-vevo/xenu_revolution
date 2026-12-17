@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://dduedj3srgfqn"]
+
+[ext_resource type="Script" uid="uid://c5vjimoocje5g" path="res://gui/screens/start_of_game/game_start.gd" id="1_et3il"]
+[ext_resource type="PackedScene" uid="uid://dcus183wkpqh1" path="res://gui/screens/space_shot/PlanetFromSpace.tscn" id="2_o3tc0"]
+[ext_resource type="PackedScene" uid="uid://dpke3vdfxxdyp" path="res://gui/screens/main_menu/MainMenu.tscn" id="3_gf348"]
+
+[node name="GameStart" type="Node2D" unique_id=1251931390 node_paths=PackedStringArray("planet_shot", "main_menu", "cutscene_timer", "start_timer", "game_start")]
+script = ExtResource("1_et3il")
+planet_shot = NodePath("CanvasLayer/GameStart/PlanetFromSpace")
+main_menu = NodePath("CanvasLayer/GameStart/MainMenu")
+cutscene_timer = NodePath("Timer")
+start_timer = NodePath("Timer2")
+game_start = NodePath("CanvasLayer/GameStart")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1868044885]
+scale = Vector2(1.5, 1.5)
+transform = Transform2D(1.5, 0, 0, 1.5, 0, 0)
+
+[node name="GameStart" type="Control" parent="CanvasLayer" unique_id=1021036561]
+custom_minimum_size = Vector2(640, 480)
+custom_maximum_size = Vector2(640, 480)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 480.0
+
+[node name="PlanetFromSpace" parent="CanvasLayer/GameStart" unique_id=748083169 instance=ExtResource("2_o3tc0")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainMenu" parent="CanvasLayer/GameStart" unique_id=1190078363 instance=ExtResource("3_gf348")]
+layout_mode = 0
+
+[node name="Timer" type="Timer" parent="." unique_id=1898549564]
+one_shot = true
+
+[node name="Timer2" type="Timer" parent="." unique_id=1569769782]
+
+[connection signal="start" from="CanvasLayer/GameStart/MainMenu" to="." method="_on_main_menu_start"]
+[connection signal="timeout" from="Timer" to="." method="_on_cutscene_timer_timeout"]
+[connection signal="timeout" from="Timer2" to="." method="_on_start_timer_timeout"]

@@ -15,19 +15,18 @@ script = ExtResource("1_axx5e")
 item_desc = NodePath("ItemDesc")
 progress = NodePath("ItemProgress")
 
-[node name="ItemDesc" type="Label" parent="." unique_id=1893051466]
+[node name="ItemDesc" type="RichTextLabel" parent="." unique_id=2037151515]
 texture_filter = 1
 custom_minimum_size = Vector2(312, 64)
 custom_maximum_size = Vector2(312, 64)
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_left = 82.0
-offset_right = -82.0
-offset_bottom = 16.0
+offset_bottom = 64.0
 grow_horizontal = 2
-theme_override_colors/font_color = Color(0.0627451, 0.078431375, 0.12156863, 1)
-autowrap_mode = 3
+theme_override_colors/default_color = Color(0.08235294, 0.11372549, 0.15686275, 1)
+theme_override_constants/strikethrough_alpha = 255
+bbcode_enabled = true
 
 [node name="ItemProgress" type="TextureProgressBar" parent="." unique_id=2014037179]
 custom_minimum_size = Vector2(312, 14)

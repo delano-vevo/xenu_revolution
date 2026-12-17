@@ -30,13 +30,21 @@ func _ready() -> void:
 ## Handle mouse input for buying the unit
 func _on_mouse_area_clicked() -> void:
 	if (can_buy()):
-		if (Global.get_main().thetans >= thetan_cost):
+		var real_cost: float = Global.get_main().get_discounted_price(thetan_cost)
+		if (Global.get_main().thetans >= real_cost):
 			# Deduct cost and purchase unit
-			Global.get_main().thetans -= thetan_cost
+			Global.get_main().thetans -= real_cost
 			Global.get_main().update_thetan_counter()
 			bought = true
+			# Run on_purchase code
+			on_purchase()
 			# Update the tracker for entity count
 			entity_added.emit()
+
+## Called when purchased to apply various buffs
+# Behavior defined in children
+func on_purchase() -> void:
+	pass
 
 ## Criteria for purchasing this unit; can be specialized in children
 func can_buy() -> bool:
