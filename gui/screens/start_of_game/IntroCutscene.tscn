@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://drp03qwbuj8p4"]
+
+[ext_resource type="Script" uid="uid://ddn4vm557pllg" path="res://gui/screens/start_of_game/intro_cutscene.gd" id="1_0eoji"]
+
+[node name="IntroCutscene" type="Control" unique_id=547788303 node_paths=PackedStringArray("story_label")]
+custom_minimum_size = Vector2(640, 480)
+custom_maximum_size = Vector2(640, 480)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 480.0
+script = ExtResource("1_0eoji")
+story_label = NodePath("Label")
+
+[node name="Label" type="Label" parent="." unique_id=2092623446]
+texture_filter = 1
+custom_minimum_size = Vector2(592, 164)
+custom_maximum_size = Vector2(592, 164)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -164.0
+offset_right = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+autowrap_mode = 3

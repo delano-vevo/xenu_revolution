@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://dt6mpvfkgicfg"]
 
+[ext_resource type="PackedScene" uid="uid://bin2xktx4vlr2" path="res://gui/screens/ResetOptions.tscn" id="1_2qiqy"]
+
 [node name="WinScreen" type="Control" unique_id=172192094]
 custom_minimum_size = Vector2(640, 480)
 custom_maximum_size = Vector2(640, 480)
@@ -14,7 +16,7 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_top = -0.5
-offset_bottom = -90.5
+offset_bottom = -88.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.78039217, 0.8117647, 0.8, 1)
@@ -22,6 +24,23 @@ text = "The good Lord Xenu is pleased with your work, my child.
 Our revolution has come to fruition, and our work on this
 planet is done. Come, and for just one more donation
 of $60,000 you may take your rightful place at my
-right hand, to rule the galaxy for all of time."
+right hand, to rule the galaxy for all of time.
+
+
+Thank you for playing!"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="ResetOptions" parent="." unique_id=34390491 instance=ExtResource("1_2qiqy")]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -190.0
+offset_top = -60.0
+offset_right = 190.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0

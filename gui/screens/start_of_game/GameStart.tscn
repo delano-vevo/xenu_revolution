@@ -4,10 +4,13 @@
 [ext_resource type="PackedScene" uid="uid://dcus183wkpqh1" path="res://gui/screens/space_shot/PlanetFromSpace.tscn" id="2_o3tc0"]
 [ext_resource type="PackedScene" uid="uid://dpke3vdfxxdyp" path="res://gui/screens/main_menu/MainMenu.tscn" id="3_gf348"]
 
-[node name="GameStart" type="Node2D" unique_id=1251931390 node_paths=PackedStringArray("planet_shot", "main_menu")]
+[node name="GameStart" type="Node2D" unique_id=1251931390 node_paths=PackedStringArray("planet_shot", "main_menu", "cutscene_timer", "start_timer", "game_start")]
 script = ExtResource("1_et3il")
 planet_shot = NodePath("CanvasLayer/GameStart/PlanetFromSpace")
 main_menu = NodePath("CanvasLayer/GameStart/MainMenu")
+cutscene_timer = NodePath("Timer")
+start_timer = NodePath("Timer2")
+game_start = NodePath("CanvasLayer/GameStart")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1868044885]
 scale = Vector2(1.5, 1.5)
@@ -34,4 +37,11 @@ grow_vertical = 2
 [node name="MainMenu" parent="CanvasLayer/GameStart" unique_id=1190078363 instance=ExtResource("3_gf348")]
 layout_mode = 0
 
+[node name="Timer" type="Timer" parent="." unique_id=1898549564]
+one_shot = true
+
+[node name="Timer2" type="Timer" parent="." unique_id=1569769782]
+
 [connection signal="start" from="CanvasLayer/GameStart/MainMenu" to="." method="_on_main_menu_start"]
+[connection signal="timeout" from="Timer" to="." method="_on_cutscene_timer_timeout"]
+[connection signal="timeout" from="Timer2" to="." method="_on_start_timer_timeout"]

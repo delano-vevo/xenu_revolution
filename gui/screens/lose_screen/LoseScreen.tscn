@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://bt66kg6sa6j4n"]
 
+[ext_resource type="PackedScene" uid="uid://bin2xktx4vlr2" path="res://gui/screens/ResetOptions.tscn" id="1_uj363"]
+
 [node name="LoseScreen" type="Control" unique_id=695018868]
 custom_minimum_size = Vector2(640, 480)
 custom_maximum_size = Vector2(640, 480)
@@ -34,3 +36,17 @@ next time: Tom Cruise had NOTHING to do with the
 disappearance of Shelly Miscavige"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="ResetOptions" parent="." unique_id=34390491 instance=ExtResource("1_uj363")]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -190.0
+offset_top = -72.0
+offset_right = 190.0
+offset_bottom = -32.0
+grow_horizontal = 2
+grow_vertical = 0

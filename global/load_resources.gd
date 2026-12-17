@@ -1,8 +1,7 @@
 extends Node
 ## Preloads all resources in a singleton to frontload slowdown and prevent stuttering in the web build
 
-const MAIN_TSCN: PackedScene = preload("res://Main.tscn")
-const GAME_START_TSCN: PackedScene = preload("res://gui/screens/start_of_game/GameStart.tscn")
+const CUTSCENE_TSCN: PackedScene = preload("res://gui/screens/start_of_game/IntroCutscene.tscn")
 const THETAN_TSCN: PackedScene = preload("res://gui/gameplay/thetans/Thetan.tscn")
 const THETAN_TIMER_TSCN: PackedScene = preload("res://entities/components/ThetanTimer.tscn")
 const HUNGRY_PORTAL_TSCN: PackedScene = preload("res://portal/HungryPortal.tscn")

@@ -4,6 +4,7 @@ extends Node2D
 
 ## Constants
 const MAX_COOLDOWN_REDUCTION = 0.9 ## The maximum percentage cooldown reduction the player can stack
+const GAME_START_TSCN: PackedScene = preload("res://gui/screens/start_of_game/GameStart.tscn")
 
 ## Child nodes
 @export var gameplay_gui: GameplayGUI
@@ -26,7 +27,6 @@ const MAX_COOLDOWN_REDUCTION = 0.9 ## The maximum percentage cooldown reduction 
 @onready var cooldown_reduction: float = 0.0 ## The amount of cooldown reduction applied to all timers
 @onready var base_thetans: float = 0.0 ## A base number of Thetans added to every thetan generation
 @onready var days_elapsed: int = 400 ## The number of days since the start of the run (indexed from 1)
-@export var day_limit: int = 365 ## The number of days the player has to complete their to-do list before losing
 @onready var objectives: Array[Objective]
 @onready var thetan_boost_percent: float = 0.0 ## A percentage (0..n] by which thetan generation can be boosted
 @onready var base_discount: float = 0.0 ## A discount applied to all unit purchases
@@ -69,6 +69,8 @@ func _input(_event: InputEvent) -> void:
 	# Debug inputs below
 	elif (Input.is_action_just_pressed("debug_2")):
 		win_conditions_completed = num_win_conditions
+	elif (Input.is_action_just_pressed("debug_1")):
+		days_elapsed = Global.DAY_LIMIT + 1
 	elif (Input.is_action_just_pressed("debug_4")):
 		open_shop()
 		#_on_portal_boon()
@@ -166,7 +168,7 @@ func _on_day_start() -> void:
 	days_elapsed += 1
 	gameplay_gui.set_day_count(days_elapsed)
 	# Check for lose condition
-	if (days_elapsed >= day_limit):
+	if (days_elapsed >= Global.DAY_LIMIT):
 		print("You lose the hecking game!")
 		win_anim.play("lose")
 		Engine.time_scale = 1.0
