@@ -16,14 +16,16 @@ const MAX_COOLDOWN_REDUCTION = 0.9 ## The maximum percentage cooldown reduction 
 @export var boon_layer: CanvasLayer
 @export var shop_layer: CanvasLayer
 @export var open_shop_button: Button
+@export var win_anim: AnimationPlayer
+@export var win_screen: Control
 
 ## Gameplay variables
-@onready var thetans: float = 1000.0
+@onready var thetans: float = 100000.0
 # TODO: should this be a flat additive percentage, or an array of percentages added in sequence for asymptotic reduction over linear?
 # Will play with this in a future branch, for now just get shit working lmao
 @onready var cooldown_reduction: float = 0.0 ## The amount of cooldown reduction applied to all timers
 @onready var base_thetans: float = 0.0 ## A base number of Thetans added to every thetan generation
-@onready var days_elapsed: int = 1 ## The number of days since the start of the run (indexed from 1)
+@onready var days_elapsed: int = 400 ## The number of days since the start of the run (indexed from 1)
 @export var day_limit: int = 365 ## The number of days the player has to complete their to-do list before losing
 @onready var objectives: Array[Objective]
 @onready var thetan_boost_percent: float = 0.0 ## A percentage (0..n] by which thetan generation can be boosted
@@ -65,6 +67,8 @@ func _input(_event: InputEvent) -> void:
 	if (Input.is_action_just_pressed("toggle_list")):
 		todo_list.visible = !todo_list.visible # TODO: have an epic transition Tween here?
 	# Debug inputs below
+	elif (Input.is_action_just_pressed("debug_2")):
+		win_conditions_completed = num_win_conditions
 	elif (Input.is_action_just_pressed("debug_4")):
 		open_shop()
 		#_on_portal_boon()
@@ -144,8 +148,15 @@ func apply_base_thetan_gen(amount: float) -> void:
 
 ## End of the day - signalled from day night controller
 func _on_day_end() -> void:
-	# Show the commune button in the gameplay GUI
-	open_shop_button.visible = true
+	# Check for win con
+	if (win_conditions_completed >= num_win_conditions):
+		win_anim.play("win")
+		Engine.time_scale = 1.0
+		gameplay_gui.visible = false
+		win_screen.visible = true
+	else:
+		# Show the commune button in the gameplay GUI
+		open_shop_button.visible = true
 
 ## Start of a new day - signalled from day night controller
 func _on_day_start() -> void:
@@ -156,8 +167,10 @@ func _on_day_start() -> void:
 	gameplay_gui.set_day_count(days_elapsed)
 	# Check for lose condition
 	if (days_elapsed >= day_limit):
-		# TODO: add actual GAME OVER screen here
 		print("You lose the hecking game!")
+		win_anim.play("lose")
+		Engine.time_scale = 1.0
+		gameplay_gui.visible = false
 
 ## Sets the GUI element to display unit previews for a specified unit
 func show_unit_info(unit: Entity):

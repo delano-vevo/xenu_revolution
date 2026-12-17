@@ -138,6 +138,7 @@ metadata/_custom_type_script = "uid://detr23mydecll"
 
 [node name="IdleTimer" type="Timer" parent="StateMachine/Idle" unique_id=1759308282]
 wait_time = 5.0
+one_shot = true
 
 [node name="Walk" type="Node" parent="StateMachine" unique_id=1012711973 node_paths=PackedStringArray("idle_state", "worship_state")]
 script = ExtResource("5_547hu")
@@ -161,3 +162,5 @@ position = Vector2(0, -18)
 
 [node name="InvalidPosWarning" parent="." unique_id=413232033 instance=ExtResource("6_75r4h")]
 position = Vector2(0, -9)
+
+[connection signal="timeout" from="StateMachine/Idle/IdleTimer" to="." method="_on_idle_timer_timeout"]

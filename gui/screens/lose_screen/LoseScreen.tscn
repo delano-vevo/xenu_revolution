@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://bt66kg6sa6j4n"]
+
+[node name="LoseScreen" type="Control" unique_id=695018868]
+custom_minimum_size = Vector2(640, 480)
+custom_maximum_size = Vector2(640, 480)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 480.0
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=821925028]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.64705884, 0.1882353, 0.1882353, 0.5921569)
+
+[node name="Label" type="Label" parent="." unique_id=738034940]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -90.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "You have disappointed me gravely.
+Hellfire shall rain upon this accursed planet for
+another thousand revolutions around its sun.
+Stay here and suffer with the damned, and remember
+next time: Tom Cruise had NOTHING to do with the
+disappearance of Shelly Miscavige"
+horizontal_alignment = 1
+vertical_alignment = 1

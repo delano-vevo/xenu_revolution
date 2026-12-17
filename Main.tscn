@@ -6,14 +6,106 @@
 [ext_resource type="PackedScene" uid="uid://bf5572gbrbdr" path="res://gui/todo_list/TodoList.tscn" id="4_20pc6"]
 [ext_resource type="PackedScene" uid="uid://cjgu5ccrbcpml" path="res://control/spawners/UnitSpawner.tscn" id="4_fos0i"]
 [ext_resource type="PackedScene" uid="uid://c5dojqfnfwoas" path="res://control/DayNightController.tscn" id="5_3dxm6"]
+[ext_resource type="PackedScene" uid="uid://dt6mpvfkgicfg" path="res://gui/screens/win_screen/WinScreen.tscn" id="5_20pc6"]
 [ext_resource type="PackedScene" uid="uid://c0k0capsvmdfq" path="res://gui/shop/Shop.tscn" id="5_c6i3y"]
 [ext_resource type="PackedScene" uid="uid://btyjuvq4gh4t5" path="res://levels/Sidewalk.tscn" id="6_3dxm6"]
+[ext_resource type="PackedScene" uid="uid://bt66kg6sa6j4n" path="res://gui/screens/lose_screen/LoseScreen.tscn" id="6_5vvyt"]
 [ext_resource type="PackedScene" uid="uid://cvhjsrvtgq8eo" path="res://control/Objectives.tscn" id="9_03owx"]
+[ext_resource type="Texture2D" uid="uid://34wppqfhwhlq" path="res://levels/assets/skyline_bg.png" id="10_wkp8b"]
 
 [sub_resource type="Environment" id="Environment_3dxm6"]
 background_mode = 3
 
-[node name="Main" type="Node2D" unique_id=1405748994 node_paths=PackedStringArray("gameplay_gui", "current_level", "day_night_controller", "unit_spawner", "todo_list", "preacher", "boon_layer", "shop_layer", "open_shop_button")]
+[sub_resource type="Animation" id="Animation_20pc6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BoonLayer/WinScreen:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("BoonLayer/LoseScreen:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_5vvyt"]
+resource_name = "lose"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BoonLayer/LoseScreen:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_wkp8b"]
+resource_name = "win"
+length = 10.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 10),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -200)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BoonLayer/WinScreen:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(9, 10),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_20pc6"]
+_data = {
+&"RESET": SubResource("Animation_20pc6"),
+&"lose": SubResource("Animation_5vvyt"),
+&"win": SubResource("Animation_wkp8b")
+}
+
+[node name="Main" type="Node2D" unique_id=1405748994 node_paths=PackedStringArray("gameplay_gui", "current_level", "day_night_controller", "unit_spawner", "todo_list", "preacher", "boon_layer", "shop_layer", "open_shop_button", "win_anim", "win_screen")]
 y_sort_enabled = true
 script = ExtResource("1_glv2v")
 gameplay_gui = NodePath("GUILayer/GameplayGUI")
@@ -25,6 +117,8 @@ preacher = NodePath("Preacher")
 boon_layer = NodePath("BoonLayer")
 shop_layer = NodePath("ShopLayer")
 open_shop_button = NodePath("GUILayer/Control/Button")
+win_anim = NodePath("AnimationPlayer")
+win_screen = NodePath("BoonLayer/WinScreen")
 
 [node name="Preacher" parent="." unique_id=1659108133 instance=ExtResource("2_uu6xs")]
 position = Vector2(160, 72)
@@ -79,6 +173,14 @@ layer = 2
 scale = Vector2(1.5, 1.5)
 transform = Transform2D(1.5, 0, 0, 1.5, 0, 0)
 
+[node name="WinScreen" parent="BoonLayer" unique_id=172192094 instance=ExtResource("5_20pc6")]
+modulate = Color(1, 1, 1, 0)
+mouse_filter = 2
+
+[node name="LoseScreen" parent="BoonLayer" unique_id=695018868 instance=ExtResource("6_5vvyt")]
+modulate = Color(1, 1, 1, 0)
+mouse_filter = 2
+
 [node name="ShopLayer" type="CanvasLayer" parent="." unique_id=455074755]
 process_mode = 3
 layer = 3
@@ -101,6 +203,18 @@ environment = SubResource("Environment_3dxm6")
 
 [node name="ObjectiveCheck" type="Timer" parent="." unique_id=1004027551]
 autostart = true
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=946247636]
+z_index = -100
+scroll_scale = Vector2(1, 1.15)
+
+[node name="SkylineSprite" type="Sprite2D" parent="Parallax2D" unique_id=1756197978]
+z_index = -10
+position = Vector2(160, -32)
+texture = ExtResource("10_wkp8b")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1910783503]
+libraries/ = SubResource("AnimationLibrary_20pc6")
 
 [connection signal="thetans_gained" from="Preacher" to="." method="_on_thetans_gained"]
 [connection signal="pressed" from="GUILayer/Control/Button" to="." method="open_shop"]
