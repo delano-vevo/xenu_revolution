@@ -5,6 +5,10 @@ extends SubViewportContainer
 ## Child nodes
 @export var planet: CSGSphere3D
 @export var sun_light: DirectionalLight3D
+@export var anim_player: AnimationPlayer
+
+func _ready() -> void:
+	anim_player.play("rotate")
 
 ## Update rotation based on day progress
 func set_day_progress(percent: float) -> void:

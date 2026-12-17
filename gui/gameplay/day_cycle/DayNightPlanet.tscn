@@ -10,7 +10,45 @@ normal_enabled = true
 normal_scale = 0.5
 normal_texture = ExtResource("2_fojsk")
 
-[node name="DayNightPlanet" type="SubViewportContainer" unique_id=1700230930 node_paths=PackedStringArray("planet", "sun_light")]
+[sub_resource type="Animation" id="Animation_2q51n"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DayNightPlanet:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.020905815, 1.6679746, 0.21123634)]
+}
+
+[sub_resource type="Animation" id="Animation_5eb20"]
+resource_name = "rotate"
+length = 20.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DayNightPlanet:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 20),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.020905815, 1.6679746, 0.21123634), Vector3(-0.02094395, 7.95172, 0.21118484)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2q51n"]
+_data = {
+&"RESET": SubResource("Animation_2q51n"),
+&"rotate": SubResource("Animation_5eb20")
+}
+
+[node name="DayNightPlanet" type="SubViewportContainer" unique_id=1700230930 node_paths=PackedStringArray("planet", "sun_light", "anim_player")]
 custom_minimum_size = Vector2(64, 64)
 custom_maximum_size = Vector2(64, 64)
 offset_right = 64.0
@@ -19,6 +57,7 @@ stretch = true
 script = ExtResource("3_5eb20")
 planet = NodePath("SubViewport/DayNightPlanet")
 sun_light = NodePath("SubViewport/DirectionalLight3D")
+anim_player = NodePath("SubViewport/AnimationPlayer")
 
 [node name="SubViewport" type="SubViewport" parent="." unique_id=767985873]
 transparent_bg = true
@@ -27,7 +66,7 @@ size = Vector2i(64, 64)
 render_target_update_mode = 4
 
 [node name="DayNightPlanet" type="CSGSphere3D" parent="SubViewport" unique_id=1473077078]
-transform = Transform3D(-0.099231035, 0, 0.9950645, 0, 1, 0, -0.9950645, 0, -0.099231035, 0, 0, 0)
+transform = Transform3D(-0.09923105, 3.7252903e-09, 0.99506444, 0.2096231, 0.97755873, 0.020904291, -0.9727339, 0.21066286, -0.09700418, 0, 0, 0)
 radial_segments = 16
 rings = 8
 material = SubResource("StandardMaterial3D_6dj4f")
@@ -41,3 +80,6 @@ light_indirect_energy = 0.0
 
 [node name="Camera3D" type="Camera3D" parent="SubViewport" unique_id=591402031]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.0271438)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="SubViewport" unique_id=981040687]
+libraries/ = SubResource("AnimationLibrary_2q51n")

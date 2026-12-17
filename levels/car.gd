@@ -2,8 +2,8 @@ class_name Car
 extends Node2D
 ## Vroom vroom beep beep :)
 
-const RIGHT_SIDE_Y: float = 210.0
-const LEFT_SIDE_Y: float = 180.0
+const RIGHT_SIDE_Y: float = 202.0
+const LEFT_SIDE_Y: float = 172.0
 
 @export var sprite: Sprite2D
 @export var drive_speed: float = 100.0
