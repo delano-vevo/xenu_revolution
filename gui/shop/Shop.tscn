@@ -3,9 +3,11 @@
 [ext_resource type="Script" uid="uid://cfh6jufpbc86a" path="res://gui/shop/shop.gd" id="1_8l143"]
 [ext_resource type="PackedScene" uid="uid://bepk8bxnee03i" path="res://gui/shop/ShopItem.tscn" id="1_ltym4"]
 [ext_resource type="Script" uid="uid://cklb06pll4y1u" path="res://gui/shop/items/shop_item_megaphone.gd" id="2_xx1ax"]
+[ext_resource type="Script" uid="uid://derbdc28ti71e" path="res://gui/shop/items/shop_item_webinar.gd" id="3_qhquu"]
 [ext_resource type="Script" uid="uid://cg5wakwo8fw3u" path="res://gui/shop/items/shop_item_church_base.gd" id="4_ghpbe"]
 [ext_resource type="Script" uid="uid://dyjmvqsyhwsoj" path="res://gui/shop/items/shop_item_west_wing.gd" id="5_hq1xs"]
 [ext_resource type="Script" uid="uid://4y4mm3vyuvud" path="res://gui/shop/items/shop_item_east_wing.gd" id="6_558ea"]
+[ext_resource type="Script" uid="uid://bfeye7ckd5sdx" path="res://gui/shop/items/shop_item_automatic_portal.gd" id="8_hokgi"]
 
 [node name="Shop" type="Control" unique_id=758679852 node_paths=PackedStringArray("item_container")]
 custom_minimum_size = Vector2(640, 480)
@@ -24,14 +26,14 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -128.0
-offset_top = -50.0
-offset_right = 128.0
-offset_bottom = 50.0
+offset_left = -306.0
+offset_top = -208.0
+offset_right = 306.0
+offset_bottom = 204.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/h_separation = 12
-theme_override_constants/v_separation = 12
+theme_override_constants/v_separation = 8
 columns = 2
 
 [node name="ShopItemMegaphone" parent="ItemContainer" unique_id=1347000972 instance=ExtResource("1_ltym4")]
@@ -40,6 +42,12 @@ script = ExtResource("2_xx1ax")
 tier_increases = Array[float]([0.01, 0.02, 0.03, 0.05, 0.1])
 max_tier = 5
 prices = Array[float]([50.0, 100.0, 150.0, 250.0, 500.0])
+
+[node name="ShopItemWebinar" parent="ItemContainer" unique_id=1698383656 instance=ExtResource("1_ltym4")]
+layout_mode = 2
+script = ExtResource("3_qhquu")
+price_up = 1.6
+prices = Array[float]([100.0])
 
 [node name="ShopItemChurch" parent="ItemContainer" unique_id=1524259788 instance=ExtResource("1_ltym4")]
 layout_mode = 2
@@ -64,6 +72,12 @@ shop_item_west_wing = NodePath("../ShopItemWestWing")
 max_tier = 5
 prices = Array[float]([10000.0, 12000.0, 15000.0, 20000.0, 30000.0])
 
+[node name="ShopItemAutoPortal" parent="ItemContainer" unique_id=1146411687 node_paths=PackedStringArray("shop_item_east_wing") instance=ExtResource("1_ltym4")]
+layout_mode = 2
+script = ExtResource("8_hokgi")
+shop_item_east_wing = NodePath("../ShopItemEastWing")
+prices = Array[float]([40000.0])
+
 [node name="Button" type="Button" parent="." unique_id=137833653]
 layout_mode = 1
 anchors_preset = 7
@@ -71,10 +85,10 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -32.0
-offset_top = -34.0
-offset_right = 32.0
-offset_bottom = -10.0
+offset_left = -54.0
+offset_top = -44.0
+offset_right = 54.0
+offset_bottom = -4.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_font_sizes/font_size = 32
@@ -83,4 +97,5 @@ text = "CLOSE"
 [connection signal="bought" from="ItemContainer/ShopItemMegaphone" to="." method="_on_purchase"]
 [connection signal="bought" from="ItemContainer/ShopItemChurch" to="." method="_on_purchase"]
 [connection signal="bought" from="ItemContainer/ShopItemWestWing" to="." method="_on_purchase"]
+[connection signal="bought" from="ItemContainer/ShopItemEastWing" to="." method="_on_purchase"]
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

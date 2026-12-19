@@ -26,7 +26,7 @@ const GAME_START_TSCN: PackedScene = preload("res://gui/screens/start_of_game/Ga
 # Will play with this in a future branch, for now just get shit working lmao
 @onready var cooldown_reduction: float = 0.0 ## The amount of cooldown reduction applied to all timers
 @onready var base_thetans: float = 0.0 ## A base number of Thetans added to every thetan generation
-@onready var days_elapsed: int = 400 ## The number of days since the start of the run (indexed from 1)
+@onready var days_elapsed: int = 0 ## The number of days since the start of the run (indexed from 1)
 @onready var objectives: Array[Objective]
 @onready var thetan_boost_percent: float = 0.0 ## A percentage (0..n] by which thetan generation can be boosted
 @onready var base_discount: float = 0.0 ## A discount applied to all unit purchases
@@ -35,6 +35,8 @@ const GAME_START_TSCN: PackedScene = preload("res://gui/screens/start_of_game/Ga
 @onready var win_conditions_completed: int = 0
 @export var num_win_conditions: int = 3
 @onready var num_sacrifices: int = 0
+@onready var webinar_followers: int = 0
+@onready var automatic_portal: bool = false ## Tracks the portal upgrade that automatically eats unpurchased followers
 
 ## Initialize
 func _ready() -> void:
@@ -191,11 +193,13 @@ func _on_entity_removed() -> void:
 
 ## Counts up and returns the number of followers the player has amassed
 func get_follower_count() -> int:
+	# Count up entites
 	var count: int = 0
 	for entity in get_tree().get_nodes_in_group("entities"):
 		if (entity.bought == true):
 			count += 1
-	return count
+	# Apply virtual follower count from Webinars
+	return count + webinar_followers
 
 ## Updates the GUI element counting the player's followers
 func set_follower_count(amount: int) -> void:

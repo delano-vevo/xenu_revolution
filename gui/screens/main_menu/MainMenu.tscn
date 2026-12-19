@@ -12,14 +12,17 @@ offset_bottom = 480.0
 script = ExtResource("1_mxwfg")
 
 [node name="Label" type="Label" parent="." unique_id=64435016]
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
 offset_top = 32.0
-offset_bottom = 108.0
+offset_right = 1.0
+offset_bottom = 139.0
 grow_horizontal = 2
-theme_override_font_sizes/font_size = 52
-text = "XENU'S REVOLUTION"
+theme_override_font_sizes/font_size = 50
+text = "DIANETIC REVOLUTION:
+PROJECT XENU"
 horizontal_alignment = 1
 
 [node name="Button" type="Button" parent="." unique_id=487036202]

@@ -12,6 +12,7 @@ signal released
 ## Child nodes
 @export var walk_state: State
 @export var idle_state: State
+@export var worship_state: State
 @export var buy_prompt: BuyPrompt
 @export var thetan_progress: ThetanProgress
 @export var invalid_pos: Sprite2D
@@ -19,6 +20,7 @@ signal released
 ## Gameplay variables
 @export var thetan_wait: float = 4.0
 @export var thetan_gen: float = 1.0
+@onready var is_grabbed: bool = false ## A flag set in _unhandled_input for better tracking of grab in State nodes
 
 ## Internal variables
 @onready var thetan_timer: ThetanTimer
@@ -32,14 +34,26 @@ func _ready() -> void:
 
 ## Timeout signal from idle state; if still idling, walk off the screen
 func _on_idle_timer_timeout() -> void:
-	# Update target position
-	var which_side: int = randi_range(0,1)
-	if (which_side == 0): # Left
-		targ_pos.x = -Global.OFFSCREEN_MARGIN - 2 # Add some extra offset to trigger queue_free() on arrival
-	else: # Right
-		targ_pos.x = Global.LEVEL_SIZE.x + Global.OFFSCREEN_MARGIN + 2
-	# Set the state machine
-	state_machine.change_state(walk_state)
+	# Check if the player has the automatic portal enabled; if so, assign the new state
+	if (Global.get_main().automatic_portal):
+		# TODO: should this check type and keep up with the ordered system or just say fuck it and yeet them all?
+		var suck_state = FollowerStatePortalSuck.new()
+		state_machine.add_child(suck_state)
+		state_machine.change_state(suck_state)
+	else:
+		# Update target position
+		var which_side: int = randi_range(0,1)
+		if (which_side == 0): # Left
+			targ_pos.x = -Global.OFFSCREEN_MARGIN - 2 # Add some extra offset to trigger queue_free() on arrival
+		else: # Right
+			targ_pos.x = Global.LEVEL_SIZE.x + Global.OFFSCREEN_MARGIN + 2
+		# Set the state machine
+		state_machine.change_state(walk_state)
+
+## Click handler - use to grab from worship state
+func on_click() -> void:
+	if (state_machine.current_state == worship_state):
+		worship_state.grabbed = true
 
 ## Override buying criteria
 func can_buy() -> bool:

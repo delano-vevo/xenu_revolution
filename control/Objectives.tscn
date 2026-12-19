@@ -53,7 +53,7 @@ metadata/_custom_type_script = "uid://b4f5ddndr8kj4"
 [node name="RewardUnlockUnit" type="Node" parent="ObjectiveTCSignbearer" unique_id=2025318839]
 script = ExtResource("5_3ird1")
 unit = 1
-spawn_weight = 1.0
+spawn_weight = 1.25
 metadata/_custom_type_script = "uid://csc8wxsry4cqy"
 
 [node name="ObjectiveTCFlatBuff2" type="Node" parent="." unique_id=2039115314 node_paths=PackedStringArray("reward")]
@@ -80,14 +80,14 @@ metadata/_custom_type_script = "uid://i0ukh5p0dwpw"
 
 [node name="ObjectiveFCDeacon" type="Node" parent="." unique_id=475184396 node_paths=PackedStringArray("reward")]
 script = ExtResource("1_38txd")
-targ_follower_count = 50
+targ_follower_count = 40
 reward = NodePath("RewardUnlockUnitDeacon")
 metadata/_custom_type_script = "uid://puxuvbjtxbeo"
 
 [node name="RewardUnlockUnitDeacon" type="Node" parent="ObjectiveFCDeacon" unique_id=556722201]
 script = ExtResource("5_3ird1")
 unit = 2
-spawn_weight = 0.5
+spawn_weight = 0.75
 metadata/_custom_type_script = "uid://csc8wxsry4cqy"
 
 [node name="ObjectiveSacFlatBuff" type="Node" parent="." unique_id=941715872 node_paths=PackedStringArray("reward")]
@@ -114,7 +114,7 @@ metadata/_custom_type_script = "uid://ch7dc2c0uma23"
 
 [node name="ObjectiveFCAcolyte" type="Node" parent="." unique_id=384372292 node_paths=PackedStringArray("reward")]
 script = ExtResource("1_38txd")
-targ_follower_count = 100
+targ_follower_count = 60
 reward = NodePath("RewardUnlockUnit")
 metadata/_custom_type_script = "uid://puxuvbjtxbeo"
 
@@ -148,7 +148,7 @@ metadata/_custom_type_script = "uid://ch7dc2c0uma23"
 
 [node name="ObjectiveFCWincon" type="Node" parent="." unique_id=1567558751 node_paths=PackedStringArray("reward")]
 script = ExtResource("1_38txd")
-targ_follower_count = 1000
+targ_follower_count = 150
 reward = NodePath("RewardWinCon")
 metadata/_custom_type_script = "uid://puxuvbjtxbeo"
 
@@ -168,7 +168,7 @@ metadata/_custom_type_script = "uid://b4v8sydwemmwg"
 
 [node name="ObjectiveSacWincon" type="Node" parent="." unique_id=1373767761 node_paths=PackedStringArray("reward")]
 script = ExtResource("8_viba0")
-targ_sac_count = 250
+targ_sac_count = 100
 reward = NodePath("RewardWinCon")
 metadata/_custom_type_script = "uid://34v6xl1ec4xc"
 

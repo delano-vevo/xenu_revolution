@@ -28,4 +28,4 @@ func item_desc_str() -> String:
 	else:
 		return "The new wing draws more parishioners, increasing base Thetan generation by %.0f" % tier_base_gen[tier]
 func item_name_str() -> String:
-	return "WEST_WING"
+	return "WEST WING"

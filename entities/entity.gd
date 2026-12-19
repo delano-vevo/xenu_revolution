@@ -40,6 +40,13 @@ func _on_mouse_area_clicked() -> void:
 			on_purchase()
 			# Update the tracker for entity count
 			entity_added.emit()
+	# Call generic clicked code for other states
+	else:
+		on_click()
+
+## Generic on_click function - override in children
+func on_click() -> void:
+	pass
 
 ## Called when purchased to apply various buffs
 # Behavior defined in children

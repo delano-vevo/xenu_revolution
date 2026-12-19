@@ -94,17 +94,18 @@ _data = {
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_i55pg"]
 size = Vector2(16, 18)
 
-[node name="Acolyte" type="Node2D" unique_id=1120154017 node_paths=PackedStringArray("walk_state", "idle_state", "buy_prompt", "invalid_pos", "anim_player", "mouse_area", "state_machine", "sprite") groups=["entities"]]
+[node name="Acolyte" type="Node2D" unique_id=1120154017 node_paths=PackedStringArray("walk_state", "idle_state", "worship_state", "buy_prompt", "invalid_pos", "anim_player", "mouse_area", "state_machine", "sprite") groups=["entities"]]
 script = ExtResource("1_sbv3y")
 walk_state = NodePath("StateMachine/Walk")
 idle_state = NodePath("StateMachine/Idle")
+worship_state = NodePath("StateMachine/Worship")
 buy_prompt = NodePath("BuyPrompt")
 invalid_pos = NodePath("InvalidPosWarning")
 anim_player = NodePath("AnimationPlayer")
 mouse_area = NodePath("MouseArea")
 state_machine = NodePath("StateMachine")
 sprite = NodePath("Sprite2D")
-thetan_cost = 150.0
+thetan_cost = 500.0
 unit_type = 3
 metadata/_custom_type_script = "uid://dblpury0ipcgr"
 

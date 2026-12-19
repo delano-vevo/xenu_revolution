@@ -54,10 +54,11 @@ _data = {
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e0xcn"]
 size = Vector2(8, 16)
 
-[node name="Follower" type="Node2D" unique_id=1053339436 node_paths=PackedStringArray("walk_state", "idle_state", "buy_prompt", "thetan_progress", "invalid_pos", "anim_player", "mouse_area", "state_machine", "sprite", "purchase_info") groups=["entities"]]
+[node name="Follower" type="Node2D" unique_id=1053339436 node_paths=PackedStringArray("walk_state", "idle_state", "worship_state", "buy_prompt", "thetan_progress", "invalid_pos", "anim_player", "mouse_area", "state_machine", "sprite", "purchase_info") groups=["entities"]]
 script = ExtResource("1_7glek")
 walk_state = NodePath("StateMachine/Walk")
 idle_state = NodePath("StateMachine/Idle")
+worship_state = NodePath("StateMachine/Worship")
 buy_prompt = NodePath("BuyPrompt")
 thetan_progress = NodePath("ThetanProgress")
 invalid_pos = NodePath("InvalidPosWarning")
@@ -66,7 +67,7 @@ mouse_area = NodePath("MouseArea")
 state_machine = NodePath("StateMachine")
 sprite = NodePath("Sprite2D")
 purchase_info = NodePath("PurchaseInfo")
-thetan_cost = 5.0
+thetan_cost = 10.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2096271693]
 texture = ExtResource("2_qrnmp")

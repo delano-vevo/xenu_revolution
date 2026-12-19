@@ -84,13 +84,14 @@ _data = {
 &"icon": SubResource("Animation_dnje0")
 }
 
-[node name="HungryPortal" type="Area2D" unique_id=1723030775 node_paths=PackedStringArray("anim_player", "unit_sprite", "icon_anim", "icon_frame", "sac_wait")]
+[node name="HungryPortal" type="Area2D" unique_id=1723030775 node_paths=PackedStringArray("anim_player", "unit_sprite", "icon_anim", "icon_frame", "sac_wait", "sac_progress")]
 script = ExtResource("1_ufpb3")
 anim_player = NodePath("AnimationPlayer")
 unit_sprite = NodePath("IconFrame/FollowerIcon")
 icon_anim = NodePath("IconAnim")
 icon_frame = NodePath("IconFrame")
 sac_wait = NodePath("SacWait")
+sac_progress = NodePath("ProgressBar")
 
 [node name="BorderSprite" type="Sprite2D" parent="." unique_id=641112415]
 texture = ExtResource("2_urdtb")
@@ -117,5 +118,13 @@ libraries/ = SubResource("AnimationLibrary_rbett")
 
 [node name="SacWait" type="Timer" parent="." unique_id=1041669692]
 one_shot = true
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=2050474678]
+offset_left = -16.0
+offset_top = -22.0
+offset_right = 16.0
+offset_bottom = -16.0
+theme_override_constants/outline_size = 2
+show_percentage = false
 
 [connection signal="timeout" from="SacWait" to="." method="_on_sac_wait_timeout"]
