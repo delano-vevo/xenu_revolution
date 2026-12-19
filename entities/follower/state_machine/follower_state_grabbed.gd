@@ -4,9 +4,12 @@ extends State
 
 func state_entered(parent: Entity) -> void:
 	parent.grabbed.emit()
+	parent.anim_player.play("RESET")
+	parent.grab_anim.play("grabbed")
 
 func state_exited(parent: Entity) -> void:
 	parent.released.emit()
+	parent.grab_anim.play("released")
 
 func process(_delta: float, parent: Entity) -> State:
 	# Move with the mouse

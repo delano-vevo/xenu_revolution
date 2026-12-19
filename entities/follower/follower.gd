@@ -16,6 +16,7 @@ signal released
 @export var buy_prompt: BuyPrompt
 @export var thetan_progress: ThetanProgress
 @export var invalid_pos: Sprite2D
+@export var grab_anim: AnimationPlayer
 
 ## Gameplay variables
 @export var thetan_wait: float = 4.0
