@@ -19,6 +19,7 @@ const GAME_START_TSCN: PackedScene = preload("res://gui/screens/start_of_game/Ga
 @export var open_shop_button: Button
 @export var win_anim: AnimationPlayer
 @export var win_screen: Control
+@export var lose_screen: Control
 
 ## Gameplay variables
 @onready var thetans: float = 0.0
@@ -160,6 +161,7 @@ func _on_day_end() -> void:
 		Engine.time_scale = 1.0
 		gameplay_gui.visible = false
 		win_screen.visible = true
+		win_screen.reset_options.set_active()
 	else:
 		# Show the commune button in the gameplay GUI
 		open_shop_button.visible = true
@@ -179,6 +181,7 @@ func _on_day_start() -> void:
 		win_anim.play("lose")
 		Engine.time_scale = 1.0
 		gameplay_gui.visible = false
+		lose_screen.reset_options.set_active()
 
 ## Sets the GUI element to display unit previews for a specified unit
 func show_unit_info(unit: Entity):

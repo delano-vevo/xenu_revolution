@@ -121,7 +121,7 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_goo0m"]
 resource_name = "released"
-length = 0.19999999999999998
+length = 0.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -249,6 +249,5 @@ offset_top = -26.0
 offset_bottom = -16.0
 
 [node name="InvalidPosWarning" parent="." unique_id=413232033 instance=ExtResource("12_6qpxb")]
-position = Vector2(0, -8)
 
 [connection signal="timeout" from="StateMachine/Idle/IdleTimer" to="." method="_on_idle_timer_timeout"]

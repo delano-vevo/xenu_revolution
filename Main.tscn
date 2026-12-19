@@ -106,7 +106,7 @@ _data = {
 &"win": SubResource("Animation_wkp8b")
 }
 
-[node name="Main" type="Node2D" unique_id=1405748994 node_paths=PackedStringArray("gameplay_gui", "current_level", "day_night_controller", "unit_spawner", "todo_list", "preacher", "boon_layer", "shop_layer", "open_shop_button", "win_anim", "win_screen")]
+[node name="Main" type="Node2D" unique_id=1405748994 node_paths=PackedStringArray("gameplay_gui", "current_level", "day_night_controller", "unit_spawner", "todo_list", "preacher", "boon_layer", "shop_layer", "open_shop_button", "win_anim", "win_screen", "lose_screen")]
 y_sort_enabled = true
 script = ExtResource("1_glv2v")
 gameplay_gui = NodePath("GUILayer/GameplayGUI")
@@ -120,6 +120,7 @@ shop_layer = NodePath("ShopLayer")
 open_shop_button = NodePath("GUILayer/Control/Button")
 win_anim = NodePath("AnimationPlayer")
 win_screen = NodePath("BoonLayer/WinScreen")
+lose_screen = NodePath("BoonLayer/LoseScreen")
 
 [node name="Preacher" parent="." unique_id=1659108133 instance=ExtResource("2_uu6xs")]
 position = Vector2(160, 72)

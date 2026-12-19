@@ -165,7 +165,7 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_fw60v"]
 resource_name = "released"
-length = 0.19999999999999998
+length = 0.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -210,13 +210,14 @@ _data = {
 &"released": SubResource("Animation_fw60v")
 }
 
-[node name="Deacon" type="Node2D" unique_id=446466975 node_paths=PackedStringArray("walk_state", "idle_state", "worship_state", "buy_prompt", "invalid_pos", "anim_player", "mouse_area", "state_machine", "sprite", "purchase_info") groups=["entities"]]
+[node name="Deacon" type="Node2D" unique_id=446466975 node_paths=PackedStringArray("walk_state", "idle_state", "worship_state", "buy_prompt", "invalid_pos", "grab_anim", "anim_player", "mouse_area", "state_machine", "sprite", "purchase_info") groups=["entities"]]
 script = ExtResource("1_jn3kq")
 walk_state = NodePath("StateMachine/Walk")
 idle_state = NodePath("StateMachine/Idle")
 worship_state = NodePath("StateMachine/Worship")
 buy_prompt = NodePath("BuyPrompt")
 invalid_pos = NodePath("InvalidPosWarning")
+grab_anim = NodePath("GrabAnim")
 anim_player = NodePath("AnimationPlayer")
 mouse_area = NodePath("MouseArea")
 state_machine = NodePath("StateMachine")
@@ -249,7 +250,6 @@ visible = false
 position = Vector2(0, -8)
 
 [node name="InvalidPosWarning" parent="." unique_id=413232033 instance=ExtResource("5_jn3kq")]
-position = Vector2(0, -8)
 
 [node name="StateMachine" type="Node" parent="." unique_id=1620207541 node_paths=PackedStringArray("current_state", "parent")]
 script = ExtResource("6_7nbu6")

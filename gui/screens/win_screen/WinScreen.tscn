@@ -1,14 +1,17 @@
 [gd_scene format=3 uid="uid://dt6mpvfkgicfg"]
 
 [ext_resource type="PackedScene" uid="uid://bin2xktx4vlr2" path="res://gui/screens/ResetOptions.tscn" id="1_2qiqy"]
+[ext_resource type="Script" uid="uid://dxjhmepkg5k02" path="res://gui/screens/win_screen/win_screen.gd" id="1_kex5w"]
 
-[node name="WinScreen" type="Control" unique_id=172192094]
+[node name="WinScreen" type="Control" unique_id=172192094 node_paths=PackedStringArray("reset_options")]
 custom_minimum_size = Vector2(640, 480)
 custom_maximum_size = Vector2(640, 480)
 layout_mode = 3
 anchors_preset = 0
 offset_right = 640.0
 offset_bottom = 480.0
+script = ExtResource("1_kex5w")
+reset_options = NodePath("ResetOptions")
 
 [node name="Label" type="Label" parent="." unique_id=863204720]
 layout_mode = 1

@@ -150,7 +150,7 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_xv4kt"]
 resource_name = "released"
-length = 0.19999999999999998
+length = 0.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -198,13 +198,14 @@ _data = {
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dfm8v"]
 size = Vector2(12, 16)
 
-[node name="SignGuy" type="Node2D" unique_id=1990764418 node_paths=PackedStringArray("walk_state", "idle_state", "worship_state", "buy_prompt", "invalid_pos", "anim_player", "mouse_area", "state_machine", "sprite", "purchase_info") groups=["entities"]]
+[node name="SignGuy" type="Node2D" unique_id=1990764418 node_paths=PackedStringArray("walk_state", "idle_state", "worship_state", "buy_prompt", "invalid_pos", "grab_anim", "anim_player", "mouse_area", "state_machine", "sprite", "purchase_info") groups=["entities"]]
 script = ExtResource("1_nhmat")
 walk_state = NodePath("StateMachine/Walk")
 idle_state = NodePath("StateMachine/Idle")
 worship_state = NodePath("StateMachine/Worship")
 buy_prompt = NodePath("BuyPrompt")
 invalid_pos = NodePath("InvalidPosWarning")
+grab_anim = NodePath("GrabAnim")
 anim_player = NodePath("AnimationPlayer")
 mouse_area = NodePath("MouseArea")
 state_machine = NodePath("StateMachine")
@@ -273,6 +274,5 @@ visible = false
 position = Vector2(-2, -16)
 
 [node name="InvalidPosWarning" parent="." unique_id=413232033 instance=ExtResource("10_0pxct")]
-position = Vector2(0, -8)
 
 [connection signal="timeout" from="StateMachine/Idle/IdleTimer" to="." method="_on_idle_timer_timeout"]

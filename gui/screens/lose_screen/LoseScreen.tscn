@@ -1,14 +1,17 @@
 [gd_scene format=3 uid="uid://bt66kg6sa6j4n"]
 
+[ext_resource type="Script" uid="uid://cke7qpw18et3i" path="res://gui/screens/lose_screen/lose_screen.gd" id="1_5usgt"]
 [ext_resource type="PackedScene" uid="uid://bin2xktx4vlr2" path="res://gui/screens/ResetOptions.tscn" id="1_uj363"]
 
-[node name="LoseScreen" type="Control" unique_id=695018868]
+[node name="LoseScreen" type="Control" unique_id=695018868 node_paths=PackedStringArray("reset_options")]
 custom_minimum_size = Vector2(640, 480)
 custom_maximum_size = Vector2(640, 480)
 layout_mode = 3
 anchors_preset = 0
 offset_right = 640.0
 offset_bottom = 480.0
+script = ExtResource("1_5usgt")
+reset_options = NodePath("ResetOptions")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=821925028]
 layout_mode = 1

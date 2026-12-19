@@ -15,11 +15,13 @@ script = ExtResource("1_7sab1")
 [node name="Retry" type="Button" parent="." unique_id=1387786312]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
+disabled = true
 text = "TRY AGAIN"
 
 [node name="MainMenu" type="Button" parent="." unique_id=1487434890]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
+disabled = true
 text = "MAIN MENU
 "
 

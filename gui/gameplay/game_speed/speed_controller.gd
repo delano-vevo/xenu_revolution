@@ -4,23 +4,24 @@ extends HBoxContainer
 
 ## Input handler - apply keybinds to game speed
 func _unhandled_input(event: InputEvent) -> void:
-	if (event is InputEventKey and visible):
+	if (event is InputEventKey):
 		if (Input.is_action_just_pressed("speed_pause")):
 			get_viewport().set_input_as_handled()
 			set_speed_paused()
-		elif (Input.is_action_just_pressed("speed_normal")):
-			get_viewport().set_input_as_handled()
-			set_speed_normal()
-		elif (Input.is_action_just_pressed("speed_2x")):
-			get_viewport().set_input_as_handled()
-			set_speed_2x()
-		elif (Input.is_action_just_pressed("speed_4x")):
-			get_viewport().set_input_as_handled()
-			set_speed_4x()
+		if (visible):
+			if (Input.is_action_just_pressed("speed_normal")):
+				get_viewport().set_input_as_handled()
+				set_speed_normal()
+			elif (Input.is_action_just_pressed("speed_2x")):
+				get_viewport().set_input_as_handled()
+				set_speed_2x()
+			elif (Input.is_action_just_pressed("speed_4x")):
+				get_viewport().set_input_as_handled()
+				set_speed_4x()
 
 ## Speed controllers - called from button inputs & keybinds
 func set_speed_paused() -> void:
-	get_tree().paused = true
+	get_tree().paused = !get_tree().paused
 func set_speed_normal() -> void:
 	get_tree().paused = false
 	Engine.time_scale = 1.0
