@@ -8,7 +8,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if (Input.is_action_just_pressed("speed_pause")):
 			get_viewport().set_input_as_handled()
 			set_speed_paused()
-		if (visible):
+		elif (visible):
 			if (Input.is_action_just_pressed("speed_normal")):
 				get_viewport().set_input_as_handled()
 				set_speed_normal()
