@@ -4,7 +4,7 @@ extends Node
 
 ## Executed when the attached Objective condition has been met
 func do_reward() -> void:
-	print("Congratulations!")
+	pass
 
 ## Returns a string description of this reward
 func desc_str() -> String:

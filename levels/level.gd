@@ -12,7 +12,7 @@ const SPAWN_MARGIN: float = 16.0 ## The offscreen margin where units will spawn
 @export var targ_pos_rect: Rect2
 @export var spawn_y_min: float ## The minimum Y spawn position for new units
 @export var spawn_y_max: float ## The maximum Y spawn position for new units
-@export var portal_pos: Vector2 ## The position where the Hungry Portal resides in the level
+@onready var portal_pos: Vector2 = Vector2(80,100) ## The position where the Hungry Portal resides in the level
 @onready var draw_zones: bool = false ## Whether to draw the potential follower zones or not
 @export var preacher_pos: Vector2 ## The position for the player-surrogate Preacher unit to stand
 

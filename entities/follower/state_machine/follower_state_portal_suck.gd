@@ -7,6 +7,8 @@ extends State
 @onready var rot_spd: float = 120.0
 
 func physics_process(delta: float, parent: Entity) -> State:
+	if (!is_instance_valid(Global.get_main().portal)):
+		return null
 	var move_dir = parent.global_position.direction_to(Global.get_main().portal.global_position)
 	if (parent.global_position.distance_to(Global.get_main().portal.global_position) > move_spd * delta):
 		parent.global_position += move_dir * move_spd * delta

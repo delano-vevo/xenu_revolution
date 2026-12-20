@@ -7,6 +7,7 @@ extends Node2D
 const TARG_POS_RECT: Rect2 = Rect2(Vector2(120, 144), Vector2(80, 48))
 ## The maximum number of concurrent entities waiting to be bought
 const MAX_STANDBY: int = 5
+const MAX_SPAWNERS: int = 5
 
 ## Child nodes
 @export var spawn_timers: Array[SpawnTimer]
@@ -20,12 +21,7 @@ const MAX_STANDBY: int = 5
 ]
 ## To start, implementing a simple weighted randomization of the PackedScene resources
 ## stored in the array above; this can be made more robust later into the development cycle
-@export var spawn_weights: PackedFloat32Array = PackedFloat32Array([1.5])
-
-## Input handler for debug input
-func _input(event: InputEvent) -> void:
-	if (event.is_action_pressed("debug_3")):
-		spawn_pedestrian()
+@onready var spawn_weights: PackedFloat32Array = PackedFloat32Array([1.5])
 
 ## Spawn a random unit based on defined weights
 func spawn_random_unit() -> Entity:
@@ -38,13 +34,23 @@ func add_unit_type(unit_type: PackedScene, rand_weight: float) -> void:
 
 ## Speeds up follower spawns by a specified percentage
 func increase_spawn_frequency(amount: float) -> void:
-	print("Increasing spawn frequency: " + str(amount))
 	if (amount > -1 and amount < 1):
 		for timer in spawn_timers:
 			# TODO: this will disproportionately bring down the max vs the min
 			# Maybe this is fine though?
-			timer.spawn_wait_max *= amount
-			timer.spawn_wait_min *= amount
+			timer.spawn_wait_max *= (1-amount)
+			timer.spawn_wait_min *= (1-amount)
+
+## Adds a new spawner into the mix
+func add_new_spawner() -> void:
+	if (spawn_timers.size() < MAX_SPAWNERS):
+		var new_spawner: SpawnTimer = LoadResources.SPAWN_TIMER_TSCN.instantiate()
+		new_spawner.timeout.connect(spawn_random_unit)
+		# Yeah yeah magic numbers bad practices blah blah it's the last damn night buddy
+		new_spawner.spawn_wait_min = (8.0 + (spawn_timers.size() * 2))
+		new_spawner.spawn_wait_max = (12.0 + (spawn_timers.size() * 2))
+		add_child(new_spawner)
+		spawn_timers.append(new_spawner)
 
 ## Spawn a random pedestrian to pass by on the sidewalk
 func spawn_pedestrian() -> Pedestrian:

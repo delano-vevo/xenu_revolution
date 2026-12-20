@@ -13,6 +13,8 @@
 [ext_resource type="PackedScene" uid="uid://cvhjsrvtgq8eo" path="res://control/Objectives.tscn" id="9_03owx"]
 [ext_resource type="Texture2D" uid="uid://34wppqfhwhlq" path="res://levels/assets/skyline_bg.png" id="10_wkp8b"]
 [ext_resource type="PackedScene" uid="uid://d7j57ywvq3y" path="res://levels/Streetlight.tscn" id="13_c6i3y"]
+[ext_resource type="AudioStream" uid="uid://b5lvjjvvtoqap" path="res://sounds/Town_background.wav" id="14_c2ibq"]
+[ext_resource type="AudioStream" uid="uid://p7ap7mdkr8rg" path="res://sounds/music_soundtrack.wav" id="15_j4qnp"]
 
 [sub_resource type="Environment" id="Environment_3dxm6"]
 background_mode = 3
@@ -106,7 +108,7 @@ _data = {
 &"win": SubResource("Animation_wkp8b")
 }
 
-[node name="Main" type="Node2D" unique_id=1405748994 node_paths=PackedStringArray("gameplay_gui", "current_level", "day_night_controller", "unit_spawner", "todo_list", "preacher", "boon_layer", "shop_layer", "open_shop_button", "win_anim", "win_screen", "lose_screen")]
+[node name="Main" type="Node2D" unique_id=1405748994 node_paths=PackedStringArray("gameplay_gui", "current_level", "day_night_controller", "unit_spawner", "todo_list", "preacher", "boon_layer", "shop_layer", "open_shop_button", "win_anim", "win_screen", "lose_screen", "music_loop", "ambiance")]
 y_sort_enabled = true
 script = ExtResource("1_glv2v")
 gameplay_gui = NodePath("GUILayer/GameplayGUI")
@@ -121,6 +123,8 @@ open_shop_button = NodePath("GUILayer/Control/Button")
 win_anim = NodePath("AnimationPlayer")
 win_screen = NodePath("BoonLayer/WinScreen")
 lose_screen = NodePath("BoonLayer/LoseScreen")
+music_loop = NodePath("ChillMusicLoop")
+ambiance = NodePath("CityAmbiance")
 
 [node name="Preacher" parent="." unique_id=1659108133 instance=ExtResource("2_uu6xs")]
 position = Vector2(160, 72)
@@ -153,10 +157,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -53.33333
-offset_top = 13.3333435
-offset_right = 53.333344
-offset_bottom = 53.33336
+offset_left = -53.999992
+offset_top = 49.333344
+offset_right = 52.666687
+offset_bottom = 89.33336
 grow_horizontal = 2
 grow_vertical = 2
 text = "COMMUNE
@@ -198,6 +202,7 @@ transform = Transform2D(1.5, 0, 0, 1.5, 0, 0)
 [node name="UnitSpawner" parent="." unique_id=1964904168 instance=ExtResource("4_fos0i")]
 
 [node name="DayNightController" parent="." unique_id=976398378 instance=ExtResource("5_3dxm6")]
+night_length = 25.0
 
 [node name="Sidewalk" parent="." unique_id=632162115 instance=ExtResource("6_3dxm6")]
 
@@ -226,6 +231,20 @@ position = Vector2(88, 162)
 
 [node name="Streetlight2" parent="." unique_id=856799461 instance=ExtResource("13_c6i3y")]
 position = Vector2(232, 162)
+
+[node name="CityAmbiance" type="AudioStreamPlayer" parent="." unique_id=851708298]
+process_mode = 3
+stream = ExtResource("14_c2ibq")
+volume_db = -16.0
+autoplay = true
+bus = &"SFX"
+
+[node name="ChillMusicLoop" type="AudioStreamPlayer" parent="." unique_id=2062581072]
+process_mode = 3
+stream = ExtResource("15_j4qnp")
+volume_db = -80.0
+autoplay = true
+bus = &"Music"
 
 [connection signal="thetans_gained" from="Preacher" to="." method="_on_thetans_gained"]
 [connection signal="pressed" from="GUILayer/Control/Button" to="." method="open_shop"]

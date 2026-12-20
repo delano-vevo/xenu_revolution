@@ -2,7 +2,7 @@ class_name ShopItemWebinar
 extends ShopItem
 ## Implements a Webinar item in the shop, allowing the player to convert Thetans into (virtual) followers
 
-@export var price_up: float = 1.6 ## The multiplicative factor by which price increases every time this is bought
+@onready var price_up: float = 1.4 ## The multiplicative factor by which price increases every time this is bought
 
 # No need for tier pips on indefinitely upgraded items
 func _ready() -> void:

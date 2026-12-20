@@ -13,9 +13,7 @@ signal boon_chosen ## Signals to the UI that a boon has been chosen & the menu c
 
 ## Initialize
 func set_boon(_boon: Boon) -> void:
-	print("setting boon")
 	boon = _boon
-	print(boon.desc_str())
 	desc_label.set_text(boon.desc_str())
 
 ## Handle signal from "SELECT" button to apply boon

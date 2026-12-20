@@ -5,6 +5,12 @@ extends Node2D
 ## Constants
 const MAX_COOLDOWN_REDUCTION = 0.9 ## The maximum percentage cooldown reduction the player can stack
 const GAME_START_TSCN: PackedScene = preload("res://gui/screens/start_of_game/GameStart.tscn")
+const INCR_PER_PURCHASE: Dictionary[Enum.UnitType, float] = {
+	Enum.UnitType.FOLLOWER: 5.0,
+	Enum.UnitType.SIGNBEARER: 10.0,
+	Enum.UnitType.DEACON: 50.0,
+	Enum.UnitType.ACOLYTE: 100.0
+}
 
 ## Child nodes
 @export var gameplay_gui: GameplayGUI
@@ -20,6 +26,8 @@ const GAME_START_TSCN: PackedScene = preload("res://gui/screens/start_of_game/Ga
 @export var win_anim: AnimationPlayer
 @export var win_screen: Control
 @export var lose_screen: Control
+@export var music_loop: AudioStreamPlayer
+@export var ambiance: AudioStreamPlayer
 
 ## Gameplay variables
 @onready var thetans: float = 0.0
@@ -41,6 +49,10 @@ const GAME_START_TSCN: PackedScene = preload("res://gui/screens/start_of_game/Ga
 
 ## Initialize
 func _ready() -> void:
+	# Fade in the music :)
+	var music_tween: Tween = get_tree().create_tween()
+	music_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	music_tween.tween_property(music_loop, "volume_db", -6.0, 2.0)
 	# Load in the Objectives
 	for obj in $Objectives.get_children():
 		if (obj is Objective):
@@ -69,15 +81,8 @@ func _process(_delta: float) -> void:
 func _input(_event: InputEvent) -> void:
 	if (Input.is_action_just_pressed("toggle_list")):
 		todo_list.visible = !todo_list.visible # TODO: have an epic transition Tween here?
-	# Debug inputs below
-	elif (Input.is_action_just_pressed("debug_2")):
-		win_conditions_completed = num_win_conditions
-	elif (Input.is_action_just_pressed("debug_1")):
-		days_elapsed = Global.DAY_LIMIT + 1
-	elif (Input.is_action_just_pressed("debug_4")):
-		open_shop()
-		#_on_portal_boon()
-		#change_level(LoadResources.CHURCH_LVL_1)
+	elif (Input.is_action_just_pressed("mute_music")):
+		AudioServer.set_bus_mute(AudioServer.get_bus_index("Music"), !AudioServer.is_bus_mute(AudioServer.get_bus_index("Music")))
 
 ## Unlock the speed controls once the player earns them
 func unlock_speed_controls() -> void:
@@ -91,14 +96,10 @@ func open_shop() -> void:
 ## Ticks up the win conditions
 func tick_win_conditions() -> void:
 	win_conditions_completed += 1
-	if (win_conditions_completed >= num_win_conditions):
-		print("You win the hecking game!")
-		# TODO: add an actual win screen
 
 ## Called when the portal eats a follower
 func _on_portal_eat() -> void:
 	num_sacrifices += 1
-	print("Yummy! " + str(num_sacrifices))
 
 ## Called when an Entity generates Thetans
 func _on_thetans_gained(amount: float, entity: Entity) -> void:
@@ -125,11 +126,22 @@ func apply_base_discount(amount: float) -> void:
 	base_discount += amount
 
 ## Gets the price of a unit with the discount taken into consideration
-func get_discounted_price(price: float) -> float:
-	if (price-base_discount <= 0):
+func get_discounted_price(price: float, unit_type: Enum.UnitType) -> float:
+	# First apply cost up from # of this type purchased
+	var real_price: float = price + (get_amount_of_type(unit_type) * INCR_PER_PURCHASE[unit_type])
+	# Then add the discount
+	if (real_price-base_discount <= 0):
 		return 1.0 # Never let the price drop to free
 	else:
-		return price-base_discount
+		return real_price-base_discount
+
+## Gets the number of units of a certain type
+func get_amount_of_type(type: Enum.UnitType) -> int:
+	var count: int = 0
+	for entity in get_tree().get_nodes_in_group("entities"):
+		if (entity.unit_type == type and entity.bought):
+			count += 1
+	return count
 
 ## Called to update the UI for the Thetan counter
 func update_thetan_counter() -> void:
@@ -140,7 +152,6 @@ func apply_cooldown_reduction(amount: float) -> void:
 	# Make sure amount is within reasonable bounds
 	if (amount > -1 and amount < 1):
 		cooldown_reduction = clampf(cooldown_reduction + amount, 0, MAX_COOLDOWN_REDUCTION)
-	print(cooldown_reduction)
 
 ## Applies cooldown reduction to a cooldown value and returns
 func get_reduced_cooldown(base_cooldown: float) -> float:
@@ -148,26 +159,37 @@ func get_reduced_cooldown(base_cooldown: float) -> float:
 
 ## Called from individual units to buff or nerf base Thetan generation rate
 func apply_base_thetan_gen(amount: float) -> void:
-	print("Base thetans up!")
 	base_thetans += amount
 
 ## End of the day - signalled from day night controller
 func _on_day_end() -> void:
+	var amb_tween: Tween = get_tree().create_tween()
+	amb_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	amb_tween.tween_property(ambiance, "volume_db", -80.0, 1.0)
 	for light in get_tree().get_nodes_in_group("streetlights"):
 		light.toggle_on()
 	# Check for win con
 	if (win_conditions_completed >= num_win_conditions):
-		win_anim.play("win")
-		Engine.time_scale = 1.0
-		gameplay_gui.visible = false
-		win_screen.visible = true
-		win_screen.reset_options.set_active()
+		if (win_screen.modulate.a == 0):
+			win_anim.play("win")
+			Engine.time_scale = 1.0
+			gameplay_gui.visible = false
+			win_screen.visible = true
+			win_screen.reset_options.set_active()
+			# Keep the portal from going forever, also stop the flow of time
+			day_night_controller.process_mode = Node.PROCESS_MODE_DISABLED
+			unit_spawner.process_mode = Node.PROCESS_MODE_DISABLED
+			if (is_instance_valid(portal)):
+				portal.process_mode = Node.PROCESS_MODE_DISABLED
 	else:
 		# Show the commune button in the gameplay GUI
 		open_shop_button.visible = true
 
 ## Start of a new day - signalled from day night controller
 func _on_day_start() -> void:
+	var amb_tween: Tween = get_tree().create_tween()
+	amb_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	amb_tween.tween_property(ambiance, "volume_db", -16.0, 1.0)
 	for light in get_tree().get_nodes_in_group("streetlights"):
 		light.toggle_on()
 	# Hide the commune button
@@ -176,12 +198,16 @@ func _on_day_start() -> void:
 	days_elapsed += 1
 	gameplay_gui.set_day_count(days_elapsed)
 	# Check for lose condition
-	if (days_elapsed >= Global.DAY_LIMIT):
-		print("You lose the hecking game!")
+	if (days_elapsed >= Global.DAY_LIMIT and lose_screen.modulate.a == 0):
 		win_anim.play("lose")
 		Engine.time_scale = 1.0
 		gameplay_gui.visible = false
 		lose_screen.reset_options.set_active()
+		# Keep the portal from going forever, also stop the flow of time
+		unit_spawner.process_mode = Node.PROCESS_MODE_DISABLED
+		day_night_controller.process_mode = Node.PROCESS_MODE_DISABLED
+		if (is_instance_valid(portal)):
+			portal.process_mode = Node.PROCESS_MODE_DISABLED
 
 ## Sets the GUI element to display unit previews for a specified unit
 func show_unit_info(unit: Entity):
@@ -237,7 +263,6 @@ func change_level(new_lvl_tscn: PackedScene) -> void:
 
 ## Called when the portal signals for a new boon
 func _on_portal_boon() -> void:
-	print("Opening boon select")
 	var boon_select = LoadResources.BOON_SELECT_TSCN.instantiate()
 	boon_layer.add_child(boon_select)
 	get_tree().paused = true

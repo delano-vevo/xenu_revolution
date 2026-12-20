@@ -80,7 +80,7 @@ metadata/_custom_type_script = "uid://i0ukh5p0dwpw"
 
 [node name="ObjectiveFCDeacon" type="Node" parent="." unique_id=475184396 node_paths=PackedStringArray("reward")]
 script = ExtResource("1_38txd")
-targ_follower_count = 40
+targ_follower_count = 30
 reward = NodePath("RewardUnlockUnitDeacon")
 metadata/_custom_type_script = "uid://puxuvbjtxbeo"
 
@@ -114,7 +114,7 @@ metadata/_custom_type_script = "uid://ch7dc2c0uma23"
 
 [node name="ObjectiveFCAcolyte" type="Node" parent="." unique_id=384372292 node_paths=PackedStringArray("reward")]
 script = ExtResource("1_38txd")
-targ_follower_count = 60
+targ_follower_count = 50
 reward = NodePath("RewardUnlockUnit")
 metadata/_custom_type_script = "uid://puxuvbjtxbeo"
 
@@ -148,7 +148,7 @@ metadata/_custom_type_script = "uid://ch7dc2c0uma23"
 
 [node name="ObjectiveFCWincon" type="Node" parent="." unique_id=1567558751 node_paths=PackedStringArray("reward")]
 script = ExtResource("1_38txd")
-targ_follower_count = 150
+targ_follower_count = 100
 reward = NodePath("RewardWinCon")
 metadata/_custom_type_script = "uid://puxuvbjtxbeo"
 
@@ -158,7 +158,7 @@ metadata/_custom_type_script = "uid://b4v8sydwemmwg"
 
 [node name="ObjectiveTCWincon" type="Node" parent="." unique_id=144027899 node_paths=PackedStringArray("reward")]
 script = ExtResource("3_viba0")
-targ_thetan_count = 100000.0
+targ_thetan_count = 1000000.0
 reward = NodePath("RewardWinCon")
 metadata/_custom_type_script = "uid://b4f5ddndr8kj4"
 

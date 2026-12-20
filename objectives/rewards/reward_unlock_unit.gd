@@ -7,6 +7,8 @@ extends Reward
 
 func do_reward() -> void:
 	Global.get_main().unit_spawner.add_unit_type(LoadResources.FOLLOWER_TYPES[unit], spawn_weight)
+	# Also add in a sneaky new spawner
+	Global.get_main().unit_spawner.add_new_spawner()
 
 func desc_str() -> String:
 	return "A new type of follower will appear..."

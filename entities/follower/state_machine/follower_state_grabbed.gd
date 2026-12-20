@@ -13,13 +13,14 @@ func state_exited(parent: Entity) -> void:
 
 func process(_delta: float, parent: Entity) -> State:
 	# Move with the mouse
-	parent.global_position = parent.get_global_mouse_position()
+	parent.global_position = parent.get_global_mouse_position() + parent.grab_offset
 	# Check if this position is valid
 	if (Global.get_level().is_follower_position_valid(parent.global_position)):
 		parent.invalid_pos.visible = false
 		# Check if released
 		if (Input.is_action_just_released("grab_unit")):
 			# TODO: check for combos here if time allows for this feature
+			parent.grab_sfx.play()
 			return worship_state
 	# Check if the follower is getting fed to the portal
 	elif (parent.mouse_area.get_overlapping_areas().has(Global.get_main().portal) and Global.get_main().portal.can_eat(parent)):

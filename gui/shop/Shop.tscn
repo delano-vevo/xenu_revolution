@@ -46,7 +46,6 @@ prices = Array[float]([50.0, 100.0, 150.0, 250.0, 500.0])
 [node name="ShopItemWebinar" parent="ItemContainer" unique_id=1698383656 instance=ExtResource("1_ltym4")]
 layout_mode = 2
 script = ExtResource("3_qhquu")
-price_up = 1.6
 prices = Array[float]([100.0])
 
 [node name="ShopItemChurch" parent="ItemContainer" unique_id=1524259788 instance=ExtResource("1_ltym4")]

@@ -30,7 +30,7 @@ func _ready() -> void:
 ## Handle mouse input for buying the unit
 func _on_mouse_area_clicked() -> void:
 	if (can_buy()):
-		var real_cost: float = Global.get_main().get_discounted_price(thetan_cost)
+		var real_cost: float = Global.get_main().get_discounted_price(thetan_cost, unit_type)
 		if (Global.get_main().thetans >= real_cost):
 			# Deduct cost and purchase unit
 			Global.get_main().thetans -= real_cost
@@ -38,6 +38,8 @@ func _on_mouse_area_clicked() -> void:
 			bought = true
 			# Run on_purchase code
 			on_purchase()
+			# Increment counters in Global
+			Global.num_purchased[unit_type] += 1
 			# Update the tracker for entity count
 			entity_added.emit()
 	# Call generic clicked code for other states
