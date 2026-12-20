@@ -17,6 +17,11 @@ func initialize_list(objectives: Array[Objective]) -> void:
 		list_items.append(new_item)
 		new_item.completed.connect(_on_item_completed)
 
+## Input handler
+func _input(_event: InputEvent) -> void:
+	if (Input.is_action_just_pressed("toggle_list")):
+		visible = !visible
+
 ## On item completion, move it to the bottom
 func _on_item_completed(item: TodoItem) -> void:
 	item_container.move_child(item, item_container.get_children().size())

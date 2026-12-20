@@ -79,9 +79,7 @@ func _process(_delta: float) -> void:
 
 ## Input handler
 func _input(_event: InputEvent) -> void:
-	if (Input.is_action_just_pressed("toggle_list")):
-		todo_list.visible = !todo_list.visible # TODO: have an epic transition Tween here?
-	elif (Input.is_action_just_pressed("mute_music")):
+	if (Input.is_action_just_pressed("mute_music")):
 		AudioServer.set_bus_mute(AudioServer.get_bus_index("Music"), !AudioServer.is_bus_mute(AudioServer.get_bus_index("Music")))
 
 ## Unlock the speed controls once the player earns them
