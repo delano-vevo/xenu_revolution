@@ -179,6 +179,7 @@ func _on_day_end() -> void:
 			unit_spawner.process_mode = Node.PROCESS_MODE_DISABLED
 			if (is_instance_valid(portal)):
 				portal.process_mode = Node.PROCESS_MODE_DISABLED
+				portal.disabled = true
 	else:
 		# Show the commune button in the gameplay GUI
 		open_shop_button.visible = true
@@ -206,6 +207,7 @@ func _on_day_start() -> void:
 		day_night_controller.process_mode = Node.PROCESS_MODE_DISABLED
 		if (is_instance_valid(portal)):
 			portal.process_mode = Node.PROCESS_MODE_DISABLED
+			portal.disabled = true
 
 ## Sets the GUI element to display unit previews for a specified unit
 func show_unit_info(unit: Entity):

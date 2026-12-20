@@ -21,6 +21,7 @@ func process(_delta: float, parent: Entity) -> State:
 		if (Input.is_action_just_released("grab_unit")):
 			# TODO: check for combos here if time allows for this feature
 			parent.grab_sfx.play()
+			parent.global_position.y += abs(8-parent.grab_offset.y)
 			return worship_state
 	# Check if the follower is getting fed to the portal
 	elif (parent.mouse_area.get_overlapping_areas().has(Global.get_main().portal) and Global.get_main().portal.can_eat(parent)):

@@ -19,6 +19,7 @@ signal eat ## Emitted when the portal feeds
 @onready var next_sacrifice_type: Enum.UnitType ## The next type of sacrifice the portal demands
 @export var sac_wait_time: float = 4.0 ## The time, in seconds, between sacrifices requested by the portal
 @export var sac_per_tier: int = 4
+@onready var disabled: bool = false
 
 ## Initialize
 func _ready() -> void:
@@ -46,6 +47,8 @@ func eat_unit(unit: Entity) -> bool:
 
 ## Allows the portal to eat units of any type regardless of the current need
 func do_eat_unit() -> void:
+	if (disabled):
+		return
 	sacrifices_remaining -= 1
 	eat.emit()
 	if (sacrifices_remaining <= 0): # This should never be <0 but it can't hurt to be careful
