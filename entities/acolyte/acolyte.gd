@@ -8,11 +8,13 @@ extends Follower
 
 ## On purchase buffs
 func on_purchase() -> void:
+	grab_sfx.play()
 	Global.get_main().apply_base_discount(base_discount)
 	Global.get_spawner().increase_spawn_frequency(spawn_freq_boost)
 
 ## Remove buffs when fed to the portal
 func fed_to_portal() -> void:
+	grab_sfx.play()
 	Global.get_main().apply_base_discount(-base_discount)
 	Global.get_spawner().increase_spawn_frequency(-spawn_freq_boost)
 	super()

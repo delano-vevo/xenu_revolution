@@ -10,7 +10,7 @@ extends Control
 ## Show the elaborated description for a specified unit
 func show_unit(unit: Entity) -> void:
 	info_label.set_text(unit.desc_str())
-	cost_label.set_text("%.0f" % Global.get_main().get_discounted_price(unit.thetan_cost))
+	cost_label.set_text("%.0f" % Global.get_main().get_discounted_price(unit.thetan_cost, unit.unit_type))
 	visible = true
 
 ## Hide the panel

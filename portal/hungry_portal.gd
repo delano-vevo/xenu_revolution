@@ -12,11 +12,13 @@ signal eat ## Emitted when the portal feeds
 @export var icon_anim: AnimationPlayer
 @export var icon_frame: Sprite2D
 @export var sac_wait: Timer
+@export var sac_progress: ProgressBar
 
 ## Gameplay variables
 @onready var sacrifices_remaining: int = 3 ## The number of required sacrifices per boon
 @onready var next_sacrifice_type: Enum.UnitType ## The next type of sacrifice the portal demands
 @export var sac_wait_time: float = 4.0 ## The time, in seconds, between sacrifices requested by the portal
+@export var sac_per_tier: int = 4
 
 ## Initialize
 func _ready() -> void:
@@ -36,16 +38,22 @@ func eat_unit(unit: Entity) -> bool:
 	if (can_eat(unit)):
 		icon_frame.visible = false
 		sac_wait.start(sac_wait_time)
-		sacrifices_remaining -= 1
-		eat.emit()
-		if (sacrifices_remaining <= 0): # This should never be <0 but it can't hurt to be careful
-			print("Reward granted!")
-			sacrifices_remaining = 10 # TODO: actually make this scale up eventually
-			boon.emit()
+		do_eat_unit()
 		return true
 	# Wrong type of unit!
 	else:
 		return false
+
+## Allows the portal to eat units of any type regardless of the current need
+func do_eat_unit() -> void:
+	sacrifices_remaining -= 1
+	eat.emit()
+	if (sacrifices_remaining <= 0): # This should never be <0 but it can't hurt to be careful
+		sacrifices_remaining = sac_per_tier
+		sac_per_tier += 1 # TODO: is this simple integer scaling enough?
+		boon.emit()
+	# Update the progress bar & indicate success
+	sac_progress.value = 100 - ((float(sacrifices_remaining)/float(sac_per_tier)) * 100)
 
 ## Checks whether the given unit can be eaten
 func can_eat(unit: Entity) -> bool:

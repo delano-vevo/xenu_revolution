@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bw3dcjcvf60jk" path="res://gui/screens/reset_options.gd" id="1_7sab1"]
 
-[node name="ResetOptions" type="HBoxContainer" unique_id=34390491]
+[node name="ResetOptions" type="HBoxContainer" unique_id=34390491 node_paths=PackedStringArray("retry", "menu")]
 anchors_preset = -1
 anchor_right = 0.41700003
 anchor_bottom = 0.056
@@ -11,15 +11,19 @@ offset_bottom = -40.32
 theme_override_constants/separation = 24
 alignment = 1
 script = ExtResource("1_7sab1")
+retry = NodePath("Retry")
+menu = NodePath("MainMenu")
 
 [node name="Retry" type="Button" parent="." unique_id=1387786312]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
+disabled = true
 text = "TRY AGAIN"
 
 [node name="MainMenu" type="Button" parent="." unique_id=1487434890]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
+disabled = true
 text = "MAIN MENU
 "
 

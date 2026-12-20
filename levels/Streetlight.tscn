@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://d7j57ywvq3y"]
+
+[ext_resource type="Script" uid="uid://bsxumav0lyt2o" path="res://levels/streetlight.gd" id="1_o30cg"]
+[ext_resource type="Texture2D" uid="uid://drbc1ej1p35vl" path="res://levels/assets/streetlight.png" id="1_spldb"]
+[ext_resource type="Texture2D" uid="uid://f6a54rp1qkpd" path="res://levels/assets/streetlight_mask.png" id="2_b8wyi"]
+
+[node name="Streetlight" type="Node2D" unique_id=1447891646 node_paths=PackedStringArray("light") groups=["streetlights"]]
+script = ExtResource("1_o30cg")
+light = NodePath("PointLight2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1878103411]
+texture = ExtResource("1_spldb")
+centered = false
+offset = Vector2(-6, -32)
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=854837756]
+visible = false
+position = Vector2(1, -21)
+energy = 0.25
+texture = ExtResource("2_b8wyi")

@@ -51,22 +51,163 @@ _data = {
 &"walk": SubResource("Animation_jyvdv")
 }
 
+[sub_resource type="Animation" id="Animation_6qpxb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -8)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_w0jlu"]
+resource_name = "grabbed"
+length = 0.3
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.13333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.2617994, 0.2617994]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -8)]
+}
+
+[sub_resource type="Animation" id="Animation_goo0m"]
+resource_name = "released"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -8)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.10000001, 0.20000002),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1.3, 0.7), Vector2(0.8, 1.2), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_goo0m"]
+_data = {
+&"RESET": SubResource("Animation_6qpxb"),
+&"grabbed": SubResource("Animation_w0jlu"),
+&"released": SubResource("Animation_goo0m")
+}
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e0xcn"]
 size = Vector2(8, 16)
 
-[node name="Follower" type="Node2D" unique_id=1053339436 node_paths=PackedStringArray("walk_state", "idle_state", "buy_prompt", "thetan_progress", "invalid_pos", "anim_player", "mouse_area", "state_machine", "sprite", "purchase_info") groups=["entities"]]
+[node name="Follower" type="Node2D" unique_id=1053339436 node_paths=PackedStringArray("walk_state", "idle_state", "worship_state", "buy_prompt", "thetan_progress", "invalid_pos", "grab_anim", "anim_player", "mouse_area", "state_machine", "sprite", "purchase_info") groups=["entities"]]
 script = ExtResource("1_7glek")
 walk_state = NodePath("StateMachine/Walk")
 idle_state = NodePath("StateMachine/Idle")
+worship_state = NodePath("StateMachine/Worship")
 buy_prompt = NodePath("BuyPrompt")
 thetan_progress = NodePath("ThetanProgress")
 invalid_pos = NodePath("InvalidPosWarning")
+grab_anim = NodePath("GrabAnim")
 anim_player = NodePath("AnimationPlayer")
 mouse_area = NodePath("MouseArea")
 state_machine = NodePath("StateMachine")
 sprite = NodePath("Sprite2D")
 purchase_info = NodePath("PurchaseInfo")
-thetan_cost = 5.0
+thetan_cost = 0.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2096271693]
 texture = ExtResource("2_qrnmp")
@@ -74,6 +215,9 @@ offset = Vector2(0, -8)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1170430164]
 libraries/ = SubResource("AnimationLibrary_e0xcn")
+
+[node name="GrabAnim" type="AnimationPlayer" parent="." unique_id=435926480]
+libraries/ = SubResource("AnimationLibrary_goo0m")
 
 [node name="MouseArea" parent="." unique_id=2056580353 instance=ExtResource("4_e0xcn")]
 
@@ -129,6 +273,5 @@ offset_top = -26.0
 offset_bottom = -16.0
 
 [node name="InvalidPosWarning" parent="." unique_id=413232033 instance=ExtResource("12_6qpxb")]
-position = Vector2(0, -8)
 
 [connection signal="timeout" from="StateMachine/Idle/IdleTimer" to="." method="_on_idle_timer_timeout"]

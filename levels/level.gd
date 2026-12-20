@@ -12,7 +12,7 @@ const SPAWN_MARGIN: float = 16.0 ## The offscreen margin where units will spawn
 @export var targ_pos_rect: Rect2
 @export var spawn_y_min: float ## The minimum Y spawn position for new units
 @export var spawn_y_max: float ## The maximum Y spawn position for new units
-@export var portal_pos: Vector2 ## The position where the Hungry Portal resides in the level
+@onready var portal_pos: Vector2 = Vector2(80,100) ## The position where the Hungry Portal resides in the level
 @onready var draw_zones: bool = false ## Whether to draw the potential follower zones or not
 @export var preacher_pos: Vector2 ## The position for the player-surrogate Preacher unit to stand
 
@@ -51,7 +51,7 @@ func is_follower_position_valid(pos: Vector2) -> bool:
 	return false
 
 ## Gives a unit a random spawn position in the level
-func set_unit_spawn_position(new_unit: Entity) -> void:
+func set_unit_spawn_position(new_unit: Node2D) -> void:
 	# Randomly assign the new unit to the left or right side
 	var which_side: int = randi_range(0,1)
 	if (which_side == 0): # Left

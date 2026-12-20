@@ -1,10 +1,13 @@
 extends Node
 ## Preloads all resources in a singleton to frontload slowdown and prevent stuttering in the web build
 
+const GRAB_SOUND: AudioStream = preload("res://sounds/grab_release.wav")
 const CUTSCENE_TSCN: PackedScene = preload("res://gui/screens/start_of_game/IntroCutscene.tscn")
 const THETAN_TSCN: PackedScene = preload("res://gui/gameplay/thetans/Thetan.tscn")
 const THETAN_TIMER_TSCN: PackedScene = preload("res://entities/components/ThetanTimer.tscn")
 const HUNGRY_PORTAL_TSCN: PackedScene = preload("res://portal/HungryPortal.tscn")
+const CAR_TSCN: PackedScene = preload("res://levels/Car.tscn")
+const SPAWN_TIMER_TSCN: PackedScene = preload("res://control/spawners/SpawnTimer.tscn")
 # Entity types
 const FOLLOWER_TYPES: Dictionary[Enum.UnitType, PackedScene] = {
 	Enum.UnitType.FOLLOWER: preload("res://entities/follower/Follower.tscn"),
@@ -12,6 +15,7 @@ const FOLLOWER_TYPES: Dictionary[Enum.UnitType, PackedScene] = {
 	Enum.UnitType.DEACON: preload("res://entities/deacon/Deacon.tscn"),
 	Enum.UnitType.ACOLYTE: preload("res://entities/acolyte/Acolyte.tscn"),
 }
+const PEDESTRIAN_TSCN: PackedScene = preload("res://entities/pedestrian/Pedestrian.tscn")
 # Entity icons
 const FOLLOWER_ICONS: Dictionary[Enum.UnitType, Texture2D] = {
 	Enum.UnitType.FOLLOWER: preload("res://entities/assets/icons/follower_icon.png"),
@@ -40,4 +44,3 @@ const BOONS: Dictionary[Enum.BoonType, Resource] = {
 # Shop
 const EMPTY_TIER_PIP: Texture2D = preload("res://gui/assets/shop/tier_pip_empty.png")
 const FULL_TIER_PIP: Texture2D = preload("res://gui/assets/shop/tier_pip_full.png")
-# Screens

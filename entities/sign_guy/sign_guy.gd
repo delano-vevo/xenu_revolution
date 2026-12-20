@@ -11,10 +11,12 @@ func desc_str() -> String:
 
 ## Apply buff on purchase
 func on_purchase() -> void:
+	grab_sfx.play()
 	Global.get_main().apply_cooldown_reduction(cooldown_reduction)
 
 ## Called when the Entity gets fed to the hungry portal
 func fed_to_portal() -> void:
+	grab_sfx.play()
 	# Take back the cooldown reduction
 	Global.get_main().apply_cooldown_reduction(-cooldown_reduction)
 	super()

@@ -3,11 +3,19 @@
 [ext_resource type="Script" uid="uid://7562byutxsih" path="res://control/spawners/unit_spawner.gd" id="1_cnt75"]
 [ext_resource type="PackedScene" uid="uid://d1shahvi4acxk" path="res://control/spawners/SpawnTimer.tscn" id="2_g5q4f"]
 
-[node name="UnitSpawner" type="Node2D" unique_id=1964904168]
+[node name="UnitSpawner" type="Node2D" unique_id=1964904168 node_paths=PackedStringArray("spawn_timers")]
 script = ExtResource("1_cnt75")
+spawn_timers = [NodePath("SpawnTimer")]
 
 [node name="SpawnTimer" parent="." unique_id=799492505 instance=ExtResource("2_g5q4f")]
 spawn_wait_min = 8.0
 spawn_wait_max = 12.0
 
+[node name="PedestrianSpawnTimer" parent="." unique_id=1084455750 instance=ExtResource("2_g5q4f")]
+
+[node name="CarSpawnTimer" parent="." unique_id=970077900 instance=ExtResource("2_g5q4f")]
+spawn_wait_max = 5.0
+
 [connection signal="timeout" from="SpawnTimer" to="." method="spawn_random_unit"]
+[connection signal="timeout" from="PedestrianSpawnTimer" to="." method="spawn_pedestrian"]
+[connection signal="timeout" from="CarSpawnTimer" to="." method="spawn_car"]

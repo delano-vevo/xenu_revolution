@@ -217,7 +217,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.1254902, 0.18039216, 0.21568628, 1)
+color = Color(0.0627451, 0.078431375, 0.12156863, 1)
 
 [node name="CanvasLayer2" type="CanvasLayer" parent="SubViewport" unique_id=1722504471]
 
@@ -230,7 +230,7 @@ grow_vertical = 2
 color = Color(0.1254902, 0.18039216, 0.21568628, 0)
 
 [node name="Planet" type="CSGSphere3D" parent="SubViewport" unique_id=323780277]
-transform = Transform3D(0.12903905, -0.052135162, 0.9902679, 0.37460655, 0.92718387, 0, -0.9181605, 0.37096092, 0.13917308, 0, 0, 0)
+transform = Transform3D(0.12903905, -0.052135162, 0.9902678, 0.37460655, 0.92718387, 0, -0.9181605, 0.37096092, 0.13917308, 0, 0, 0)
 radial_segments = 16
 rings = 8
 material = SubResource("StandardMaterial3D_m84o3")

@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://dwk0dgdt0nv1x"]
+
+[ext_resource type="Script" uid="uid://cyr57sbvk30sw" path="res://entities/pedestrian/pedestrian.gd" id="1_j24r0"]
+[ext_resource type="Texture2D" uid="uid://bx7as281g6ail" path="res://entities/assets/pedestrians.png" id="2_vfuue"]
+
+[sub_resource type="Animation" id="Animation_j24r0"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_vfuue"]
+resource_name = "walk"
+length = 0.3
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -2), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_38ypo"]
+_data = {
+&"RESET": SubResource("Animation_j24r0"),
+&"walk": SubResource("Animation_vfuue")
+}
+
+[node name="Pedestrian" type="Node2D" unique_id=713170257 node_paths=PackedStringArray("sprite", "anim_player")]
+script = ExtResource("1_j24r0")
+sprite = NodePath("Sprite2D")
+anim_player = NodePath("AnimationPlayer")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1229772222]
+texture = ExtResource("2_vfuue")
+offset = Vector2(0, -8)
+hframes = 4
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=234287706]
+libraries/ = SubResource("AnimationLibrary_38ypo")

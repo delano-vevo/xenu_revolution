@@ -9,4 +9,4 @@ func do_reward() -> void:
 
 ## Returns a string description of this reward
 func desc_str() -> String:
-	return "Gain a %.0f percent buff to Thetan generation" % buff_amount
+	return "Gain a %.0f percent buff to Thetan generation" % (buff_amount * 100)

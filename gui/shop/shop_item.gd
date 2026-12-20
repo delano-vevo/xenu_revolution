@@ -43,7 +43,7 @@ func purchased() -> void:
 ## Updates item name & desc labels
 func update_item_labels() -> void:
 	if (tier < max_tier):
-		cost_label.set_text(str(prices[tier]))
+		cost_label.set_text("%.0f" % prices[tier])
 		# Set name & desc only if unlock conditions met
 		if (check_unlocked()):
 			item_name.set_text(item_name_str())

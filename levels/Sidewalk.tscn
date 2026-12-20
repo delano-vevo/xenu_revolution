@@ -9,7 +9,6 @@ follower_zones = Array[Rect2]([Rect2(112, 60, 96, 40)])
 targ_pos_rect = Rect2(96, 114, 128, 42)
 spawn_y_min = 114.0
 spawn_y_max = 156.0
-portal_pos = Vector2(80, 110)
 preacher_pos = Vector2(160, 72)
 metadata/_custom_type_script = "uid://bwjj0ypuk8qkn"
 

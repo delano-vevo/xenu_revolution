@@ -17,7 +17,6 @@ func _on_main_menu_start() -> void:
 
 ## Start the cutscene after timer delay
 func _on_cutscene_timer_timeout() -> void:
-	print("Beginning the main cutscene!")
 	var cutscene = LoadResources.CUTSCENE_TSCN.instantiate()
 	cutscene.cutscene_finished.connect(_on_cutscene_finished)
 	game_start.add_child(cutscene)

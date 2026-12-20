@@ -11,7 +11,7 @@ extends State
 ## State transition
 func state_entered(parent: Entity) -> void:
 	parent.anim_player.play("RESET")
-	idle_timer.start()
+	idle_timer.start(Global.IDLE_TIME)
 	parent.buy_prompt.show_prompt()
 func state_exited(parent: Entity) -> void:
 	idle_timer.stop()
